@@ -70,11 +70,11 @@ The sealed predictions fall into two camps: those that need an empty desert and 
 
 ## P9: Can one resident do the work: a single new or poorly known particle that explains several facts at once?
 
-**State:** planned (the plan is frozen; nothing run).
+**State:** closed (done).
 
-Maybe there is not a crowd of unknown particles between the known world and the Planck scale, but one: either a known particle whose properties we have not measured yet (the Higgs field's self-interaction, or whether the neutrino is its own antiparticle), or one new particle that does several jobs at once. A single newcomer has few free settings, so if it must explain several facts it has to predict concrete numbers. This study looks for such a newcomer and, if one is found, writes down what it predicts before the experiments look.
+Could a single new particle explain both the gap the top mass points to and something else we know is missing? The one candidate with as many conditions as free settings, a dark-matter particle tied to the Higgs, lands at about 700 GeV and is ruled out by dark-matter detectors by a factor of about twenty. A particle that shifts the Higgs field when it appears can fill the gap at any mass, so it predicts no mass. A second condition at the Planck energy does not fix it either.
 
-**Next step:** Plan frozen; run run.py.
+**Next step:** Closed (negative for the residents counted). Open: other lam_s for the vev singlet.
 
 ## P10: Can a Peccei-Quinn field with right-handed neutrinos (SMASH) meet the conditions of the project at once?
 

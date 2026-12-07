@@ -1,10 +1,10 @@
 id = "P9"
 title = "Can one resident do the work: a single new or poorly known particle that explains several facts at once?"
 short = "one resident"
-status = "planned"
+status = "closed"
 question = "Can one resident do the work: a single new or poorly known particle that explains several facts at once?"
-plain = "Maybe there is not a crowd of unknown particles between the known world and the Planck scale, but one: either a known particle whose properties we have not measured yet (the Higgs field's self-interaction, or whether the neutrino is its own antiparticle), or one new particle that does several jobs at once. A single newcomer has few free settings, so if it must explain several facts it has to predict concrete numbers. This study looks for such a newcomer and, if one is found, writes down what it predicts before the experiments look."
-next = "Plan frozen; run run.py."
+plain = "Could a single new particle explain both the gap the top mass points to and something else we know is missing? The one candidate with as many conditions as free settings, a dark-matter particle tied to the Higgs, lands at about 700 GeV and is ruled out by dark-matter detectors by a factor of about twenty. A particle that shifts the Higgs field when it appears can fill the gap at any mass, so it predicts no mass. A second condition at the Planck energy does not fix it either."
+next = "Closed (negative for the residents counted). Open: other lam_s for the vev singlet."
 depends = ["P2", "P3"]
 
 [plan]
@@ -17,11 +17,11 @@ name = "lambda(M_Pl) at the 1407.6015 zero point through this code"
 source = "1407.6015"
 target = "0"
 tolerance = "0.0005"
-status = "open"
+status = "passed"
 
 [[gate]]
 name = "relic-line lam_hS at 795 GeV against the 1407.6015 point"
 source = "1407.6015"
 target = "0.239"
 tolerance = "0.024"
-status = "open"
+status = "passed"

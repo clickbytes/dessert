@@ -14,7 +14,7 @@ Every study, its state and its gates. Source of truth: `studies/*/study.toml`. R
 | P6 | [What do inflation and the Planck end do to the meter?](studies/P6-inflation-planck/README.md) | **closed** | P2 | 2 of 2 | 2026-12-07 |
 | P7 | [What does the top mass say about the desert, before and after a threshold scan?](studies/P7-meter/README.md) | **closed** | P2 | 4 of 4 | 2026-12-07 |
 | P8 | [In bits, which camp do the sealed rows favour if their numbers land?](studies/P8-scorecard/README.md) | **closed** | P4, P5, P6, P7, P9, P10 | 2 of 2 | 2026-12-07 |
-| P9 | [Can one resident do the work: a single new or poorly known particle that explains several facts at once?](studies/P9-one-resident/README.md) | **planned** | P2, P3 | 0 of 2 | 2026-12-07 |
+| P9 | [Can one resident do the work: a single new or poorly known particle that explains several facts at once?](studies/P9-one-resident/README.md) | **closed** | P2, P3 | 2 of 2 | 2026-12-07 |
 | P10 | [Can a Peccei-Quinn field with right-handed neutrinos (SMASH) meet the conditions of the project at once?](studies/P10-pq-seesaw/README.md) | **planned** | P2, P3 | 0 of 2 | 2026-12-07 |
 
 States: **idea**: a question, not yet read; **reading**: the literature is being read; **planned**: the plan is frozen; nothing run; **validated**: the instrument passed its gates; **run**: run; report and review to write; **closed**: done.
@@ -31,7 +31,7 @@ flowchart LR
   P6["P6 inflation, Planck end<br/>closed"]:::closed
   P7["P7 meter<br/>closed"]:::closed
   P8["P8 scorecard<br/>closed"]:::closed
-  P9["P9 one resident<br/>planned"]:::planned
+  P9["P9 one resident<br/>closed"]:::closed
   P10["P10 PQ + neutrinos<br/>planned"]:::planned
   P2 --> P3
   P3 --> P4
@@ -83,7 +83,7 @@ A gate is a printed number that the instrument must reproduce before anything is
 | P7 | d lambda(M_Pl) / d M_h per GeV (eq. 61) | 1307.3536 | 0.0029 | 0.0003 | passed |
 | P8 | bits of E1 for a threshold scan on its centre | SEED: iteration 164 | 6.93 | 0.01 | passed |
 | P8 | bits of Higgs/R2 n_s against Planck 2018 | SEED: iteration 155 | 4.03 | 0.02 | passed |
-| P9 | lambda(M_Pl) at the 1407.6015 zero point through this code | 1407.6015 | 0 | 0.0005 | open |
-| P9 | relic-line lam_hS at 795 GeV against the 1407.6015 point | 1407.6015 | 0.239 | 0.024 | open |
+| P9 | lambda(M_Pl) at the 1407.6015 zero point through this code | 1407.6015 | 0 | 0.0005 | passed |
+| P9 | relic-line lam_hS at 795 GeV against the 1407.6015 point | 1407.6015 | 0.239 | 0.024 | passed |
 | P10 | lambda(M_Pl) at the reference point of 1307.3536 | 1307.3536 | -0.0143 | 0.0001 | open |
 | P10 | log10 instability scale at M_t 172.57 (SEED iteration 159) | SEED: iteration 159 | 10.652 | 0.05 | open |

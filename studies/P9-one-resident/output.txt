@@ -1,0 +1,17 @@
+   A [central]: m* = 702 GeV, lam* = 0.2140, sigma_SI = 8.168e-46 cm2, R = 21.1
+   A [minus]: m* = 611 GeV, lam* = 0.1851, sigma_SI = 8.074e-46 cm2, R = 24.0
+   A [plus]: m* = 776 GeV, lam* = 0.2375, sigma_SI = 8.236e-46 cm2, R = 19.3
+   B: M_S 1.0e+03: lam_hS for F1 = 0.0550 (lambda(M_Pl) -3.0e-14); beta(M_Pl) = +0.000070
+   B: M_S 7.2e+04: lam_hS for F1 = 0.0608 (lambda(M_Pl) -7.1e-14); beta(M_Pl) = +0.000070
+   B: M_S 5.2e+06: lam_hS for F1 = 0.0644 (lambda(M_Pl) +2.9e-14); beta(M_Pl) = +0.000070
+   B: M_S 3.7e+08: lam_hS for F1 = 0.0663 (lambda(M_Pl) -3.4e-14); beta(M_Pl) = +0.000070
+   B: M_S 2.7e+10: lam_hS for F1 = 0.0672 (lambda(M_Pl) -2.4e-14); beta(M_Pl) = +0.000070
+   B: M_S 1.9e+12: lam_hS for F1 = 0.0674 (lambda(M_Pl) +7.1e-14); beta(M_Pl) = +0.000070
+   B: M_S 1.4e+14: lam_hS for F1 = 0.0671 (lambda(M_Pl) +5.4e-14); beta(M_Pl) = +0.000069
+   B: M_S 1.0e+16: lam_hS for F1 = 0.0664 (lambda(M_Pl) -3.3e-14); beta(M_Pl) = +0.000069
+   B: beta_SM(M_Pl) = +0.000167; sigma_beta = 0.000010; largest |beta - beta_SM| = 9.73e-05
+
+   PASS  lambda(M_Pl) at the 1407.6015 zero point through this code: -3.89032e-05 (target 0 +- 0.0005)
+   PASS  relic-line lam_hS at 795 GeV against the 1407.6015 point: 0.243434 (target 0.239 +- 0.024)
+decision: A: Z2 point excluded by at least R = 19.3; B: the resident moves beta(M_Pl) beyond sigma_beta
+convergence 7.2e-14; all gates passed: True; may be read: True
