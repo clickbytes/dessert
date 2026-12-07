@@ -1,13 +1,27 @@
 id = "P5"
 title = "Can neutrino masses and the matter surplus live in an empty desert, and what does that predict?"
 short = "neutrinos"
-status = "idea"
+status = "planned"
 question = "Can neutrino masses and the matter surplus live in an empty desert, and what does that predict?"
 plain = "Neutrinos have mass and the Universe contains more matter than antimatter, and the Standard Model explains neither. There is a published way to explain both with three light extra neutrinos that leave the desert empty. This study writes down what that version predicts, checks what has already been tested, and may seal those predictions as a new row."
-next = "Wait for P3 for the seesaw window. Independently: read today's status of the nuMSM predictions (the X-ray line, the heavy neutral lepton bounds, the neutrino mass sum) and the measured mass splittings, at L3."
+next = "Plan frozen; run run.py."
 depends = ["P3"]
 
 [plan]
-sha256 = ""
-frozen = ""
+sha256 = "f30ac85840f7019310460da8dcbbcfc721e2a5b9848e13d5a7f458172767134a"
+frozen = "2026-12-07"
 history = []
+
+[[gate]]
+name = "seesaw lifetime bound, three N, 0.05 eV, through this code"
+source = "1112.3022"
+target = "14"
+tolerance = "0.48"
+status = "open"
+
+[[gate]]
+name = "m3 from the code minus the direct arithmetic, NO with m1 = 0"
+source = "SEED: definition"
+target = "0"
+tolerance = "1e-12"
+status = "open"

@@ -38,11 +38,11 @@ The top-quark mass measured today hints that something adds a small positive pus
 
 ## P5: Can neutrino masses and the matter surplus live in an empty desert, and what does that predict?
 
-**State:** idea (a question, not yet read).
+**State:** planned (the plan is frozen; nothing run).
 
 Neutrinos have mass and the Universe contains more matter than antimatter, and the Standard Model explains neither. There is a published way to explain both with three light extra neutrinos that leave the desert empty. This study writes down what that version predicts, checks what has already been tested, and may seal those predictions as a new row.
 
-**Next step:** Wait for P3 for the seesaw window. Independently: read today's status of the nuMSM predictions (the X-ray line, the heavy neutral lepton bounds, the neutrino mass sum) and the measured mass splittings, at L3.
+**Next step:** Plan frozen; run run.py.
 
 ## P6: What do inflation and the Planck end do to the meter?
 
