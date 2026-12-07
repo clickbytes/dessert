@@ -22,11 +22,11 @@ Before we compute anything new, the calculator must reproduce numbers that other
 
 ## P3: How much of each resident fits in the budget?
 
-**State:** idea (a question, not yet read).
+**State:** planned (the plan is frozen; nothing run).
 
 For each kind of new particle we draw a map: its mass on one axis, the strength of its tie to the Higgs field on the other. The map shows where the particle would be invisible to our test, and where it would shift the predicted top-quark mass by a measurable amount.
 
-**Next step:** Wait for P2. Then fix the grids and the three contours in PLAN.md.
+**Next step:** Plan frozen; run run.py.
 
 ## P4: Is there a dark-matter particle that is allowed, is all of dark matter, and fills the meter?
 
