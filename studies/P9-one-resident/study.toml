@@ -1,13 +1,27 @@
 id = "P9"
 title = "Can one resident do the work: a single new or poorly known particle that explains several facts at once?"
 short = "one resident"
-status = "idea"
+status = "planned"
 question = "Can one resident do the work: a single new or poorly known particle that explains several facts at once?"
 plain = "Maybe there is not a crowd of unknown particles between the known world and the Planck scale, but one: either a known particle whose properties we have not measured yet (the Higgs field's self-interaction, or whether the neutrino is its own antiparticle), or one new particle that does several jobs at once. A single newcomer has few free settings, so if it must explain several facts it has to predict concrete numbers. This study looks for such a newcomer and, if one is found, writes down what it predicts before the experiments look."
-next = "Wait for P2. Read at L3: a mixing singlet with a strong electroweak phase transition, asymptotic safety and the Higgs mass, the LHC limits on Higgs-singlet mixing and S to hh, and the gravitational-wave reach of a phase transition."
+next = "Plan frozen; run run.py."
 depends = ["P2", "P3"]
 
 [plan]
-sha256 = ""
-frozen = ""
+sha256 = "6364c4396dcacdc0718bbc7e14a90632bd6456d8c41584b6459f3f1e04795035"
+frozen = "2026-12-07"
 history = []
+
+[[gate]]
+name = "lambda(M_Pl) at the 1407.6015 zero point through this code"
+source = "1407.6015"
+target = "0"
+tolerance = "0.0005"
+status = "open"
+
+[[gate]]
+name = "relic-line lam_hS at 795 GeV against the 1407.6015 point"
+source = "1407.6015"
+target = "0.239"
+tolerance = "0.024"
+status = "open"

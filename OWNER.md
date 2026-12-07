@@ -70,11 +70,11 @@ SEED sealed fourteen predictions. Some need an empty desert and some need it pop
 
 ## P9: Can one resident do the work: a single new or poorly known particle that explains several facts at once?
 
-**State:** idea (a question, not yet read).
+**State:** planned (the plan is frozen; nothing run).
 
 Maybe there is not a crowd of unknown particles between the known world and the Planck scale, but one: either a known particle whose properties we have not measured yet (the Higgs field's self-interaction, or whether the neutrino is its own antiparticle), or one new particle that does several jobs at once. A single newcomer has few free settings, so if it must explain several facts it has to predict concrete numbers. This study looks for such a newcomer and, if one is found, writes down what it predicts before the experiments look.
 
-**Next step:** Wait for P2. Read at L3: a mixing singlet with a strong electroweak phase transition, asymptotic safety and the Higgs mass, the LHC limits on Higgs-singlet mixing and S to hh, and the gravitational-wave reach of a phase transition.
+**Next step:** Plan frozen; run run.py.
 
 ## P10: Can a Peccei-Quinn field with right-handed neutrinos (SMASH) meet the conditions of the project at once?
 
