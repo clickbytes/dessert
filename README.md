@@ -2,7 +2,7 @@
 
 **Is the gap between the top quark and the Planck scale empty, and can that be tested?**
 
-![SEED + foundation(lambda): does the Higgs coupling vanish at the Planck scale? A one-page summary of the measured inputs, the running of lambda and the result.](assets/seed-lambda-figure.png)
+![SEED + foundation(lambda): does the Higgs coupling vanish at the Planck scale? Measured inputs, the running of lambda, the result, and the next test. A working hypothesis of 7 December 2026, not established physics.](assets/seed-lambda-figure.png)
 
 Between the heaviest known particle (the top quark, 173 GeV) and the energy where gravity becomes as strong as the other forces (10¹⁹ GeV) lie seventeen orders of magnitude in which nothing has been observed. Physicists call that stretch *the desert*. Several predictions sealed in the parent project, [SEED](https://github.com/clickbytes/SEED), silently assume that it is empty. This repository takes that assumption, writes it as one number, and works out what can and cannot be tested about it.
 
