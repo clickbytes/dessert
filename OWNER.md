@@ -8,9 +8,9 @@ One paragraph per study, written without formulas. Source: the `plain` and `next
 
 **State:** planned (the plan is frozen; nothing run).
 
-We keep one list of everything that could exist between the heaviest known particle and the energy where gravity takes over. For each candidate the list says how much it would push the Higgs field's self-interaction up or down on the way. The first version of the list is in the charter; some of its rows still rest on papers read only in part.
+We keep one list of everything that could live between the heaviest known particle and the Planck energy, with how much each would push the Higgs self-interaction. Version 1 takes its numbers from our own calculations. Only a particle that gives the Higgs a sudden upward push when it appears can supply the push the top mass points to; the dark-matter particle that could have done it smoothly is ruled out. No entry fixes a mass.
 
-**Next step:** Read four open topics (the status of keV sterile-neutrino dark matter, the bounds on heavy neutral leptons, global fits of the scalar singlet after LZ 2024, the scalaron's coupling to the Higgs) and raise every row of the ledger to a source at L3 or a computed value.
+**Next step:** Closed (v1). Open row: the scalaron of R^2 inflation.
 
 ## P2: Does the engine reproduce the printed transfers?
 
