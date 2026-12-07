@@ -14,7 +14,7 @@ One note per paper. The level says how the paper was read; a gate may rest only 
 | note | authors, year | title | level | used in |
 |---|---|---|---|---|
 | [hep-ph/9709409](hep-ph-9709409.md) | Vissani, 1997 | Do experiments suggest a hierarchy problem? | L3 | P1, P5 |
-| [hep-ph/9904295](hep-ph-9904295.md) | Casas, Di Clemente, Ibarra and Quirós, 1999 | Massive neutrinos and the Higgs mass window | L1 | P5 |
+| [hep-ph/9904295](hep-ph-9904295.md) | Casas, Di Clemente, Ibarra and Quirós, 1999 | Massive neutrinos and the Higgs mass window | L3 | P5 |
 | [hep-ph/0503065](hep-ph-0503065.md) | Asaka, Blanchet and Shaposhnikov, 2005 | The nuMSM, dark matter and neutrino masses | L3 | P5 |
 | [hep-ph/0505013](hep-ph-0505013.md) | Asaka and Shaposhnikov, 2005 | The nuMSM, dark matter and baryon asymmetry of the universe | L2 | P5 |
 | [0708.3550](0708.3550.md) | Shaposhnikov, 2007 | Is there a new physics between electroweak and Planck scales? | L3 | P1, P5 |

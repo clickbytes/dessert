@@ -34,7 +34,7 @@ tolerance = "to be fixed in PLAN.md"
 status = "open"
 
 [[gate]]
-name = "seesaw: M_N at which stability is lost for m_nu 0.05 eV"
+name = "seesaw: M_N at which the vacuum lifetime equals the age of the universe, m_nu 0.05 eV (decision 0003)"
 source = "1112.3022"
 target = "about 1e14 GeV"
 tolerance = "to be fixed in PLAN.md"

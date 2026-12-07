@@ -55,4 +55,4 @@ A gate is a printed number that the instrument must reproduce before anything is
 | P2 | KR-a: lambda(M_Pl) at M_S 795 GeV, kappa 0.239, lam_S 0.389 (their convention) | 1407.6015 | 0 | to be fixed in PLAN.md | open |
 | P2 | KR-b: lambda(M_Pl) at M_S 620 GeV, kappa 0.185, lam_S 1 (their convention) | 1407.6015 | -0.0029 | to be fixed in PLAN.md | open |
 | P2 | GAMBIT: smallest lambda at lam_hS 0.5, m_S 1.3 TeV, and its scale | 1705.07931 | +0.0522 at 1.4e9 GeV | to be fixed in PLAN.md | open |
-| P2 | seesaw: M_N at which stability is lost for m_nu 0.05 eV | 1112.3022 | about 1e14 GeV | to be fixed in PLAN.md | open |
+| P2 | seesaw: M_N at which the vacuum lifetime equals the age of the universe, m_nu 0.05 eV (decision 0003) | 1112.3022 | about 1e14 GeV | to be fixed in PLAN.md | open |
