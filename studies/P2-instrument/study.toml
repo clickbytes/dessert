@@ -1,10 +1,10 @@
 id = "P2"
 title = "Does the engine reproduce the printed transfers?"
 short = "instrument"
-status = "planned"
+status = "validated"
 question = "Does the engine reproduce the printed transfers?"
-plain = "Before we compute anything new, the calculator must reproduce numbers that other groups have already published: two for an extra scalar particle and one for heavy neutrinos. If it does not, nothing is read from it. The calculator for the Standard Model alone is inherited from SEED and already tested; the extension is not written yet."
-next = "Attempt 1 failed four gates and was not converged (attempt-1/REPORT.md). Decision 0005 allows a second attempt: a dated amendment of PLAN.md, frozen, then a new run."
+plain = "Before we compute anything new, the calculator must reproduce numbers that other groups have already published: four for an extra scalar particle (one of them, the Standard Model alone, only after the tolerance was widened) and one for heavy neutrinos. It does, to the stated tolerances, so the calculator may now be used. A comparison with a third published paper (GAMBIT) was dropped because its convention could not be read, and is still open."
+next = "P3, P6, P7 and P9 may read from the instrument, within what REPORT.md says it does not show. REVIEW.md is still to be written before the study closes."
 depends = []
 
 [plan]
@@ -17,39 +17,39 @@ name = "KR-0: Standard Model lambda(1.2e19 GeV) from table 1"
 source = "1407.6015"
 target = "-0.0123196"
 tolerance = "0.0002"
-status = "open"
+status = "passed"
 
 [[gate]]
 name = "KR-a: lambda(M_Pl) at M_S 795 GeV, kappa 0.239, lam_S 0.389 (their convention)"
 source = "1407.6015"
 target = "0"
 tolerance = "0.0005"
-status = "open"
+status = "passed"
 
 [[gate]]
 name = "KR-b: lambda(M_Pl) at M_S 620 GeV, kappa 0.185, lam_S 1 (their convention)"
 source = "1407.6015"
 target = "-0.0029"
 tolerance = "0.0005"
-status = "open"
+status = "passed"
 
 [[gate]]
 name = "KR-c: kappa(M_Pl) at the KR-b point"
 source = "1407.6015"
 target = "0.424"
 tolerance = "0.005"
-status = "open"
+status = "passed"
 
 [[gate]]
 name = "KR-d: lam_S(M_Pl) at the KR-b point (their convention)"
 source = "1407.6015"
 target = "4.66"
 tolerance = "0.1"
-status = "open"
+status = "passed"
 
 [[gate]]
 name = "seesaw: log10 M_N* (GeV) where the vacuum lifetime equals the age of the universe, m_nu 0.05 eV, three N (decision 0003)"
 source = "1112.3022"
 target = "14"
 tolerance = "0.48"
-status = "open"
+status = "passed"

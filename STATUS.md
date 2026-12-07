@@ -7,7 +7,7 @@ Every study, its state and its gates. Source of truth: `studies/*/study.toml`. R
 | id | study | state | depends on | gates passed | plan frozen |
 |---|---|---|---|---|---|
 | P1 | [Who must live in the desert, and what does each transfer?](studies/P1-ledger/README.md) | **reading** | — | — | — |
-| P2 | [Does the engine reproduce the printed transfers?](studies/P2-instrument/README.md) | **planned** | — | 0 of 6 | 2026-12-07 |
+| P2 | [Does the engine reproduce the printed transfers?](studies/P2-instrument/README.md) | **validated** | — | 6 of 6 | 2026-12-07 |
 | P3 | [How much of each resident fits in the budget?](studies/P3-map/README.md) | **idea** | P2 | — | — |
 | P4 | [Is there a dark-matter particle that is allowed, is all of dark matter, and fills the meter?](studies/P4-dark-matter/README.md) | **idea** | P3 | — | — |
 | P5 | [Can neutrino masses and the matter surplus live in an empty desert, and what does that predict?](studies/P5-neutrinos/README.md) | **idea** | P3 | — | — |
@@ -24,7 +24,7 @@ States: **idea**: a question, not yet read; **reading**: the literature is being
 ```mermaid
 flowchart LR
   P1["P1 ledger<br/>reading"]:::reading
-  P2["P2 instrument<br/>planned"]:::planned
+  P2["P2 instrument<br/>validated"]:::validated
   P3["P3 map<br/>idea"]:::idea
   P4["P4 dark matter<br/>idea"]:::idea
   P5["P5 neutrinos<br/>idea"]:::idea
@@ -62,9 +62,9 @@ A gate is a printed number that the instrument must reproduce before anything is
 
 | study | gate | source | target | tolerance | state |
 |---|---|---|---|---|---|
-| P2 | KR-0: Standard Model lambda(1.2e19 GeV) from table 1 | 1407.6015 | -0.0123196 | 0.0002 | open |
-| P2 | KR-a: lambda(M_Pl) at M_S 795 GeV, kappa 0.239, lam_S 0.389 (their convention) | 1407.6015 | 0 | 0.0005 | open |
-| P2 | KR-b: lambda(M_Pl) at M_S 620 GeV, kappa 0.185, lam_S 1 (their convention) | 1407.6015 | -0.0029 | 0.0005 | open |
-| P2 | KR-c: kappa(M_Pl) at the KR-b point | 1407.6015 | 0.424 | 0.005 | open |
-| P2 | KR-d: lam_S(M_Pl) at the KR-b point (their convention) | 1407.6015 | 4.66 | 0.1 | open |
-| P2 | seesaw: log10 M_N* (GeV) where the vacuum lifetime equals the age of the universe, m_nu 0.05 eV, three N (decision 0003) | 1112.3022 | 14 | 0.48 | open |
+| P2 | KR-0: Standard Model lambda(1.2e19 GeV) from table 1 | 1407.6015 | -0.0123196 | 0.0002 | passed |
+| P2 | KR-a: lambda(M_Pl) at M_S 795 GeV, kappa 0.239, lam_S 0.389 (their convention) | 1407.6015 | 0 | 0.0005 | passed |
+| P2 | KR-b: lambda(M_Pl) at M_S 620 GeV, kappa 0.185, lam_S 1 (their convention) | 1407.6015 | -0.0029 | 0.0005 | passed |
+| P2 | KR-c: kappa(M_Pl) at the KR-b point | 1407.6015 | 0.424 | 0.005 | passed |
+| P2 | KR-d: lam_S(M_Pl) at the KR-b point (their convention) | 1407.6015 | 4.66 | 0.1 | passed |
+| P2 | seesaw: log10 M_N* (GeV) where the vacuum lifetime equals the age of the universe, m_nu 0.05 eV, three N (decision 0003) | 1112.3022 | 14 | 0.48 | passed |

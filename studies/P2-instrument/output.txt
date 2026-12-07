@@ -1,0 +1,12 @@
+P2 attempt 2: six gates (PLAN.md section 4 and the amendment), CPU float64, 2000 steps; convergence against 4000 steps
+   PASS  KR-0: Standard Model lambda(1.2e19 GeV) from table 1: -0.012423 (target -0.0123196 +- 0.0002)
+   PASS  KR-a: lambda(M_Pl) at M_S 795 GeV, kappa 0.239, lam_S 0.389 (their convention): -3.89032e-05 (target 0 +- 0.0005)
+   PASS  KR-b: lambda(M_Pl) at M_S 620 GeV, kappa 0.185, lam_S 1 (their convention): -0.00296278 (target -0.0029 +- 0.0005)
+   PASS  KR-c: kappa(M_Pl) at the KR-b point: 0.423469 (target 0.424 +- 0.005)
+   PASS  KR-d: lam_S(M_Pl) at the KR-b point (their convention): 4.65434 (target 4.66 +- 0.1)
+   PASS  seesaw: log10 M_N* (GeV) where the vacuum lifetime equals the age of the universe, m_nu 0.05 eV, three N (decision 0003): 14.171 (target 14 +- 0.48)
+
+Reported, not gates:
+   seesaw_log10_MN_one_generation: 14.44883586365732
+
+all gates passed: True; converged: True; may be read: True

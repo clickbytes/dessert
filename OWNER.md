@@ -14,11 +14,11 @@ We keep one list of everything that could exist between the heaviest known parti
 
 ## P2: Does the engine reproduce the printed transfers?
 
-**State:** planned (the plan is frozen; nothing run).
+**State:** validated (the instrument passed its gates).
 
-Before we compute anything new, the calculator must reproduce numbers that other groups have already published: two for an extra scalar particle and one for heavy neutrinos. If it does not, nothing is read from it. The calculator for the Standard Model alone is inherited from SEED and already tested; the extension is not written yet.
+Before we compute anything new, the calculator must reproduce numbers that other groups have already published: four for an extra scalar particle (one of them, the Standard Model alone, only after the tolerance was widened) and one for heavy neutrinos. It does, to the stated tolerances, so the calculator may now be used. A comparison with a third published paper (GAMBIT) was dropped because its convention could not be read, and is still open.
 
-**Next step:** Attempt 1 failed four gates and was not converged (attempt-1/REPORT.md). Decision 0005 allows a second attempt: a dated amendment of PLAN.md, frozen, then a new run.
+**Next step:** P3, P6, P7 and P9 may read from the instrument, within what REPORT.md says it does not show. REVIEW.md is still to be written before the study closes.
 
 ## P3: How much of each resident fits in the budget?
 

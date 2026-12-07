@@ -1,0 +1,74 @@
+{
+  "study": "P2",
+  "plan_sha256": "d857396cb016f946c129d13a8ca503f0f023ad3025a1dc422c99528bb9c977b0",
+  "date": "2026-12-07",
+  "code_commit": "04917e09754d11c269c56e39dc6732902622c018",
+  "device": "cpu float64 (numpy)",
+  "gates": [
+    {
+      "name": "KR-0: Standard Model lambda(1.2e19 GeV) from table 1",
+      "target": -0.0123196,
+      "tolerance": 0.0002,
+      "value": -0.012423002484755905,
+      "passed": true
+    },
+    {
+      "name": "KR-a: lambda(M_Pl) at M_S 795 GeV, kappa 0.239, lam_S 0.389 (their convention)",
+      "target": 0.0,
+      "tolerance": 0.0005,
+      "value": -3.8903209510422916e-05,
+      "passed": true
+    },
+    {
+      "name": "KR-b: lambda(M_Pl) at M_S 620 GeV, kappa 0.185, lam_S 1 (their convention)",
+      "target": -0.0029,
+      "tolerance": 0.0005,
+      "value": -0.0029627760837242414,
+      "passed": true
+    },
+    {
+      "name": "KR-c: kappa(M_Pl) at the KR-b point",
+      "target": 0.424,
+      "tolerance": 0.005,
+      "value": 0.4234693329324689,
+      "passed": true
+    },
+    {
+      "name": "KR-d: lam_S(M_Pl) at the KR-b point (their convention)",
+      "target": 4.66,
+      "tolerance": 0.1,
+      "value": 4.654336196915667,
+      "passed": true
+    },
+    {
+      "name": "seesaw: log10 M_N* (GeV) where the vacuum lifetime equals the age of the universe, m_nu 0.05 eV, three N (decision 0003)",
+      "target": 14.0,
+      "tolerance": 0.48,
+      "value": 14.171003460909228,
+      "passed": true
+    }
+  ],
+  "all_gates_passed": true,
+  "read": true,
+  "numbers": {
+    "values_2000": {
+      "KR-0": -0.012423002484755905,
+      "KR-a": -3.8903209510422916e-05,
+      "KR-b": -0.0029627760837242414,
+      "KR-c": 0.4234693329324689,
+      "KR-d": 4.654336196915667,
+      "seesaw": 14.171003460909228
+    },
+    "values_4000": {
+      "KR-0": -0.012423002484821985,
+      "KR-a": -3.8903209579683256e-05,
+      "KR-b": -0.00296277608379447,
+      "KR-c": 0.4234693329324355,
+      "KR-d": 4.654336196916155,
+      "seesaw": 14.171003460908695
+    },
+    "reported": {
+      "seesaw_log10_MN_one_generation": 14.44883586365732
+    }
+  }
+}
