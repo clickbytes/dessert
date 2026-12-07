@@ -16,6 +16,6 @@ A repository in `../dessert/`, with a research structure, if possible a fork of 
 
 ## Settled later the same day
 
-- **Published** on GitHub as `clickbytes/dessert` at the owner's instruction, created **private**: the owner gave no visibility, and private can be made public with one command while the reverse cannot be undone. Whether it becomes public is still the owner's call.
+- **Published** on GitHub as `clickbytes/dessert`, **public**, at the owner's instruction ("publiczne"). It was first created private by mistake of order, empty, and switched to public before anything was pushed.
 - **Name:** `dessert` stays. The word *desert* is used for what the project looks for (the empty range of energies); *dessert* is only the repository's name.
 - **Fork on GitHub:** an account cannot fork its own repository, so the relation to SEED is the shared history plus the submodule of decision 0002, not GitHub's "forked from" label.
