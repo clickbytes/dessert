@@ -13,3 +13,7 @@ The factor of about 2.05 between GAMBIT's singlet effect and ours in attempt 1 o
 ## What follows
 
 Gates 6 to 8 stay out of P2, which is closed. They can return only in a new study or a new attempt with its own plan, comparing λ_GAMBIT/2 with ours. Whether to do that is the owner's choice.
+
+## Addendum, 2026-12-07 (later the same day)
+
+A further search of GAMBIT's own repository (`GambitBSM/gambit_2.0`, branch `release_2.0`) found only parameter headers. `ScalarSingletDM_Z2.hpp` has `DEFINEPARS(mS, lambda_hS)`, `ScalarSingletDM_Z2_running.hpp` has `DEFINEPARS(mS, lambda_hS, lambda_S)`, and `StandardModel_Higgs.hpp` has `DEFINEPARS(mH)`. No SARAH or FlexibleSUSY model file is browsable there, so the convention still cannot be read at L3 from the spectrum generator. The finding above stands as stated: a consistent reading at L2, not a proof.
