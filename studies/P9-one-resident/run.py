@@ -82,7 +82,7 @@ MS = np.logspace(3, 16, 15)
 
 
 def lam_F1(lam):
-    return run(len(MS), M_S=MS, lam_hS=lam, lam_s=LS, M_J=MS, dlam=conventions.threshold(lam, LS))["x"][:, 4] > 0
+    return (run(len(MS), M_S=MS, lam_hS=lam, lam_s=LS, M_J=MS, dlam=conventions.threshold(lam, LS))["x"][:, 4] <= 0) == False  # NaN counts as above
 
 
 lh = bisect(lam_F1, 0.0, 0.5, len(MS))
