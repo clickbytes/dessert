@@ -96,6 +96,6 @@ The list of possible residents of the desert had one empty line, the scalaron, a
 
 **State:** planned (the plan is frozen; nothing run).
 
-Our calculator was checked against one published singlet paper. A second check, against the GAMBIT collaboration, failed by a factor of two, which turned out to be a difference in how the two groups write the same coupling. This study repeats that check with the factor taken into account.
+Our calculator was checked against a second published singlet calculation, by the GAMBIT collaboration, after correcting a factor of two in how the two groups write the same coupling. The size of the singlet's effect now agrees to about 5 percent. The energy at which the effect is weakest does not agree within the allowed factor of two; this quantity is very sensitive and no other study uses it.
 
-**Next step:** Plan frozen; run run.py.
+**Next step:** Stays at planned (gate 3 failed; framework: validated needs every gate passed). REPORT and REVIEW written. Follow-up, if wanted, is a new attempt under a decision: singlet from m_Z at two loops.
