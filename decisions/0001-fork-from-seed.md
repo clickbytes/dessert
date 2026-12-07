@@ -14,7 +14,8 @@ A repository in `../dessert/`, with a research structure, if possible a fork of 
 4. **Rules enforced by a tool.** Frozen plans, gates, sealed files and reading levels are checked by `tools/dessert.py check` and by the test suite.
 5. **The compiled GPU library is not committed.** It is built locally; the CPU path gives the same float64 numbers.
 
-## Open, for the owner
+## Settled later the same day
 
-- Whether to publish this repository on GitHub, under which account and with which visibility. SEED is public, and this history contains SEED's, so publishing reveals nothing new about SEED.
-- Whether the name stays `dessert`.
+- **Published** on GitHub as `clickbytes/dessert` at the owner's instruction, created **private**: the owner gave no visibility, and private can be made public with one command while the reverse cannot be undone. Whether it becomes public is still the owner's call.
+- **Name:** `dessert` stays. The word *desert* is used for what the project looks for (the empty range of energies); *dessert* is only the repository's name.
+- **Fork on GitHub:** an account cannot fork its own repository, so the relation to SEED is the shared history plus the submodule of decision 0002, not GitHub's "forked from" label.
