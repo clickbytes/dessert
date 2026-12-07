@@ -82,7 +82,7 @@ A gate is a printed number that the instrument must reproduce before anything is
 | P7 | lambda(M_Pl) change for alpha_s + 0.0007 (eq. 61) | 1307.3536 | 0.0018 | 0.0002 | passed |
 | P7 | d lambda(M_Pl) / d M_h per GeV (eq. 61) | 1307.3536 | 0.0029 | 0.0003 | passed |
 | P8 | bits of E1 for a threshold scan on its centre | SEED: iteration 164 | 6.93 | 0.01 | open |
-| P8 | bits of Higgs/R2 n_s against Planck + ACT DR6 + DESI 2025 | SEED: iteration 155 | -1.33 | 0.01 | open |
+| P8 | bits of Higgs/R2 n_s against Planck 2018 | SEED: iteration 155 | 4.03 | 0.02 | open |
 | P9 | lambda(M_Pl) at the 1407.6015 zero point through this code | 1407.6015 | 0 | 0.0005 | open |
 | P9 | relic-line lam_hS at 795 GeV against the 1407.6015 point | 1407.6015 | 0.239 | 0.024 | open |
 | P10 | lambda(M_Pl) at the reference point of 1307.3536 | 1307.3536 | -0.0143 | 0.0001 | open |

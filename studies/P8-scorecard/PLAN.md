@@ -16,3 +16,7 @@ Written 2026-12-07, after P4 to P7 closed and with P9 and P10 running (their res
 ## 3. Reading (fixed now)
 
 The camp with the larger best case is the one the sealed rows favour if their numbers land; the worst case says where each camp stands today. A difference below 1 bit is reported as no preference. Neither total above 10 bits means neither camp meets SEED's bar.
+
+## Amendment 1, 2026-12-07 (before any run)
+
+A hand check made after the freeze and before the run: the sealed rule's Gaussian form (0.9635 ± 0.0019) gives −1.19 bits against Planck + ACT DR6 + DESI 2025, and the exact form of SEED's plan (n_s = 1 − 2/N, N uniform on [50, 60]) gives −1.26; neither gives SEED's printed −1.33, so gate 2 as written would test an unexplained 0.07-bit difference in SEED's arithmetic, not this study's code. **Gate 2 is replaced** by SEED's other printed number of the same row: Higgs/R² n_s against Planck 2018 (0.9649 ± 0.0042), **+4.03 bits** (iteration 155 report), tolerance 0.02 (both forms give 4.04 to 4.05 by the same hand check). The −1.33 discrepancy is reported in REPORT.md. The sealed rule is unchanged.

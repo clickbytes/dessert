@@ -8,9 +8,9 @@ next = "Plan and rule frozen and sealed; run run.py."
 depends = ["P4", "P5", "P6", "P7", "P9", "P10"]
 
 [plan]
-sha256 = "67e94dac257f1de84f1d4b8cee554e1cb9ff86c01c8bb5d95f2c573091ab6417"
+sha256 = "7016cf89f31f0c3510b64d6d6d8a7ca100d882e68dd430fb2225cd4ae202a667"
 frozen = "2026-12-07"
-history = []
+history = ["67e94dac257f1de84f1d4b8cee554e1cb9ff86c01c8bb5d95f2c573091ab6417"]
 
 [[gate]]
 name = "bits of E1 for a threshold scan on its centre"
@@ -20,8 +20,8 @@ tolerance = "0.01"
 status = "open"
 
 [[gate]]
-name = "bits of Higgs/R2 n_s against Planck + ACT DR6 + DESI 2025"
+name = "bits of Higgs/R2 n_s against Planck 2018"
 source = "SEED: iteration 155"
-target = "-1.33"
-tolerance = "0.01"
+target = "4.03"
+tolerance = "0.02"
 status = "open"
