@@ -1,13 +1,27 @@
 id = "P6"
 title = "What do inflation and the Planck end do to the meter?"
 short = "inflation, Planck end"
-status = "idea"
+status = "planned"
 question = "What do inflation and the Planck end do to the meter?"
 plain = "Two things at the far end could move the result. Inflation driven by the Higgs field brings a sudden step of unknown size. And nobody knows the exact energy at which the condition should be imposed. This study puts a number on both."
-next = "Wait for P2. Read the scalaron's coupling to the Higgs and the remaining sections of Bezrukov, Rubio and Shaposhnikov 2014."
+next = "Plan frozen; run run.py."
 depends = ["P2"]
 
 [plan]
-sha256 = ""
-frozen = ""
+sha256 = "aa5c40c9bec7fcccb7321ccb85d4a7296f2ff40dda714e8f085c53ae5faea4c3"
+frozen = "2026-12-07"
 history = []
+
+[[gate]]
+name = "lambda(M_Pl) at the reference point of 1307.3536"
+source = "1307.3536"
+target = "-0.0143"
+tolerance = "0.0001"
+status = "open"
+
+[[gate]]
+name = "shift of the critical top mass, 1.22e19 to 2.44e18 GeV (GeV)"
+source = "SEED: iteration 140"
+target = "-0.02"
+tolerance = "0.02"
+status = "open"

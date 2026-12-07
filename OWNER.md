@@ -46,11 +46,11 @@ Neutrinos have mass and the Universe contains more matter than antimatter, and t
 
 ## P6: What do inflation and the Planck end do to the meter?
 
-**State:** idea (a question, not yet read).
+**State:** planned (the plan is frozen; nothing run).
 
 Two things at the far end could move the result. Inflation driven by the Higgs field brings a sudden step of unknown size. And nobody knows the exact energy at which the condition should be imposed. This study puts a number on both.
 
-**Next step:** Wait for P2. Read the scalaron's coupling to the Higgs and the remaining sections of Bezrukov, Rubio and Shaposhnikov 2014.
+**Next step:** Plan frozen; run run.py.
 
 ## P7: What does the top mass say about the desert, before and after a threshold scan?
 
