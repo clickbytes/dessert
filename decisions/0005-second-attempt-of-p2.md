@@ -1,6 +1,6 @@
-# 0005 (proposed): a second attempt at the gates of P2
+# 0005: a second attempt at the gates of P2
 
-Date: 2026-12-07. **Proposed by the assistant on a branch; not in force until the owner approves it.** It answers section 4 of [the P2 report](../studies/P2-instrument/REPORT.md), which asks for exactly this file before anything else is done.
+Date: 2026-12-07. Proposed by the assistant on a branch; **approved by the owner on 2026-12-07**, together with leave to push each clean step to `main`. It answers section 4 of [the P2 report](../studies/P2-instrument/REPORT.md), which asks for exactly this file before anything else is done.
 
 ## Choice
 
