@@ -62,11 +62,11 @@ If the Higgs self-interaction really vanishes at the highest energy, the top-qua
 
 ## P8: In bits, which camp do the sealed rows favour if their numbers land?
 
-**State:** planned (the plan is frozen; nothing run).
+**State:** closed (done).
 
-SEED sealed fourteen predictions. Some need an empty desert and some need it populated, so they cannot all be right. This study fixes in advance how the two camps will be scored when measurements arrive, counting every number of a chosen row, including those that already look bad.
+The sealed predictions fall into two camps: those that need an empty desert and those that need it populated. We fixed in advance how they are scored. Today the populated camp is far behind, mostly because one of its predictions, the neutrino CP phase, misses the measured value. If future measurements land where the empty-desert camp says, it could earn about 7 to 12 bits, enough to pass the bar only together with Higgs inflation; but its top-mass prediction sits in tension with today's top mass.
 
-**Next step:** Plan and rule frozen and sealed; run run.py.
+**Next step:** Closed. Rescore when a threshold scan, Sigma m_nu or delta_CP arrives, by the sealed rule.
 
 ## P9: Can one resident do the work: a single new or poorly known particle that explains several facts at once?
 

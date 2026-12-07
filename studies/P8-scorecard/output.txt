@@ -1,0 +1,26 @@
+   E1 top, today: +2.87
+   E1 top, best: +6.93
+   E14 top, best: +7.54
+   E15 sum, best: +3.58
+   E10 n_s, today: -1.19
+   E10 n_s, best: +4.85
+   E12 n_s, today: -1.48
+   E12 n_s, best: +5.09
+   E12 axion, best: +2.32
+   E8 delta, today: -8.10
+   E8 delta, best: +2.02
+   E8 sum, best: +3.27
+   dm/dM: +0.95
+   charge: +3.91
+
+   H_D with E13, today: -1.04 bits
+   H_D with E10, today: -2.23 bits
+   H_D with E13, best: +7.22 bits
+   H_D with E10, best: +12.07 bits
+   H_O, today: -13.48 bits
+   H_O, best: +8.79 bits
+reading: best cases H_D +12.07, H_O +8.79: H_D; a camp above 10 bits in the best case
+
+   PASS  bits of E1 for a threshold scan on its centre: 6.93132 (target 6.93 +- 0.01)
+   PASS  bits of Higgs/R2 n_s against Planck 2018: 4.04688 (target 4.03 +- 0.02)
+all gates passed: True; may be read: True

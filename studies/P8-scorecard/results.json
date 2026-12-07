@@ -1,0 +1,53 @@
+{
+  "study": "P8",
+  "plan_sha256": "7016cf89f31f0c3510b64d6d6d8a7ca100d882e68dd430fb2225cd4ae202a667",
+  "date": "2026-12-07",
+  "code_commit": "def12b9674198b3c22cb07b14c8bfa7688947b76",
+  "device": "cpu (arithmetic)",
+  "gates": [
+    {
+      "name": "bits of E1 for a threshold scan on its centre",
+      "target": 6.93,
+      "tolerance": 0.01,
+      "value": 6.931316225178854,
+      "passed": true
+    },
+    {
+      "name": "bits of Higgs/R2 n_s against Planck 2018",
+      "target": 4.03,
+      "tolerance": 0.02,
+      "value": 4.046878956260486,
+      "passed": true
+    }
+  ],
+  "all_gates_passed": true,
+  "read": true,
+  "numbers": {
+    "parts": {
+      "E1 top, today": 2.8661536714270177,
+      "E1 top, best": 6.931316225178854,
+      "E14 top, best": 7.541650523494135,
+      "E15 sum, best": 3.5804936100745355,
+      "E10 n_s, today": -1.1898062664266498,
+      "E10 n_s, best": 4.854159898174156,
+      "E12 n_s, today": -1.479733089197708,
+      "E12 n_s, best": 5.093157641172442,
+      "E12 axion, best": 2.3169833463657756,
+      "E8 delta, today": -8.096442562369525,
+      "E8 delta, best": 2.022523937236426,
+      "E8 sum, best": 3.266525444645706,
+      "dm/dM": 0.9531562393518129,
+      "charge": 3.9068905956085187
+    },
+    "totals": {
+      "H_D with E13, today": -1.040736924181501,
+      "H_D with E10, today": -2.2305431906081505,
+      "H_D with E13, best": 7.215253537960153,
+      "H_D with E10, best": 12.069413436134308,
+      "H_O, today": -13.483066247175753,
+      "H_O, best": 8.79229977381183
+    },
+    "preference": "H_D",
+    "bar": "a camp above 10 bits in the best case"
+  }
+}
