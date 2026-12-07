@@ -1,0 +1,11 @@
+   NO_m0_0: masses 0.000e+00 8.7178e-03 5.0210e-02 eV; sum 0.05893 eV (68%: 0.05867-0.05918); m_bb 1.53 to 3.71 meV
+   NO_m0_1e-05: masses 1.000e-05 8.7178e-03 5.0210e-02 eV; sum 0.05894 eV (68%: 0.05868-0.05919); m_bb 1.52 to 3.71 meV
+   IO_m0_0: masses 4.944e-02 5.0200e-02 0.0000e+00 eV; sum 0.09964 eV (68%: 0.09883-0.10043); m_bb 18.44 to 48.59 meV
+   IO_m0_1e-05: masses 4.944e-02 5.0200e-02 1.0000e-05 eV; sum 0.09965 eV (68%: 0.09884-0.10044); m_bb 18.44 to 48.59 meV
+   N = 1: |D| = B at log10 M_N = 13.787 (m_nu = 0.0502 eV); D there -0.00190
+   N = 3: |D| = B at log10 M_N = 13.478 (m_nu = 0.0502 eV); D there -0.00190
+
+   PASS  seesaw lifetime bound, three N, 0.05 eV, through this code: 14.171 (target 14 +- 0.48)
+   PASS  m3 from the code minus the direct arithmetic, NO with m1 = 0: 0 (target 0 +- 1e-12)
+convergence of D at the N = 3 window (2000 vs 4000 steps): 6.87e-14
+all gates passed: True; converged: True; may be read: True

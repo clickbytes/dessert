@@ -38,11 +38,11 @@ The top-quark mass measured today hints that something adds a small positive pus
 
 ## P5: Can neutrino masses and the matter surplus live in an empty desert, and what does that predict?
 
-**State:** planned (the plan is frozen; nothing run).
+**State:** closed (done).
 
-Neutrinos have mass and the Universe contains more matter than antimatter, and the Standard Model explains neither. There is a published way to explain both with three light extra neutrinos that leave the desert empty. This study writes down what that version predicts, checks what has already been tested, and may seal those predictions as a new row.
+If the desert is empty in the way one published model needs, the lightest neutrino is almost massless. Then the measured mass differences fix the sum of the three neutrino masses: 0.059 eV if the masses are ordered normally, 0.100 eV if inverted. The second is already above what galaxy surveys allow, the first just below. We sealed these numbers. Heavy partner neutrinos, if they exist above about 10^13.5 GeV, would make the gap the top mass points to bigger, not smaller.
 
-**Next step:** Plan frozen; run run.py.
+**Next step:** Closed; E15 sealed. Waits for a cosmological Sigma m_nu near 0.01 eV precision and the ordering.
 
 ## P6: What do inflation and the Planck end do to the meter?
 
