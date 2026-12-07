@@ -36,7 +36,7 @@ One note per paper. The level says how the paper was read; a gate may rest only 
 | [1608.05414](1608.05414.md) | Ballesteros, Redondo, Ringwald and Tamarit, 2016 | Unifying inflation with the axion, dark matter, baryogenesis and the seesaw mechanism | L3 | P10 |
 | [1610.01639](1610.01639.md) | Ballesteros, Redondo, Ringwald and Tamarit, 2016 | Standard Model-Axion-Seesaw-Higgs Portal Inflation. Five problems of particle physics and cosmology solved in one stroke | L3 | P10 |
 | [1705.07931](1705.07931.md) | GAMBIT, 2017 | Status of the scalar singlet dark matter model | L3 | P2, P4 |
-| [1806.11281](1806.11281.md) | Athron et al., 2018 | Impact of vacuum stability, perturbativity and XENON1T on global fits of Z2 and Z3 scalar singlet dark matter | L2 | P4 |
+| [1806.11281](1806.11281.md) | Athron et al., 2018 | Impact of vacuum stability, perturbativity and XENON1T on global fits of Z2 and Z3 scalar singlet dark matter | L3 | P4 |
 | [1808.10465](1808.10465.md) | GAMBIT, 2018 | Global analyses of Higgs portal singlet dark matter models using GAMBIT | L2 | P1 |
 | [2008.01096](2008.01096.md) | Ema, Mukaida and van de Vis, 2020 | Renormalization Group Equations of Higgs-R^2 Inflation | L2 | P11 |
 | [2112.01487](2112.01487.md) | SHiP, 2021 | The SHiP experiment at the proposed CERN SPS Beam Dump Facility | L1 | P5 |
