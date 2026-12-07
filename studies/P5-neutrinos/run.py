@@ -60,7 +60,7 @@ for order, dm, sdm in (("NO", DM32_NO, S_DM32_NO), ("IO", DM32_IO, S_DM32_IO)):
         m1, m2, m3 = masses(m0, DM21, dm, order)
         lo, hi = mbb_range(m1, m2, m3, S12, S13)
         dd = dm + sdm * z[1]
-        a, b, cc = masses(m0, draws["dm21"], dd, order)
+        a, b, cc = np.broadcast_arrays(*masses(m0, draws["dm21"], dd, order))
         sums = a + b + cc
         # m_bb extremes over the phases are analytic: |x +- y +- z| combinations; use the scan on 400 draws
         idx = np.arange(400)
