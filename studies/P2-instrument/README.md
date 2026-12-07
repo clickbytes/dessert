@@ -16,7 +16,7 @@ Studies P3 to P7 all use this instrument. It is the only place where a transcrip
 
 ## Gates
 
-Three, listed in `study.toml`; their tolerances are fixed in PLAN.md before the extension is run. (a) Khan and Rakshit, table 2, two points. (b) GAMBIT 2017, section 4.4. (c) Elias-Miró et al. 2011, the seesaw bound.
+Nine, listed in `study.toml`, with targets and tolerances fixed in the frozen [PLAN.md](PLAN.md): five from Khan and Rakshit (tables 1 and 2), three from GAMBIT 2017 §4.4 (one of them a calibration of the top mass), and the seesaw bound of Elias-Miró et al. 2011, read as a vacuum-lifetime bound ([decision 0003](../../decisions/0003-seesaw-gate-is-a-lifetime-bound.md)).
 
 ## Output
 
@@ -39,4 +39,4 @@ Passing the gates shows that the formulas are transcribed and normalised correct
 
 ## Next step
 
-Read the beta functions of the singlet and of the right-handed neutrino at L3 with their normalisations, write PLAN.md with the three gates and their tolerances, freeze it, then extend `dessert.engine`.
+Build the extension (`src/dessert/extended.py`, `lifetime.py`) and its tests as PLAN.md section 1 says, then run the nine gates with `run.py`.

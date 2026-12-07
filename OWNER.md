@@ -14,11 +14,11 @@ We keep one list of everything that could exist between the heaviest known parti
 
 ## P2: Does the engine reproduce the printed transfers?
 
-**State:** reading (the literature is being read).
+**State:** planned (the plan is frozen; nothing run).
 
 Before we compute anything new, the calculator must reproduce three numbers that other groups have already published: two for an extra scalar particle and one for heavy neutrinos. If it does not, nothing is read from it. The calculator for the Standard Model alone is inherited from SEED and already tested; the extension is not written yet.
 
-**Next step:** Read the beta functions of the singlet and of the right-handed neutrino at L3 with their normalisations, write PLAN.md with the three gates and their tolerances, freeze it, then extend `dessert.engine`.
+**Next step:** Build the extension (src/dessert/extended.py, lifetime.py) and its tests as PLAN.md section 1 says, then run the nine gates with run.py.
 
 ## P3: How much of each resident fits in the budget?
 
