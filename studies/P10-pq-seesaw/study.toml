@@ -1,13 +1,27 @@
 id = "P10"
 title = "Can a Peccei-Quinn field with right-handed neutrinos (SMASH) meet the conditions of the project at once?"
 short = "PQ + neutrinos"
-status = "idea"
+status = "planned"
 question = "Can a Peccei-Quinn field with right-handed neutrinos (SMASH) meet the conditions of the project at once?"
 plain = "One extra field that solves the strong-CP puzzle (its quantum is the axion, a dark-matter candidate) can also give the neutrinos their mass through heavy partners. This study asks whether that single package can also make the Higgs self-coupling and its slope vanish at the Planck scale, with all the known facts satisfied together. It first counts free settings against conditions: with as many settings as conditions it predicts nothing, and then the answer is a plain no."
-next = "Wait for P2 and P3. Read at L3: the SMASH papers (potential, thresholds, printed stability numbers), the complex-singlet jump in 1203.0237, the axion abundance and haloscope ranges, and the Shaposhnikov-Wetterich conditions."
+next = "Plan frozen; run run.py."
 depends = ["P2", "P3"]
 
 [plan]
-sha256 = ""
-frozen = ""
+sha256 = "4700a1bd13cab047534523ab7715390da8babd59e090ce1abad2cfe24737d615"
+frozen = "2026-12-07"
 history = []
+
+[[gate]]
+name = "lambda(M_Pl) at the reference point of 1307.3536"
+source = "1307.3536"
+target = "-0.0143"
+tolerance = "0.0001"
+status = "open"
+
+[[gate]]
+name = "log10 instability scale at M_t 172.57 (SEED iteration 159)"
+source = "SEED: iteration 159"
+target = "10.652"
+tolerance = "0.05"
+status = "open"

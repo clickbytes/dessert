@@ -15,7 +15,7 @@ Every study, its state and its gates. Source of truth: `studies/*/study.toml`. R
 | P7 | [What does the top mass say about the desert, before and after a threshold scan?](studies/P7-meter/README.md) | **closed** | P2 | 4 of 4 | 2026-12-07 |
 | P8 | [In bits, which camp do the sealed rows favour if their numbers land?](studies/P8-scorecard/README.md) | **idea** | P4, P5, P6, P7, P9, P10 | — | — |
 | P9 | [Can one resident do the work: a single new or poorly known particle that explains several facts at once?](studies/P9-one-resident/README.md) | **idea** | P2, P3 | — | — |
-| P10 | [Can a Peccei-Quinn field with right-handed neutrinos (SMASH) meet the conditions of the project at once?](studies/P10-pq-seesaw/README.md) | **idea** | P2, P3 | — | — |
+| P10 | [Can a Peccei-Quinn field with right-handed neutrinos (SMASH) meet the conditions of the project at once?](studies/P10-pq-seesaw/README.md) | **planned** | P2, P3 | 0 of 2 | 2026-12-07 |
 
 States: **idea**: a question, not yet read; **reading**: the literature is being read; **planned**: the plan is frozen; nothing run; **validated**: the instrument passed its gates; **run**: run; report and review to write; **closed**: done.
 
@@ -32,7 +32,7 @@ flowchart LR
   P7["P7 meter<br/>closed"]:::closed
   P8["P8 scorecard<br/>idea"]:::idea
   P9["P9 one resident<br/>idea"]:::idea
-  P10["P10 PQ + neutrinos<br/>idea"]:::idea
+  P10["P10 PQ + neutrinos<br/>planned"]:::planned
   P2 --> P3
   P3 --> P4
   P3 --> P5
@@ -81,3 +81,5 @@ A gate is a printed number that the instrument must reproduce before anything is
 | P7 | d lambda(M_Pl) / d M_t per GeV (eq. 61) | 1307.3536 | -0.0066 | 0.0007 | passed |
 | P7 | lambda(M_Pl) change for alpha_s + 0.0007 (eq. 61) | 1307.3536 | 0.0018 | 0.0002 | passed |
 | P7 | d lambda(M_Pl) / d M_h per GeV (eq. 61) | 1307.3536 | 0.0029 | 0.0003 | passed |
+| P10 | lambda(M_Pl) at the reference point of 1307.3536 | 1307.3536 | -0.0143 | 0.0001 | open |
+| P10 | log10 instability scale at M_t 172.57 (SEED iteration 159) | SEED: iteration 159 | 10.652 | 0.05 | open |

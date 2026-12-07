@@ -78,8 +78,8 @@ Maybe there is not a crowd of unknown particles between the known world and the 
 
 ## P10: Can a Peccei-Quinn field with right-handed neutrinos (SMASH) meet the conditions of the project at once?
 
-**State:** idea (a question, not yet read).
+**State:** planned (the plan is frozen; nothing run).
 
 One extra field that solves the strong-CP puzzle (its quantum is the axion, a dark-matter candidate) can also give the neutrinos their mass through heavy partners. This study asks whether that single package can also make the Higgs self-coupling and its slope vanish at the Planck scale, with all the known facts satisfied together. It first counts free settings against conditions: with as many settings as conditions it predicts nothing, and then the answer is a plain no.
 
-**Next step:** Wait for P2 and P3. Read at L3: the SMASH papers (potential, thresholds, printed stability numbers), the complex-singlet jump in 1203.0237, the axion abundance and haloscope ranges, and the Shaposhnikov-Wetterich conditions.
+**Next step:** Plan frozen; run run.py.

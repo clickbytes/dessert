@@ -21,3 +21,9 @@ Not yet written. A gate needs a printed stability number of SMASH read at L3, an
 ## What it will not decide
 
 Whether the axion exists, or that this model is the right one. It tests whether the project's conditions leave it any room.
+
+## Sources
+
+- [1608.05414](../../literature/1608.05414.md)
+- [1610.01639](../../literature/1610.01639.md)
+- [1203.0237](../../literature/1203.0237.md)
