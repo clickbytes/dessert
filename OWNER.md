@@ -30,11 +30,11 @@ We drew a map for each kind of new particle: how much it would shift the Higgs s
 
 ## P4: Is there a dark-matter particle that is allowed, is all of dark matter, and fills the meter?
 
-**State:** planned (the plan is frozen; nothing run).
+**State:** closed (done).
 
-The top-quark mass measured today hints that something adds a small positive push. The simplest candidate would be a dark-matter particle tied to the Higgs field. A first hand estimate says that the version which would do the job is excluded by dark-matter detectors by a factor of about twenty. This study checks that estimate properly.
+The simplest particle that could supply the positive push the top mass points to would be a dark-matter particle tied to the Higgs field. We computed how strongly it would have to be tied: then dark-matter detectors would have seen it, by a factor of at least twenty, or, if it is heavier than about 700 GeV, there would be more dark matter than there is. So that particle is ruled out; whatever fills the gap is something else.
 
-**Next step:** Plan frozen; run run.py.
+**Next step:** Closed (negative). Optional: read the real LZ curve (HEPData record 155182) to sharpen the factor.
 
 ## P5: Can neutrino masses and the matter surplus live in an empty desert, and what does that predict?
 

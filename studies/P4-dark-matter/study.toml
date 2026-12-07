@@ -1,10 +1,10 @@
 id = "P4"
 title = "Is there a dark-matter particle that is allowed, is all of dark matter, and fills the meter?"
 short = "dark matter"
-status = "planned"
+status = "closed"
 question = "Is there a dark-matter particle that is allowed, is all of dark matter, and fills the meter?"
-plain = "The top-quark mass measured today hints that something adds a small positive push. The simplest candidate would be a dark-matter particle tied to the Higgs field. A first hand estimate says that the version which would do the job is excluded by dark-matter detectors by a factor of about twenty. This study checks that estimate properly."
-next = "Plan frozen; run run.py."
+plain = "The simplest particle that could supply the positive push the top mass points to would be a dark-matter particle tied to the Higgs field. We computed how strongly it would have to be tied: then dark-matter detectors would have seen it, by a factor of at least twenty, or, if it is heavier than about 700 GeV, there would be more dark matter than there is. So that particle is ruled out; whatever fills the gap is something else."
+next = "Closed (negative). Optional: read the real LZ curve (HEPData record 155182) to sharpen the factor."
 depends = ["P3"]
 
 [plan]
@@ -17,11 +17,11 @@ name = "relic-line lam_hS at 795 GeV (fit of 1306.4710) against the point of 140
 source = "1407.6015"
 target = "0.239"
 tolerance = "0.024"
-status = "open"
+status = "passed"
 
 [[gate]]
 name = "lambda(M_Pl) at the 1407.6015 point that gives zero, through this code"
 source = "1407.6015"
 target = "0"
 tolerance = "0.0005"
-status = "open"
+status = "passed"
