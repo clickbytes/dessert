@@ -29,8 +29,8 @@ Reported, not a gate: for one neutrino generation the bound is 10^14.449 GeV.
 - It shows that the one-loop singlet terms, as converted to the house convention, reproduce 1407.6015's two printed points to 1 to 2 % (lambda(M_Pl), kappa(M_Pl), lambda_S(M_Pl)), given inputs of three to six figures; and that the neutrino terms with the lifetime criterion of decision 0003 give a bound within a factor of 1.5 of the printed 10^14.
 - It does not test the Standard Model part against the paper beyond the 0.8 % gap, the neutrino terms beyond one printed figure, the two-loop terms of the new fields (the instrument has none), or the GAMBIT convention. The factor of 2.05 seen in attempt 1 between GAMBIT's singlet effect and ours is unexplained.
 - The three numbers marked as arithmetic in `PLAN.md` section 1 (1/16 pi^2 in eqs. 6-7, 3/2 + N, the factor N in traces) stay arithmetic: the one-generation case equals the printed formula, N = 3 is an extension. The seesaw gate's distance from the target (0.17 in log10) is inside its tolerance, and the N = 1 result is 0.45 away, so the choice of N moves this gate by 0.28, within the tolerance of 0.48.
-- Passing six gates after a failed first attempt, with changes chosen after the data, is weaker evidence than six gates passed at the first attempt. `REVIEW.md` must say so.
+- Passing six gates after a failed first attempt, with changes chosen after the data, is weaker evidence than six gates passed at the first attempt. [REVIEW.md](REVIEW.md) says so.
 
 ## 4. Status
 
-P2 is `validated`: P3, P6, P7 and P9 may read from the instrument within the limits above. `REVIEW.md` (six questions) is not written yet; the study does not close without it.
+P2 is `validated`: P3, P6, P7 and P9 may read from the instrument within the limits above. [REVIEW.md](REVIEW.md) is written. The state stays `validated`: P2 is the instrument that later studies use, and it is closed when the owner has read the review.
