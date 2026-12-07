@@ -1,0 +1,109 @@
+{
+  "study": "P2",
+  "plan_sha256": "ade8b9bb7cba4172685226a208571f5dea2edbe8837a26458bcc2909ed26999e",
+  "date": "2026-12-07",
+  "code_commit": "0e33f52f2b9babf7e21ceffd2f197e56e457d092",
+  "device": "cpu float64 (numpy)",
+  "gates": [
+    {
+      "name": "KR-0: Standard Model lambda(1.2e19 GeV) from table 1",
+      "target": -0.0123196,
+      "tolerance": 0.0001,
+      "value": -0.012423002484756463,
+      "passed": false
+    },
+    {
+      "name": "KR-a: lambda(M_Pl) at M_S 795 GeV, kappa 0.239, lam_S 0.389 (their convention)",
+      "target": 0.0,
+      "tolerance": 0.0005,
+      "value": -4.4006024543484566e-05,
+      "passed": true
+    },
+    {
+      "name": "KR-b: lambda(M_Pl) at M_S 620 GeV, kappa 0.185, lam_S 1 (their convention)",
+      "target": -0.0029,
+      "tolerance": 0.0005,
+      "value": -0.0029634334852751136,
+      "passed": true
+    },
+    {
+      "name": "KR-c: kappa(M_Pl) at the KR-b point",
+      "target": 0.424,
+      "tolerance": 0.005,
+      "value": 0.4234508398949312,
+      "passed": true
+    },
+    {
+      "name": "KR-d: lam_S(M_Pl) at the KR-b point (their convention)",
+      "target": 4.66,
+      "tolerance": 0.1,
+      "value": 4.654054374298397,
+      "passed": true
+    },
+    {
+      "name": "GAMBIT-0: M_t (GeV) at which the SM's smallest lambda is -0.037631 (calibration)",
+      "target": 173.34,
+      "tolerance": 6.84,
+      "value": 176.7571635870812,
+      "passed": true
+    },
+    {
+      "name": "GAMBIT-lambda: smallest lambda at lam_hS 0.5, m_S 1.3 TeV",
+      "target": 0.0522133,
+      "tolerance": 0.005,
+      "value": 0.006351706550733215,
+      "passed": false
+    },
+    {
+      "name": "GAMBIT-mu: log10 of the scale (GeV) of that minimum",
+      "target": 9.146,
+      "tolerance": 0.3,
+      "value": 10.355347245333437,
+      "passed": false
+    },
+    {
+      "name": "seesaw: log10 M_N* (GeV) where the vacuum lifetime equals the age of the universe, m_nu 0.05 eV, three N (decision 0003)",
+      "target": 14.0,
+      "tolerance": 0.48,
+      "value": NaN,
+      "passed": false
+    }
+  ],
+  "all_gates_passed": false,
+  "read": false,
+  "numbers": {
+    "values_2000": {
+      "KR-0": -0.012423002484756463,
+      "KR-a": -4.4006024543484566e-05,
+      "KR-b": -0.0029634334852751136,
+      "KR-c": 0.4234508398949312,
+      "KR-d": 4.654054374298397,
+      "GAMBIT-0": 176.7571635870812,
+      "GAMBIT-lambda": 0.006351706550733215,
+      "GAMBIT-mu": 10.355347245333437,
+      "seesaw": NaN
+    },
+    "values_4000": {
+      "KR-0": -0.01242300248482129,
+      "KR-a": -3.7837558208168196e-05,
+      "KR-b": -0.0029652669299791556,
+      "KR-c": 0.42339925496673536,
+      "KR-d": 4.653267805693907,
+      "GAMBIT-0": 176.75716351089767,
+      "GAMBIT-lambda": 0.00635170706006102,
+      "GAMBIT-mu": 10.355347245237084,
+      "seesaw": NaN
+    },
+    "reported": {
+      "seesaw_log10_MN_one_generation": 14.44869885274602,
+      "gambit_SM_min_scale_GeV": 7.304897058327194e+16,
+      "gambit_SM_min_scale_printed_GeV": 2.514e+17,
+      "gambit_bestfit_min": -0.03763094638452468,
+      "gambit_bestfit_min_scale_GeV": 7.304897058327194e+16,
+      "gambit_bestfit_printed": [
+        -0.0375935,
+        2.523e+17
+      ]
+    }
+  }
+}

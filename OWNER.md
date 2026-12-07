@@ -18,7 +18,7 @@ We keep one list of everything that could exist between the heaviest known parti
 
 Before we compute anything new, the calculator must reproduce three numbers that other groups have already published: two for an extra scalar particle and one for heavy neutrinos. If it does not, nothing is read from it. The calculator for the Standard Model alone is inherited from SEED and already tested; the extension is not written yet.
 
-**Next step:** Build the extension (src/dessert/extended.py, lifetime.py) and its tests as PLAN.md section 1 says, then run the nine gates with run.py.
+**Next step:** The first run failed four gates and was not converged (REPORT.md). The owner decides whether to open a second attempt: a decision file, then a dated amendment of PLAN.md; see REPORT.md section 4.
 
 ## P3: How much of each resident fits in the budget?
 

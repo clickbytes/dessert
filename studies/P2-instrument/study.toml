@@ -4,7 +4,7 @@ short = "instrument"
 status = "planned"
 question = "Does the engine reproduce the printed transfers?"
 plain = "Before we compute anything new, the calculator must reproduce three numbers that other groups have already published: two for an extra scalar particle and one for heavy neutrinos. If it does not, nothing is read from it. The calculator for the Standard Model alone is inherited from SEED and already tested; the extension is not written yet."
-next = "Build the extension (src/dessert/extended.py, lifetime.py) and its tests as PLAN.md section 1 says, then run the nine gates with run.py."
+next = "The first run failed four gates and was not converged (REPORT.md). The owner decides whether to open a second attempt: a decision file, then a dated amendment of PLAN.md; see REPORT.md section 4."
 depends = []
 
 [plan]
@@ -17,60 +17,60 @@ name = "KR-0: Standard Model lambda(1.2e19 GeV) from table 1"
 source = "1407.6015"
 target = "-0.0123196"
 tolerance = "0.0001"
-status = "open"
+status = "failed"
 
 [[gate]]
 name = "KR-a: lambda(M_Pl) at M_S 795 GeV, kappa 0.239, lam_S 0.389 (their convention)"
 source = "1407.6015"
 target = "0"
 tolerance = "0.0005"
-status = "open"
+status = "passed"
 
 [[gate]]
 name = "KR-b: lambda(M_Pl) at M_S 620 GeV, kappa 0.185, lam_S 1 (their convention)"
 source = "1407.6015"
 target = "-0.0029"
 tolerance = "0.0005"
-status = "open"
+status = "passed"
 
 [[gate]]
 name = "KR-c: kappa(M_Pl) at the KR-b point"
 source = "1407.6015"
 target = "0.424"
 tolerance = "0.005"
-status = "open"
+status = "passed"
 
 [[gate]]
 name = "KR-d: lam_S(M_Pl) at the KR-b point (their convention)"
 source = "1407.6015"
 target = "4.66"
 tolerance = "0.1"
-status = "open"
+status = "passed"
 
 [[gate]]
 name = "GAMBIT-0: M_t (GeV) at which the SM's smallest lambda is -0.037631 (calibration)"
 source = "1705.07931"
 target = "173.34"
 tolerance = "6.84"
-status = "open"
+status = "passed"
 
 [[gate]]
 name = "GAMBIT-lambda: smallest lambda at lam_hS 0.5, m_S 1.3 TeV"
 source = "1705.07931"
 target = "0.0522133"
 tolerance = "0.005"
-status = "open"
+status = "failed"
 
 [[gate]]
 name = "GAMBIT-mu: log10 of the scale (GeV) of that minimum"
 source = "1705.07931"
 target = "9.146"
 tolerance = "0.3"
-status = "open"
+status = "failed"
 
 [[gate]]
 name = "seesaw: log10 M_N* (GeV) where the vacuum lifetime equals the age of the universe, m_nu 0.05 eV, three N (decision 0003)"
 source = "1112.3022"
 target = "14"
 tolerance = "0.48"
-status = "open"
+status = "failed"
