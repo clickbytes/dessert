@@ -22,11 +22,11 @@ Before we compute anything new, the calculator must reproduce numbers that other
 
 ## P3: How much of each resident fits in the budget?
 
-**State:** planned (the plan is frozen; nothing run).
+**State:** closed (done).
 
-For each kind of new particle we draw a map: its mass on one axis, the strength of its tie to the Higgs field on the other. The map shows where the particle would be invisible to our test, and where it would shift the predicted top-quark mass by a measurable amount.
+We drew a map for each kind of new particle: how much it would shift the Higgs self-interaction at the Planck scale. Extra bosons push it up and can fill the gap the top mass points to; heavy neutrinos push it down and make the gap worse. A scalar near the TeV fills it with a medium-strength tie to the Higgs; a scalar that also has its own vacuum value fills it with a weak tie at any mass, even far beyond any collider.
 
-**Next step:** Plan frozen; run run.py.
+**Next step:** Closed. P4 tests the TeV singlet against direct detection; P9 and P10 use the vacuum-value singlet.
 
 ## P4: Is there a dark-matter particle that is allowed, is all of dark matter, and fills the meter?
 

@@ -25,7 +25,7 @@ One note per paper. The level says how the paper was read; a gate may rest only 
 | [1203.0156](1203.0156.md) | Lebedev, 2012 | On Stability of the Electroweak Vacuum and the Higgs Portal | L3 | P1, P2, P3 |
 | [1203.0237](1203.0237.md) | Elias-Miró, Espinosa, Giudice, Lee and Strumia, 2012 | Stabilization of the Electroweak Vacuum by a Scalar Threshold Effect | L3 | P1, P2, P3 |
 | [1303.7244](1303.7244.md) | Farina, Pappadopulo and Strumia, 2013 | A modified naturalness principle and its experimental tests | L3 | P1, P5 |
-| [1306.4710](1306.4710.md) | Cline, Kainulainen, Scott and Weniger, 2013 | Update on scalar singlet dark matter | L2 | P4 |
+| [1306.4710](1306.4710.md) | Cline, Kainulainen, Scott and Weniger, 2013 | Update on scalar singlet dark matter | L3 | P4 |
 | [1307.3536](1307.3536.md) | Buttazzo, Degrassi, Giardino, Giudice, Sala, Salvio and Strumia, 2013 | Investigating the near-criticality of the Higgs boson | L3 | P2, P7 |
 | [1307.5193](1307.5193.md) | Branchina and Messina, 2013 | Stability, Higgs Boson Mass and New Physics | L3 | P6 |
 | [1407.4081](1407.4081.md) | Bagnaschi, Giudice, Slavich and Strumia, 2014 | Higgs Mass and Unnatural Supersymmetry | L2 | P1 |

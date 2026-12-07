@@ -1,10 +1,10 @@
 id = "P3"
 title = "How much of each resident fits in the budget?"
 short = "map"
-status = "planned"
+status = "closed"
 question = "How much of each resident fits in the budget?"
-plain = "For each kind of new particle we draw a map: its mass on one axis, the strength of its tie to the Higgs field on the other. The map shows where the particle would be invisible to our test, and where it would shift the predicted top-quark mass by a measurable amount."
-next = "Plan frozen; run run.py."
+plain = "We drew a map for each kind of new particle: how much it would shift the Higgs self-interaction at the Planck scale. Extra bosons push it up and can fill the gap the top mass points to; heavy neutrinos push it down and make the gap worse. A scalar near the TeV fills it with a medium-strength tie to the Higgs; a scalar that also has its own vacuum value fills it with a weak tie at any mass, even far beyond any collider."
+next = "Closed. P4 tests the TeV singlet against direct detection; P9 and P10 use the vacuum-value singlet."
 depends = ["P2"]
 
 [plan]
@@ -17,18 +17,18 @@ name = "G1 at lam_hS = 0 has D = 0"
 source = "SEED: definition"
 target = "0"
 tolerance = "1e-12"
-status = "open"
+status = "passed"
 
 [[gate]]
 name = "KR-b point through the grid code"
 source = "1407.6015"
 target = "-0.0029"
 tolerance = "0.0005"
-status = "open"
+status = "passed"
 
 [[gate]]
 name = "seesaw bound, three N, m_nu 0.05 eV, through the grid code"
 source = "1112.3022"
 target = "14"
 tolerance = "0.48"
-status = "open"
+status = "passed"
