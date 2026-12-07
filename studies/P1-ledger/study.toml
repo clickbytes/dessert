@@ -1,13 +1,13 @@
 id = "P1"
 title = "Who must live in the desert, and what does each transfer?"
 short = "ledger"
-status = "reading"
+status = "planned"
 question = "Who must live in the desert, and what does each transfer?"
 plain = "We keep one list of everything that could exist between the heaviest known particle and the energy where gravity takes over. For each candidate the list says how much it would push the Higgs field's self-interaction up or down on the way. The first version of the list is in the charter; some of its rows still rest on papers read only in part."
 next = "Read four open topics (the status of keV sterile-neutrino dark matter, the bounds on heavy neutral leptons, global fits of the scalar singlet after LZ 2024, the scalaron's coupling to the Higgs) and raise every row of the ledger to a source at L3 or a computed value."
 depends = []
 
 [plan]
-sha256 = ""
-frozen = ""
+sha256 = "78848f57a9d667520324284ac168e2fee8fd811dd1aab6a792d0cbc6120caac6"
+frozen = "2026-12-07"
 history = []

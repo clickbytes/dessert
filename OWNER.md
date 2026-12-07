@@ -6,7 +6,7 @@ One paragraph per study, written without formulas. Source: the `plain` and `next
 
 ## P1: Who must live in the desert, and what does each transfer?
 
-**State:** reading (the literature is being read).
+**State:** planned (the plan is frozen; nothing run).
 
 We keep one list of everything that could exist between the heaviest known particle and the energy where gravity takes over. For each candidate the list says how much it would push the Higgs field's self-interaction up or down on the way. The first version of the list is in the charter; some of its rows still rest on papers read only in part.
 
