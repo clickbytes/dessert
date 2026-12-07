@@ -1,0 +1,16 @@
+P10: Lambda_I = 4.044e+10 GeV at row A; draws: log10 16/50/84% = 10.02/10.61/11.36; stable to M_Pl in 0.01% of draws
+   beta_lambda(M_Pl), SM: +0.000167; spread over the draws sigma_beta = 0.000010
+   m_rho 1.00e+08: delta for F1 = 0.01124; beta(M_Pl) = +0.000070
+   m_rho 2.72e+08: delta for F1 = 0.01135; beta(M_Pl) = +0.000070
+   m_rho 7.40e+08: delta for F1 = 0.01144; beta(M_Pl) = +0.000070
+   m_rho 2.01e+09: delta for F1 = 0.01152; beta(M_Pl) = +0.000070
+   m_rho 5.47e+09: delta for F1 = 0.01157; beta(M_Pl) = +0.000070
+   m_rho 1.49e+10: delta for F1 = 0.01161; beta(M_Pl) = +0.000070
+   m_rho 4.04e+10: delta for F1 = 0.01163; beta(M_Pl) = +0.000070
+   m_rho 4.04e+10: delta for F1 = 0.01163; beta(M_Pl) = +0.000070
+   largest change of beta(M_Pl) by the F1 jump: 9.72e-05 (sigma_beta 9.59e-06)
+
+   PASS  lambda(M_Pl) at the reference point of 1307.3536: -0.0143614 (target -0.0143 +- 0.0001)
+   PASS  log10 instability scale at M_t 172.57 (SEED iteration 159): 10.6522 (target 10.652 +- 0.05)
+decision: the jump moves beta(M_Pl) by more than sigma_beta: see the F1+F2 rows; window top = Lambda_I (the SM instability scale, an input)
+convergence (2000 vs 4000 steps at the middle point): 7.0e-14; all gates passed: True; may be read: True

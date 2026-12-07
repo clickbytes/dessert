@@ -78,8 +78,8 @@ Could a single new particle explain both the gap the top mass points to and some
 
 ## P10: Can a Peccei-Quinn field with right-handed neutrinos (SMASH) meet the conditions of the project at once?
 
-**State:** planned (the plan is frozen; nothing run).
+**State:** closed (done).
 
-One extra field that solves the strong-CP puzzle (its quantum is the axion, a dark-matter candidate) can also give the neutrinos their mass through heavy partners. This study asks whether that single package can also make the Higgs self-coupling and its slope vanish at the Planck scale, with all the known facts satisfied together. It first counts free settings against conditions: with as many settings as conditions it predicts nothing, and then the answer is a plain no.
+A popular model (SMASH) adds an axion, heavy neutrinos and a field that gives the Higgs a small push upward at a very high energy. We checked whether demanding that the Higgs self-interaction and its rate of change both vanish at the Planck energy would pin down that model. It does not: the push can be placed anywhere below about 4 x 10^10 GeV, and the rate of change stays the same wherever it is placed. So the axion mass is not fixed by this route.
 
-**Next step:** Plan frozen; run run.py.
+**Next step:** Closed (negative).
