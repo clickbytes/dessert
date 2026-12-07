@@ -7,8 +7,10 @@ singlet S:  (1/2) lam_hS S^2 |H|^2 + (1/4) lam_S S^4.   In it:
 Every function returns house-convention couplings. Sources: literature/ notes of the same arXiv numbers.
 
 Status of each conversion. The portal normalisations are fixed by the papers' own one-loop terms and thresholds, which
-were read (tests/test_framework.py checks them against each other). The normalisations of the singlet's self-coupling
-in from_khan_rakshit and from_gambit are written from memory: study P2 must confirm them at L3 before its gates are run.
+were read (tests/test_framework.py checks them against each other). The self-coupling of from_khan_rakshit was
+confirmed at L3 in study P2 (1407.6015 eq. 2, (lam_S/4!) S^4, and eq. 7, whose 3 lam_S^2 + 12 kappa^2 becomes
+18 lam_s^2 + 2 lam_hS^2 in ours; tests/test_extended.py). That of from_gambit is still from memory; P2 uses GAMBIT only
+with lam_S = 0, where it does not matter.
 Papers whose normalisation has not been confirmed (Gonderinger et al. 0910.3167, Farina et al. 1303.7244) have no
 function here on purpose.
 """
