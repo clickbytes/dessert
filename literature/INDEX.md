@@ -40,3 +40,4 @@ One note per paper. The level says how the paper was read; a gate may rest only 
 | [2406.09971](2406.09971.md) | ATLAS, 2024 | Combination of searches for Higgs boson pair production in pp collisions at 13 TeV with the ATLAS detector | L1 | P1 |
 | [2410.17036](2410.17036.md) | LZ, 2024 | Dark Matter Search Results from 4.2 Tonne-Years of Exposure of the LUX-ZEPLIN (LZ) Experiment | L1 | P4 |
 | [2504.00672](2504.00672.md) | ATLAS and CMS, 2025 | Highlights of the HL-LHC physics projections by ATLAS and CMS | L2 | P1 |
+| [2505.02408](2505.02408.md) | Escudero and Hambye, 2025 | The Simplest Dark Matter Model at the Edge of Perturbativity | L1 | P4 |

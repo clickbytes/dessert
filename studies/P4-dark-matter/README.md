@@ -33,6 +33,7 @@ Only the scalar singlet with a Z2 symmetry. Other dark-matter models are named i
 - [1705.07931](../../literature/1705.07931.md)
 - [1806.11281](../../literature/1806.11281.md)
 - [1407.6015](../../literature/1407.6015.md)
+- [2505.02408](../../literature/2505.02408.md) (L1, a pointer: a fit of the singlet made after LZ 2024)
 
 ## Next step
 
