@@ -38,7 +38,7 @@ One note per paper. The level says how the paper was read; a gate may rest only 
 | [1808.10465](1808.10465.md) | GAMBIT, 2018 | Global analyses of Higgs portal singlet dark matter models using GAMBIT | L2 | P1 |
 | [2112.01487](2112.01487.md) | SHiP, 2021 | The SHiP experiment at the proposed CERN SPS Beam Dump Facility | L1 | P5 |
 | [2406.09971](2406.09971.md) | ATLAS, 2024 | Combination of searches for Higgs boson pair production in pp collisions at 13 TeV with the ATLAS detector | L1 | P1 |
-| [2410.17036](2410.17036.md) | LZ, 2024 | Dark Matter Search Results from 4.2 Tonne-Years of Exposure of the LUX-ZEPLIN (LZ) Experiment | L1 | P4 |
+| [2410.17036](2410.17036.md) | LZ, 2024 | Dark Matter Search Results from 4.2 Tonne-Years of Exposure of the LUX-ZEPLIN (LZ) Experiment | L2 | P4 |
 | [2504.00672](2504.00672.md) | ATLAS and CMS, 2025 | Highlights of the HL-LHC physics projections by ATLAS and CMS | L2 | P1 |
 | [2505.02408](2505.02408.md) | Escudero and Hambye, 2025 | The Simplest Dark Matter Model at the Edge of Perturbativity | L1 | P4 |
 | [pdg-2026-top-alphas](pdg-2026-top-alphas.md) | Particle Data Group (F. Takahashi et al.), 2026 | Review of Particle Physics 2026: t-quark mass listing and the QCD review (alpha_s) | L2 | P7 |
