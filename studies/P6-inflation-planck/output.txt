@@ -1,0 +1,23 @@
+P6: critical top pole mass 170.972 GeV at 1.22e19, 170.946 at 2.435e18 (shift -0.026 GeV = 0.09 B)
+   D_obs (row A inputs): +0.01047 at 1.22e19, +0.01068 at 2.435e18
+   slope d lambda / d M_t at M_Pl: -0.00648 per GeV; convergence of the critical mass (800 vs 1600 steps): 4.0e-10 GeV
+   xi    15 (M_J 1.62e+17 GeV), jump +0.0080: D = +0.00769 = +4.0 B
+   xi    15 (M_J 1.62e+17 GeV), jump -0.0080: D = -0.00761 = -4.0 B
+   xi    15 (M_J 1.62e+17 GeV), jump +0.0133: D = +0.01283 = +6.8 B
+   xi    15 (M_J 1.62e+17 GeV), jump -0.0133: D = -0.01261 = -6.6 B
+   xi    15 (M_J 1.62e+17 GeV), jump +0.0150: D = +0.01448 = +7.6 B
+   xi    15 (M_J 1.62e+17 GeV), jump -0.0150: D = -0.01420 = -7.5 B
+   xi    15 (M_J 1.62e+17 GeV), jump +0.0290: D = +0.02825 = +14.9 B
+   xi    15 (M_J 1.62e+17 GeV), jump -0.0290: D = -0.02721 = -14.3 B
+   xi  1500 (M_J 1.62e+15 GeV), jump +0.0080: D = +0.00741 = +3.9 B
+   xi  1500 (M_J 1.62e+15 GeV), jump -0.0080: D = -0.00726 = -3.8 B
+   xi  1500 (M_J 1.62e+15 GeV), jump +0.0133: D = +0.01241 = +6.5 B
+   xi  1500 (M_J 1.62e+15 GeV), jump -0.0133: D = -0.01199 = -6.3 B
+   xi  1500 (M_J 1.62e+15 GeV), jump +0.0150: D = +0.01403 = +7.4 B
+   xi  1500 (M_J 1.62e+15 GeV), jump -0.0150: D = -0.01349 = -7.1 B
+   xi  1500 (M_J 1.62e+15 GeV), jump +0.0290: D = +0.02763 = +14.5 B
+   xi  1500 (M_J 1.62e+15 GeV), jump -0.0290: D = -0.02561 = -13.5 B
+   PASS  lambda(M_Pl) at the reference point of 1307.3536: -0.0143614 (target -0.0143 +- 0.0001)
+   PASS  shift of the critical top mass, 1.22e19 to 2.44e18 GeV (GeV): -0.0258826 (target -0.02 +- 0.02)
+Planck end harmless (shift < 0.25 B): True; every printed jump above B: True
+all gates passed: True; converged: True; may be read: True

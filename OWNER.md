@@ -46,11 +46,11 @@ Neutrinos have mass and the Universe contains more matter than antimatter, and t
 
 ## P6: What do inflation and the Planck end do to the meter?
 
-**State:** planned (the plan is frozen; nothing run).
+**State:** closed (done).
 
-Two things at the far end could move the result. Inflation driven by the Higgs field brings a sudden step of unknown size. And nobody knows the exact energy at which the condition should be imposed. This study puts a number on both.
+Two things at the far end could move the result. The exact energy at which the condition is imposed hardly matters: moving it by a factor of five shifts the predicted top mass by 0.03 GeV. But if the Higgs field drove inflation, the theory brings a sudden step in the self-interaction, and every size printed for that step is four to fifteen times the whole budget. So the top-mass test is only a clean test if such a step is small, which nobody has shown.
 
-**Next step:** Plan frozen; run run.py.
+**Next step:** Closed. Open: the sign of the Higgs-inflation jump (1412.3811 eq. 15) and the scalaron coupling.
 
 ## P7: What does the top mass say about the desert, before and after a threshold scan?
 

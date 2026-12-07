@@ -11,7 +11,7 @@ Every study, its state and its gates. Source of truth: `studies/*/study.toml`. R
 | P3 | [How much of each resident fits in the budget?](studies/P3-map/README.md) | **closed** | P2 | 3 of 3 | 2026-12-07 |
 | P4 | [Is there a dark-matter particle that is allowed, is all of dark matter, and fills the meter?](studies/P4-dark-matter/README.md) | **planned** | P3 | 0 of 2 | 2026-12-07 |
 | P5 | [Can neutrino masses and the matter surplus live in an empty desert, and what does that predict?](studies/P5-neutrinos/README.md) | **planned** | P3 | 0 of 2 | 2026-12-07 |
-| P6 | [What do inflation and the Planck end do to the meter?](studies/P6-inflation-planck/README.md) | **planned** | P2 | 0 of 2 | 2026-12-07 |
+| P6 | [What do inflation and the Planck end do to the meter?](studies/P6-inflation-planck/README.md) | **closed** | P2 | 2 of 2 | 2026-12-07 |
 | P7 | [What does the top mass say about the desert, before and after a threshold scan?](studies/P7-meter/README.md) | **closed** | P2 | 4 of 4 | 2026-12-07 |
 | P8 | [In bits, which camp do the sealed rows favour if their numbers land?](studies/P8-scorecard/README.md) | **idea** | P4, P5, P6, P7, P9, P10 | — | — |
 | P9 | [Can one resident do the work: a single new or poorly known particle that explains several facts at once?](studies/P9-one-resident/README.md) | **idea** | P2, P3 | — | — |
@@ -28,7 +28,7 @@ flowchart LR
   P3["P3 map<br/>closed"]:::closed
   P4["P4 dark matter<br/>planned"]:::planned
   P5["P5 neutrinos<br/>planned"]:::planned
-  P6["P6 inflation, Planck end<br/>planned"]:::planned
+  P6["P6 inflation, Planck end<br/>closed"]:::closed
   P7["P7 meter<br/>closed"]:::closed
   P8["P8 scorecard<br/>idea"]:::idea
   P9["P9 one resident<br/>idea"]:::idea
@@ -75,8 +75,8 @@ A gate is a printed number that the instrument must reproduce before anything is
 | P4 | lambda(M_Pl) at the 1407.6015 point that gives zero, through this code | 1407.6015 | 0 | 0.0005 | open |
 | P5 | seesaw lifetime bound, three N, 0.05 eV, through this code | 1112.3022 | 14 | 0.48 | open |
 | P5 | m3 from the code minus the direct arithmetic, NO with m1 = 0 | SEED: definition | 0 | 1e-12 | open |
-| P6 | lambda(M_Pl) at the reference point of 1307.3536 | 1307.3536 | -0.0143 | 0.0001 | open |
-| P6 | shift of the critical top mass, 1.22e19 to 2.44e18 GeV (GeV) | SEED: iteration 140 | -0.02 | 0.02 | open |
+| P6 | lambda(M_Pl) at the reference point of 1307.3536 | 1307.3536 | -0.0143 | 0.0001 | passed |
+| P6 | shift of the critical top mass, 1.22e19 to 2.44e18 GeV (GeV) | SEED: iteration 140 | -0.02 | 0.02 | passed |
 | P7 | lambda(M_Pl) at the reference point of 1307.3536 | 1307.3536 | -0.0143 | 0.0001 | passed |
 | P7 | d lambda(M_Pl) / d M_t per GeV (eq. 61) | 1307.3536 | -0.0066 | 0.0007 | passed |
 | P7 | lambda(M_Pl) change for alpha_s + 0.0007 (eq. 61) | 1307.3536 | 0.0018 | 0.0002 | passed |
