@@ -5,3 +5,4 @@ Choices that are not physics: scope, names, method, the owner's rulings. One fil
 | no. | decision |
 |---|---|
 | [0001](0001-fork-from-seed.md) | fork from SEED by shared history; a new way of working |
+| [0002](0002-seed-as-submodule.md) | SEED also as a read-only submodule, pinned at the fork point |

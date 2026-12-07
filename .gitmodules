@@ -1,0 +1,3 @@
+[submodule "upstream/seed"]
+	path = upstream/seed
+	url = https://github.com/clickbytes/SEED.git

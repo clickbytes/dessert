@@ -41,6 +41,7 @@ Nothing has been computed in this repository yet beyond reproducing the inherite
 | [`tools/dessert.py`](tools/dessert.py) | the audit, the generated views, `freeze`, `seal`, `new` |
 | [`tests/`](tests/) | the engine pinned to printed numbers; the framework's own rules |
 | [`data/`](data/README.md) | shared machine-readable inputs and outputs |
+| [`upstream/seed/`](upstream/seed/) | SEED itself, a read-only git submodule pinned at the fork point (`git submodule update --init` after cloning) |
 | [`PROVENANCE.md`](PROVENANCE.md) | what was carried over from SEED and how to see it in the history |
 
 ## Running it

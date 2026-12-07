@@ -34,8 +34,14 @@ Everything else: SEED's law corpus, the atlas, the search tools, 165 iteration r
 
 `FRAMEWORK.md` (the way of working), `RULES.md` (sealed), `tools/dessert.py` (the audit and the generated views), `src/dessert/study.py` and `conventions.py`, the eight study folders, and this file.
 
+## SEED as a submodule
+
+The whole of SEED (its 165 iteration records, the other twelve sealed rows, the plan graph, the leads and negatives) is available read-only at [`upstream/seed/`](upstream/seed/), a git submodule pinned at `b99c7de`, the fork point. After a fresh clone: `git submodule update --init`. The pin moves only by a commit that says why (a new file in [`decisions/`](decisions/)); the audit fails if the checkout differs from the pin. Nothing in `upstream/` is edited from here.
+
+Use: cite a SEED file by its path under `upstream/seed/`, for example the sealed envelope at `upstream/seed/docs/predictions.md`. Study P8 reads the twelve other rows there.
+
 ## Relation to SEED from now on
 
 - SEED is not changed by work here. A result that bears on a SEED row is reported there as an outcome line, by its owner's decision.
-- The remote `seed` points at SEED. Nothing is merged from it automatically: after the fork point the two trees share almost no files.
+- The remote `seed` and the submodule both point at SEED. Nothing is merged from it automatically: after the fork point the two trees share almost no files.
 - GitHub does not allow an account to fork its own repository, so on GitHub this is an ordinary repository with shared history, not a labelled fork.

@@ -225,12 +225,21 @@ def check() -> list[str]:
             elif sha256(f) != h:
                 err.append(f"sealed file {name} has changed; sealed files are never edited (add a new file instead)")
 
+    sub = ROOT / "upstream" / "seed"
+    if not (sub / "docs" / "predictions.md").exists():
+        err.append("upstream/seed is empty: run git submodule update --init")
+    else:
+        code, pinned = git("rev-parse", "HEAD:upstream/seed")
+        code2, now = git("-C", "upstream/seed", "rev-parse", "HEAD")
+        if code == 0 and code2 == 0 and pinned != now:
+            err.append("upstream/seed is not at the commit this repository pins (git submodule update, or commit the new pin and say why in decisions/)")
+
     for path, text in views().items():
         if not path.exists() or path.read_text(encoding="utf-8").replace("\r\n", "\n") != text:
             err.append(f"{path.relative_to(ROOT).as_posix()} is out of date (python tools/dessert.py build)")
 
     for md in ROOT.rglob("*.md"):
-        if any(part in (".git", ".venv", ".pytest_cache") for part in md.parts):
+        if any(part in (".git", ".venv", ".pytest_cache", "upstream") for part in md.parts):
             continue
         for m in re.finditer(r"\]\(([^)\s#]+)(#[^)]*)?\)", md.read_text(encoding="utf-8")):
             link = m.group(1)
