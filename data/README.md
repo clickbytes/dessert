@@ -4,7 +4,7 @@ Machine-readable inputs and outputs that more than one study uses. Each file nam
 
 | file | what | written by |
 |---|---|---|
-| `ledger.csv` | the residents of the desert with their transfers to λ(M_Pl), version 1 (version 0 is the table of [`CHARTER.md`](../CHARTER.md) section 4); every row tagged | study P1 (`studies/P1-ledger/run.py`) |
+| `ledger.csv` | the residents of the desert with their transfers to λ(M_Pl), version 2 (v1 by study P1, the scalaron row by P11; version 0 is the table of [`CHARTER.md`](../CHARTER.md) section 4); every row tagged | studies P1 and P11 |
 | `P3-G1-singlet-Z2.csv` | D on M_S × λ_hS, real singlet without a vacuum value, λ_s = 0.1 | study P3 |
 | `P3-G2-singlet-vev.csv` | the same with the tree-level jump of a vacuum value | study P3 |
 | `P3-G3-neutrinos-N1.csv`, `P3-G3-neutrinos-N3.csv` | D on M_N × m_ν for one and three heavy neutrinos | study P3 |

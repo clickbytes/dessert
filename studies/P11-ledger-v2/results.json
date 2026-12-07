@@ -1,0 +1,22 @@
+{
+  "study": "P11",
+  "plan_sha256": "36cd048bae2da685b6d2cc9f3ececc409c81f05c5ded9c371339590b23b11339",
+  "date": "2026-12-07",
+  "code_commit": "87e9f373c157c69cba1b9ad2260443f838266738",
+  "device": "cpu (assembly only)",
+  "gates": [],
+  "all_gates_passed": true,
+  "read": true,
+  "numbers": {
+    "row": [
+      "inflation",
+      "the scalaron of R^2 inflation",
+      "m_sigma = M_P/(2 sqrt(3 alpha)) >~ 3e13 GeV (2008.01096 eq. 4.2)",
+      "0 at tree level and below m_sigma; above m_sigma a positive loop term set by the free ratio xi^2/alpha (size not printed; too large gives a Landau pole below M_Pl)",
+      "[cited, L2]",
+      "2008.01096 eqs. 2.30, 4.2; Sec. 4.1, 4.2",
+      "r"
+    ],
+    "open_rows_left": 0
+  }
+}

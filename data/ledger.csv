@@ -1,4 +1,4 @@
-# ledger v1 (study P1, 2026-12-07): residents of the desert and their transfer to lambda(M_Pl); B = 0.0019
+# ledger v2 (study P11, 2026-12-07; v1 by P1): residents of the desert and their transfer to lambda(M_Pl); B = 0.0019
 fact,resident,mass,transfer,tag,source,who sees it
 neutrino masses,heavy right-handed neutrinos (seesaw),1e9 to 1e15 GeV,negative; |D| > B above 10^13.79 GeV (one) and 10^13.48 GeV (three) at m_nu 0.050 eV; cannot fill D_obs,[computed],"P5, P3 G3",nothing directly
 neutrino masses,light sterile neutrinos (nuMSM),below the electroweak scale,0 (Yukawas below 1e-6: y^4 terms negligible),[arithmetic],hep-ph/0505013 (L2),SHiP
@@ -8,7 +8,7 @@ dark matter,"axion (PQ field, SMASH)",f_A 3e10 to 1.2e11 GeV (E12),"slow running
 matter surplus,thermal leptogenesis,lightest heavy neutrino >~ 5e8 GeV,"0 unless above 10^13.8 GeV, then negative","[cited, L2] + [computed]","1608.05414, P5",nothing directly
 matter surplus,sterile-neutrino oscillations (nuMSM),GeV,0,[arithmetic],hep-ph/0505013 (L2),SHiP
 inflation,the Higgs with coupling xi,M_P/xi: 1.6e15 (xi 1500) to 1.6e17 GeV (xi 15),"a free jump; the printed sizes move D by 3.8 to 14.9 B, sign not fixed","[computed] on [cited, L2]","P6, 1412.3811",r
-inflation,the scalaron of R^2 inflation,3.1e13 GeV (SEED iteration 160),not read,[open],-,r
+inflation,the scalaron of R^2 inflation,m_sigma = M_P/(2 sqrt(3 alpha)) >~ 3e13 GeV (2008.01096 eq. 4.2),0 at tree level and below m_sigma; above m_sigma a positive loop term set by the free ratio xi^2/alpha (size not printed; too large gives a Landau pole below M_Pl),"[cited, L2]","2008.01096 eqs. 2.30, 4.2; Sec. 4.1, 4.2",r
 gravity,Planck-suppressed operators,M_Pl,none on the running; can change the vacuum lifetime by hundreds of orders,"[cited, L1 or above]",1307.5193,nothing
 (fills the meter),real singlet with a vacuum value (lam_s 0.1),1e3 to 1e18 GeV,"fills D_obs at lam_hS ~0.053 to 0.073, at any mass",[computed],P3 G2,Higgs-coupling and mixing measurements if light
 (fills the meter),a tree-level jump at M_J,1e3 to 1e18 GeV,fills D_obs with delta lambda ~0.006 to 0.014,[computed],P3 G4,-

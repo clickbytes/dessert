@@ -10,7 +10,7 @@ One paragraph per study, written without formulas. Source: the `plain` and `next
 
 We keep one list of everything that could live between the heaviest known particle and the Planck energy, with how much each would push the Higgs self-interaction. Version 1 takes its numbers from our own calculations. Only a particle that gives the Higgs a sudden upward push when it appears can supply the push the top mass points to; the dark-matter particle that could have done it smoothly is ruled out. No entry fixes a mass.
 
-**Next step:** Closed (v1). Open row: the scalaron of R^2 inflation.
+**Next step:** Closed (v1). The open scalaron row was filled by P11 (ledger v2).
 
 ## P2: Does the engine reproduce the printed transfers?
 
@@ -86,8 +86,8 @@ A popular model (SMASH) adds an axion, heavy neutrinos and a field that gives th
 
 ## P11: Ledger version 2: what does the scalaron of R^2 inflation transfer?
 
-**State:** planned (the plan is frozen; nothing run).
+**State:** closed (done).
 
-The list of possible residents of the desert had one empty line, the scalaron, a heavy particle some versions of inflation need. This study fills it from a published calculation.
+The list of possible residents of the desert had one empty line, the scalaron, a heavy particle some versions of inflation need. A published calculation shows that it gives the Higgs self-interaction no sudden push, only a gradual upward one above about 3 x 10^13 GeV, of a size nobody fixes. The list now has no empty line.
 
-**Next step:** Plan, freeze, run.
+**Next step:** Closed. The size of the scalaron term would need one-loop matching (not in the literature read).

@@ -1,10 +1,10 @@
 id = "P11"
 title = "Ledger version 2: what does the scalaron of R^2 inflation transfer?"
 short = "ledger-v2"
-status = "planned"
+status = "closed"
 question = "What does the scalaron of R^2 inflation transfer to lambda(M_Pl)?"
-plain = "The list of possible residents of the desert had one empty line, the scalaron, a heavy particle some versions of inflation need. This study fills it from a published calculation."
-next = "Plan, freeze, run."
+plain = "The list of possible residents of the desert had one empty line, the scalaron, a heavy particle some versions of inflation need. A published calculation shows that it gives the Higgs self-interaction no sudden push, only a gradual upward one above about 3 x 10^13 GeV, of a size nobody fixes. The list now has no empty line."
+next = "Closed. The size of the scalaron term would need one-loop matching (not in the literature read)."
 depends = ["P1"]
 
 [plan]
