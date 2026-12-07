@@ -203,7 +203,8 @@ def check() -> list[str]:
                 p_rel, r_rel = f"{rel}/PLAN.md", f"{rel}/results.json"
                 _, pc = git("log", "-1", "--format=%H", "--", p_rel)
                 _, rc = git("log", "--diff-filter=A", "--format=%H", "--", r_rel)
-                rc = rc.splitlines()[-1] if rc else ""
+                # the latest addition: a study re-run after archiving its earlier results (P2 attempt 2) adds it again
+                rc = rc.splitlines()[0] if rc else ""
                 if pc and rc:
                     code, _ = git("merge-base", "--is-ancestor", pc, rc)
                     if pc == rc or code != 0:

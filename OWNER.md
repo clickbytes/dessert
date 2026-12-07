@@ -14,11 +14,11 @@ We keep one list of everything that could live between the heaviest known partic
 
 ## P2: Does the engine reproduce the printed transfers?
 
-**State:** validated (the instrument passed its gates).
+**State:** closed (done).
 
 Before we compute anything new, the calculator must reproduce numbers that other groups have already published: four for an extra scalar particle (one of them, the Standard Model alone, only after the tolerance was widened) and one for heavy neutrinos. It does, to the stated tolerances, so the calculator may now be used. A comparison with a third published paper (GAMBIT) was dropped because its convention could not be read, and is still open.
 
-**Next step:** P3, P6, P7 and P9 may read from the instrument, within what REPORT.md says it does not show. REVIEW.md is written.
+**Next step:** Closed (attempt 2: six gates passed). For the owner: the KR-0 tolerance was doubled after attempt 1 (PLAN amendment 1, REPORT, REVIEW); restoring the GAMBIT gates needs the FlexibleSUSY quartic convention (decision 0006).
 
 ## P3: How much of each resident fits in the budget?
 

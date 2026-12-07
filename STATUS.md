@@ -7,7 +7,7 @@ Every study, its state and its gates. Source of truth: `studies/*/study.toml`. R
 | id | study | state | depends on | gates passed | plan frozen |
 |---|---|---|---|---|---|
 | P1 | [Who must live in the desert, and what does each transfer?](studies/P1-ledger/README.md) | **closed** | — | — | 2026-12-07 |
-| P2 | [Does the engine reproduce the printed transfers?](studies/P2-instrument/README.md) | **validated** | — | 6 of 6 | 2026-12-07 |
+| P2 | [Does the engine reproduce the printed transfers?](studies/P2-instrument/README.md) | **closed** | — | 6 of 6 | 2026-12-07 |
 | P3 | [How much of each resident fits in the budget?](studies/P3-map/README.md) | **closed** | P2 | 3 of 3 | 2026-12-07 |
 | P4 | [Is there a dark-matter particle that is allowed, is all of dark matter, and fills the meter?](studies/P4-dark-matter/README.md) | **closed** | P3 | 2 of 2 | 2026-12-07 |
 | P5 | [Can neutrino masses and the matter surplus live in an empty desert, and what does that predict?](studies/P5-neutrinos/README.md) | **closed** | P3 | 2 of 2 | 2026-12-07 |
@@ -24,7 +24,7 @@ States: **idea**: a question, not yet read; **reading**: the literature is being
 ```mermaid
 flowchart LR
   P1["P1 ledger<br/>closed"]:::closed
-  P2["P2 instrument<br/>validated"]:::validated
+  P2["P2 instrument<br/>closed"]:::closed
   P3["P3 map<br/>closed"]:::closed
   P4["P4 dark matter<br/>closed"]:::closed
   P5["P5 neutrinos<br/>closed"]:::closed
