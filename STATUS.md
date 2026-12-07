@@ -12,7 +12,7 @@ Every study, its state and its gates. Source of truth: `studies/*/study.toml`. R
 | P4 | [Is there a dark-matter particle that is allowed, is all of dark matter, and fills the meter?](studies/P4-dark-matter/README.md) | **idea** | P3 | — | — |
 | P5 | [Can neutrino masses and the matter surplus live in an empty desert, and what does that predict?](studies/P5-neutrinos/README.md) | **idea** | P3 | — | — |
 | P6 | [What do inflation and the Planck end do to the meter?](studies/P6-inflation-planck/README.md) | **idea** | P2 | — | — |
-| P7 | [What does the top mass say about the desert, before and after a threshold scan?](studies/P7-meter/README.md) | **idea** | P2 | — | — |
+| P7 | [What does the top mass say about the desert, before and after a threshold scan?](studies/P7-meter/README.md) | **planned** | P2 | 0 of 4 | 2026-12-07 |
 | P8 | [In bits, which camp do the sealed rows favour if their numbers land?](studies/P8-scorecard/README.md) | **idea** | P4, P5, P6, P7, P9, P10 | — | — |
 | P9 | [Can one resident do the work: a single new or poorly known particle that explains several facts at once?](studies/P9-one-resident/README.md) | **idea** | P2, P3 | — | — |
 | P10 | [Can a Peccei-Quinn field with right-handed neutrinos (SMASH) meet the conditions of the project at once?](studies/P10-pq-seesaw/README.md) | **idea** | P2, P3 | — | — |
@@ -29,7 +29,7 @@ flowchart LR
   P4["P4 dark matter<br/>idea"]:::idea
   P5["P5 neutrinos<br/>idea"]:::idea
   P6["P6 inflation, Planck end<br/>idea"]:::idea
-  P7["P7 meter<br/>idea"]:::idea
+  P7["P7 meter<br/>planned"]:::planned
   P8["P8 scorecard<br/>idea"]:::idea
   P9["P9 one resident<br/>idea"]:::idea
   P10["P10 PQ + neutrinos<br/>idea"]:::idea
@@ -68,3 +68,7 @@ A gate is a printed number that the instrument must reproduce before anything is
 | P2 | KR-c: kappa(M_Pl) at the KR-b point | 1407.6015 | 0.424 | 0.005 | passed |
 | P2 | KR-d: lam_S(M_Pl) at the KR-b point (their convention) | 1407.6015 | 4.66 | 0.1 | passed |
 | P2 | seesaw: log10 M_N* (GeV) where the vacuum lifetime equals the age of the universe, m_nu 0.05 eV, three N (decision 0003) | 1112.3022 | 14 | 0.48 | passed |
+| P7 | lambda(M_Pl) at the reference point of 1307.3536 | 1307.3536 | -0.0143 | 0.0001 | open |
+| P7 | d lambda(M_Pl) / d M_t per GeV (eq. 61) | 1307.3536 | -0.0066 | 0.0007 | open |
+| P7 | lambda(M_Pl) change for alpha_s + 0.0007 (eq. 61) | 1307.3536 | 0.0018 | 0.0002 | open |
+| P7 | d lambda(M_Pl) / d M_h per GeV (eq. 61) | 1307.3536 | 0.0029 | 0.0003 | open |

@@ -54,11 +54,11 @@ Two things at the far end could move the result. Inflation driven by the Higgs f
 
 ## P7: What does the top mass say about the desert, before and after a threshold scan?
 
-**State:** idea (a question, not yet read).
+**State:** planned (the plan is frozen; nothing run).
 
 If the Higgs self-interaction really vanishes at the highest energy, then the top-quark mass tells us how much unseen physics there is in between. Today the reading is slightly positive, about two standard errors from zero. This study computes that reading with its full error budget and registers, before the measurement, what a future collider scan would show.
 
-**Next step:** Wait for P2 (only for the sum rule; the Standard Model part can be planned now from the inherited chain).
+**Next step:** Plan frozen; run run.py.
 
 ## P8: In bits, which camp do the sealed rows favour if their numbers land?
 
