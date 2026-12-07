@@ -1,0 +1,13 @@
+id = "P4"
+title = "Is there a dark-matter particle that is allowed, is all of dark matter, and fills the meter?"
+short = "dark matter"
+status = "idea"
+question = "Is there a dark-matter particle that is allowed, is all of dark matter, and fills the meter?"
+plain = "The top-quark mass measured today hints that something adds a small positive push. The simplest candidate would be a dark-matter particle tied to the Higgs field. A first hand estimate says that the version which would do the job is excluded by dark-matter detectors by a factor of about twenty. This study checks that estimate properly."
+next = "Wait for P3. Read the LZ 2024 limit from the paper's curve (now only the abstract is read) and a global fit made after it."
+depends = ["P3"]
+
+[plan]
+sha256 = ""
+frozen = ""
+history = []

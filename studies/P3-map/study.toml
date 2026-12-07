@@ -1,0 +1,13 @@
+id = "P3"
+title = "How much of each resident fits in the budget?"
+short = "map"
+status = "idea"
+question = "How much of each resident fits in the budget?"
+plain = "For each kind of new particle we draw a map: its mass on one axis, the strength of its tie to the Higgs field on the other. The map shows where the particle would be invisible to our test, and where it would shift the predicted top-quark mass by a measurable amount."
+next = "Wait for P2. Then fix the grids and the three contours in PLAN.md."
+depends = ["P2"]
+
+[plan]
+sha256 = ""
+frozen = ""
+history = []

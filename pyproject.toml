@@ -3,20 +3,17 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "seed"
-version = "0.0.1"
-description = "Search for shared mathematical structure across physical laws (SEED / ZIP / ATLAS)"
+name = "dessert"
+version = "0.1.0"
+description = "Is the gap between the top quark and the Planck scale empty, and can that be tested?"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["sympy>=1.12", "numpy>=1.26"]
+dependencies = ["numpy>=1.26"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
-# LaTeX parsing for sympy.parsing.latex (iteration 122); the version matches sympy 1.14
-latex = ["antlr4-python3-runtime==4.11.1"]
-
-[project.scripts]
-seed = "seed.cli:main"
+# only for regenerating the CUDA kernel (python -m dessert.gpu.gen_kernel)
+gpu = ["sympy>=1.12"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

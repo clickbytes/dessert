@@ -2,17 +2,13 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
-.mypy_cache/
 *.egg-info/
 build/
 dist/
-out/
 .DS_Store
 
-# compiled CUDA programs and binary exchange files (iteration 107)
+# compiled CUDA programs: built locally with src/dessert/gpu/build.bat, never committed
 *.exe
 *.exp
 *.lib
 *.dll
-experiments/**/in-*.bin
-experiments/**/out-*.bin

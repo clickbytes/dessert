@@ -1,0 +1,13 @@
+id = "P7"
+title = "What does the top mass say about the desert, before and after a threshold scan?"
+short = "meter"
+status = "idea"
+question = "What does the top mass say about the desert, before and after a threshold scan?"
+plain = "If the Higgs self-interaction really vanishes at the highest energy, then the top-quark mass tells us how much unseen physics there is in between. Today the reading is slightly positive, about two standard errors from zero. This study computes that reading with its full error budget and registers, before the measurement, what a future collider scan would show."
+next = "Wait for P2 (only for the sum rule; the Standard Model part can be planned now from the inherited chain)."
+depends = ["P2"]
+
+[plan]
+sha256 = ""
+frozen = ""
+history = []

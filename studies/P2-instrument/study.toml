@@ -1,0 +1,41 @@
+id = "P2"
+title = "Does the engine reproduce the printed transfers?"
+short = "instrument"
+status = "reading"
+question = "Does the engine reproduce the printed transfers?"
+plain = "Before we compute anything new, the calculator must reproduce three numbers that other groups have already published: two for an extra scalar particle and one for heavy neutrinos. If it does not, nothing is read from it. The calculator for the Standard Model alone is inherited from SEED and already tested; the extension is not written yet."
+next = "Read the beta functions of the singlet and of the right-handed neutrino at L3 with their normalisations, write PLAN.md with the three gates and their tolerances, freeze it, then extend `dessert.engine`."
+depends = []
+
+[plan]
+sha256 = ""
+frozen = ""
+history = []
+
+[[gate]]
+name = "KR-a: lambda(M_Pl) at M_S 795 GeV, kappa 0.239, lam_S 0.389 (their convention)"
+source = "1407.6015"
+target = "0"
+tolerance = "to be fixed in PLAN.md"
+status = "open"
+
+[[gate]]
+name = "KR-b: lambda(M_Pl) at M_S 620 GeV, kappa 0.185, lam_S 1 (their convention)"
+source = "1407.6015"
+target = "-0.0029"
+tolerance = "to be fixed in PLAN.md"
+status = "open"
+
+[[gate]]
+name = "GAMBIT: smallest lambda at lam_hS 0.5, m_S 1.3 TeV, and its scale"
+source = "1705.07931"
+target = "+0.0522 at 1.4e9 GeV"
+tolerance = "to be fixed in PLAN.md"
+status = "open"
+
+[[gate]]
+name = "seesaw: M_N at which stability is lost for m_nu 0.05 eV"
+source = "1112.3022"
+target = "about 1e14 GeV"
+tolerance = "to be fixed in PLAN.md"
+status = "open"
