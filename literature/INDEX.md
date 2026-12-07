@@ -33,7 +33,7 @@ One note per paper. The level says how the paper was read; a gate may rest only 
 | [1412.3811](1412.3811.md) | Bezrukov, Rubio and Shaposhnikov, 2014 | Living beyond the edge: Higgs inflation and vacuum metastability | L2 | P2, P6 |
 | [1501.03781](1501.03781.md) | Salvio, 2015 | A Simple Motivated Completion of the Standard Model below the Planck Scale: Axions and Right-Handed Neutrinos | L2 | P1 |
 | [1502.01030](1502.01030.md) | Marquard, Smirnov, Smirnov and Steinhauser, 2015 | Quark Mass Relations to Four-Loop Order in Perturbative QCD | L2 | P7 |
-| [1608.05414](1608.05414.md) | Ballesteros, Redondo, Ringwald and Tamarit, 2016 | Unifying inflation with the axion, dark matter, baryogenesis and the seesaw mechanism | L2 | P10 |
+| [1608.05414](1608.05414.md) | Ballesteros, Redondo, Ringwald and Tamarit, 2016 | Unifying inflation with the axion, dark matter, baryogenesis and the seesaw mechanism | L3 | P10 |
 | [1610.01639](1610.01639.md) | Ballesteros, Redondo, Ringwald and Tamarit, 2016 | Standard Model-Axion-Seesaw-Higgs Portal Inflation. Five problems of particle physics and cosmology solved in one stroke | L2 | P10 |
 | [1705.07931](1705.07931.md) | GAMBIT, 2017 | Status of the scalar singlet dark matter model | L3 | P2, P4 |
 | [1806.11281](1806.11281.md) | Athron et al., 2018 | Impact of vacuum stability, perturbativity and XENON1T on global fits of Z2 and Z3 scalar singlet dark matter | L2 | P4 |
@@ -43,9 +43,9 @@ One note per paper. The level says how the paper was read; a gate may rest only 
 | [2406.09971](2406.09971.md) | ATLAS, 2024 | Combination of searches for Higgs boson pair production in pp collisions at 13 TeV with the ATLAS detector | L1 | P1 |
 | [2406.11438](2406.11438.md) | KamLAND-Zen Collaboration, 2024 | Search for Majorana Neutrinos with the Complete KamLAND-Zen Dataset | L1 | P5 |
 | [2406.13516](2406.13516.md) | KATRIN Collaboration, 2024 | Direct neutrino-mass measurement based on 259 days of KATRIN data | L1 | P5 |
-| [2410.17036](2410.17036.md) | LZ, 2024 | Dark Matter Search Results from 4.2 Tonne-Years of Exposure of the LUX-ZEPLIN (LZ) Experiment | L2 | P4 |
+| [2410.17036](2410.17036.md) | LZ, 2024 | Dark Matter Search Results from 4.2 Tonne-Years of Exposure of the LUX-ZEPLIN (LZ) Experiment | L3 | P4 |
 | [2503.14738](2503.14738.md) | DESI Collaboration, 2025 | DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints | L1 | P5 |
 | [2504.00672](2504.00672.md) | ATLAS and CMS, 2025 | Highlights of the HL-LHC physics projections by ATLAS and CMS | L2 | P1 |
-| [2505.02408](2505.02408.md) | Escudero and Hambye, 2025 | The Simplest Dark Matter Model at the Edge of Perturbativity | L1 | P4 |
+| [2505.02408](2505.02408.md) | Escudero and Hambye, 2025 | The Simplest Dark Matter Model at the Edge of Perturbativity | L3 | P4 |
 | [pdg-2026-neutrino](pdg-2026-neutrino.md) | Particle Data Group (F. Takahashi et al.), 2026 | Review of Particle Physics 2026: lepton summary table (neutrino mixing) and review 14 | L3 | P5 |
-| [pdg-2026-top-alphas](pdg-2026-top-alphas.md) | Particle Data Group (F. Takahashi et al.), 2026 | Review of Particle Physics 2026: t-quark mass listing and the QCD review (alpha_s) | L2 | P7 |
+| [pdg-2026-top-alphas](pdg-2026-top-alphas.md) | Particle Data Group (F. Takahashi et al.), 2026 | Review of Particle Physics 2026: t-quark mass listing and the QCD review (alpha_s) | L3 | P7 |
