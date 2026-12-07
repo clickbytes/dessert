@@ -75,3 +75,11 @@ SEED sealed fourteen predictions. Some need an empty desert and some need it pop
 Maybe there is not a crowd of unknown particles between the known world and the Planck scale, but one: either a known particle whose properties we have not measured yet (the Higgs field's self-interaction, or whether the neutrino is its own antiparticle), or one new particle that does several jobs at once. A single newcomer has few free settings, so if it must explain several facts it has to predict concrete numbers. This study looks for such a newcomer and, if one is found, writes down what it predicts before the experiments look.
 
 **Next step:** Wait for P2. Read at L3: a mixing singlet with a strong electroweak phase transition, asymptotic safety and the Higgs mass, the LHC limits on Higgs-singlet mixing and S to hh, and the gravitational-wave reach of a phase transition.
+
+## P10: Can a Peccei-Quinn field with right-handed neutrinos (SMASH) meet the conditions of the project at once?
+
+**State:** idea (a question, not yet read).
+
+One extra field that solves the strong-CP puzzle (its quantum is the axion, a dark-matter candidate) can also give the neutrinos their mass through heavy partners. This study asks whether that single package can also make the Higgs self-coupling and its slope vanish at the Planck scale, with all the known facts satisfied together. It first counts free settings against conditions: with as many settings as conditions it predicts nothing, and then the answer is a plain no.
+
+**Next step:** Wait for P2 and P3. Read at L3: the SMASH papers (potential, thresholds, printed stability numbers), the complex-singlet jump in 1203.0237, the axion abundance and haloscope ranges, and the Shaposhnikov-Wetterich conditions.

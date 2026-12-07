@@ -13,8 +13,9 @@ Every study, its state and its gates. Source of truth: `studies/*/study.toml`. R
 | P5 | [Can neutrino masses and the matter surplus live in an empty desert, and what does that predict?](studies/P5-neutrinos/README.md) | **idea** | P3 | — | — |
 | P6 | [What do inflation and the Planck end do to the meter?](studies/P6-inflation-planck/README.md) | **idea** | P2 | — | — |
 | P7 | [What does the top mass say about the desert, before and after a threshold scan?](studies/P7-meter/README.md) | **idea** | P2 | — | — |
-| P8 | [In bits, which camp do the sealed rows favour if their numbers land?](studies/P8-scorecard/README.md) | **idea** | P4, P5, P6, P7, P9 | — | — |
+| P8 | [In bits, which camp do the sealed rows favour if their numbers land?](studies/P8-scorecard/README.md) | **idea** | P4, P5, P6, P7, P9, P10 | — | — |
 | P9 | [Can one resident do the work: a single new or poorly known particle that explains several facts at once?](studies/P9-one-resident/README.md) | **idea** | P2, P3 | — | — |
+| P10 | [Can a Peccei-Quinn field with right-handed neutrinos (SMASH) meet the conditions of the project at once?](studies/P10-pq-seesaw/README.md) | **idea** | P2, P3 | — | — |
 
 States: **idea**: a question, not yet read; **reading**: the literature is being read; **planned**: the plan is frozen; nothing run; **validated**: the instrument passed its gates; **run**: run; report and review to write; **closed**: done.
 
@@ -31,6 +32,7 @@ flowchart LR
   P7["P7 meter<br/>idea"]:::idea
   P8["P8 scorecard<br/>idea"]:::idea
   P9["P9 one resident<br/>idea"]:::idea
+  P10["P10 PQ + neutrinos<br/>idea"]:::idea
   P2 --> P3
   P3 --> P4
   P3 --> P5
@@ -41,8 +43,11 @@ flowchart LR
   P6 --> P8
   P7 --> P8
   P9 --> P8
+  P10 --> P8
   P2 --> P9
   P3 --> P9
+  P2 --> P10
+  P3 --> P10
   classDef idea fill:#ffffff,color:#1f2328,stroke:#8c959f,stroke-dasharray:4 3
   classDef reading fill:#fff3c4,color:#1f2328,stroke:#b58900
   classDef planned fill:#ffe0c2,color:#1f2328,stroke:#d9480f
