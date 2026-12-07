@@ -91,3 +91,11 @@ A popular model (SMASH) adds an axion, heavy neutrinos and a field that gives th
 The list of possible residents of the desert had one empty line, the scalaron, a heavy particle some versions of inflation need. A published calculation shows that it gives the Higgs self-interaction no sudden push, only a gradual upward one above about 3 x 10^13 GeV, of a size nobody fixes. The list now has no empty line.
 
 **Next step:** Closed. The size of the scalaron term would need one-loop matching (not in the literature read).
+
+## P12: Does the instrument reproduce GAMBIT's singlet once the conventions agree?
+
+**State:** planned (the plan is frozen; nothing run).
+
+Our calculator was checked against one published singlet paper. A second check, against the GAMBIT collaboration, failed by a factor of two, which turned out to be a difference in how the two groups write the same coupling. This study repeats that check with the factor taken into account.
+
+**Next step:** Plan frozen; run run.py.
