@@ -62,11 +62,11 @@ If the Higgs self-interaction really vanishes at the highest energy, the top-qua
 
 ## P8: In bits, which camp do the sealed rows favour if their numbers land?
 
-**State:** idea (a question, not yet read).
+**State:** planned (the plan is frozen; nothing run).
 
 SEED sealed fourteen predictions. Some need an empty desert and some need it populated, so they cannot all be right. This study fixes in advance how the two camps will be scored when measurements arrive, counting every number of a chosen row, including those that already look bad.
 
-**Next step:** Wait for P4 to P7. Then write the scoring rule as a sealed file before any new measurement is read.
+**Next step:** Plan and rule frozen and sealed; run run.py.
 
 ## P9: Can one resident do the work: a single new or poorly known particle that explains several facts at once?
 
