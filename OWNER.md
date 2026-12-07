@@ -16,9 +16,9 @@ We keep one list of everything that could exist between the heaviest known parti
 
 **State:** planned (the plan is frozen; nothing run).
 
-Before we compute anything new, the calculator must reproduce three numbers that other groups have already published: two for an extra scalar particle and one for heavy neutrinos. If it does not, nothing is read from it. The calculator for the Standard Model alone is inherited from SEED and already tested; the extension is not written yet.
+Before we compute anything new, the calculator must reproduce numbers that other groups have already published: two for an extra scalar particle and one for heavy neutrinos. If it does not, nothing is read from it. The calculator for the Standard Model alone is inherited from SEED and already tested; the extension is not written yet.
 
-**Next step:** The first run failed four gates and was not converged (attempt-1/REPORT.md). Decision 0005 allows a second attempt: a dated amendment of PLAN.md, frozen, then a new run.
+**Next step:** Attempt 1 failed four gates and was not converged (attempt-1/REPORT.md). Decision 0005 allows a second attempt: a dated amendment of PLAN.md, frozen, then a new run.
 
 ## P3: How much of each resident fits in the budget?
 

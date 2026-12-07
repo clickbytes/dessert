@@ -65,30 +65,62 @@ def run(x0, mu0, mu1, steps=2000, loops=3, M_S=None, lam_hS=0.0, lam_s=0.0, M_N=
     x = np.zeros((NCOL, n))
     x[:5] = x0.T
     x[5], x[6], x[7] = arr(lam_hS, 0), arr(lam_s, 0), arr(yn2, 0)
-    h = (t1 - t0) / steps
-    t = t0.copy()
-    # residents whose scale is at or below the start act from the start
-    nbelow, jbelow = tN <= t0, tJ <= t0
-    x[4] += np.where(nbelow, 2.5 * ng * x[7] ** 2 * K, 0) + np.where(jbelow, dl, 0)
-    nseen, jseen = nbelow.copy(), jbelow.copy()
+    # The step grid has a breakpoint exactly at every threshold inside (t0, t1), so no threshold falls inside an RK4
+    # step (attempt 2 of P2, decision 0005). Steps are spread uniformly between breakpoints, `steps` in all.
+    span = np.where(t1 > t0, t1 - t0, 1.0)
+
+    def index_of(tt):
+        """(k, t) of a threshold: k = 0 if already on at t0, steps + 1 if never reached, else its grid index."""
+        inside = (tt > t0) & (tt < t1)
+        k = np.where(tt <= t0, 0, np.where(tt > t1, steps + 1, steps))
+        k = np.where(inside, np.clip(np.rint(steps * (tt - t0) / span), 1, steps - 1), k).astype(int)
+        return k, np.where(inside, tt, np.where(k == 0, t0, t1))
+
+    kS, tbS = index_of(tS)
+    kN, tbN = index_of(tN)
+    kJ, tbJ = index_of(tJ)
+    bk = np.stack([np.zeros(n, int), np.minimum(kS, steps), np.minimum(kN, steps), np.minimum(kJ, steps),
+                   np.full(n, steps)])
+    bt = np.stack([t0, tbS, tbN, tbJ, t1])
+    order = np.argsort(bk, axis=0, kind="stable")
+    bk, bt = np.take_along_axis(bk, order, 0), np.take_along_axis(bt, order, 0)
+
+    def grid(k):
+        """The time of grid index k (0..steps) on every row."""
+        out = bt[-1].copy()
+        for j in range(4):
+            ka, kb = bk[j], bk[j + 1]
+            seg = (k >= ka) & (k <= kb) & (kb > ka)
+            out = np.where(seg, bt[j] + (k - ka) / np.maximum(kb - ka, 1) * (bt[j + 1] - bt[j]), out)
+        return np.where(k >= steps, t1, out)
+
+    def on(kth, k):
+        return np.where(k >= kth, -OFF, OFF)
+
+    nseen, jseen = kN == 0, kJ == 0
+    x[4] += np.where(nseen, 2.5 * ng * x[7] ** 2 * K, 0) + np.where(jseen, dl, 0)
     lmin, tmin = x[4].copy(), t0.copy()
-    for _ in range(steps):
-        k1 = _beta(x, t, tS, tN, ng, loops)
-        k2 = _beta(x + h / 2 * k1, t + h / 2, tS, tN, ng, loops)
-        k3 = _beta(x + h / 2 * k2, t + h / 2, tS, tN, ng, loops)
-        k4 = _beta(x + h * k3, t + h, tS, tN, ng, loops)
+    ta = grid(0)
+    for k in range(steps):
+        tb = grid(k + 1)
+        h = tb - ta
+        tSk, tNk = on(kS, k), on(kN, k)   # a threshold is on from the step that starts at its grid index
+        k1 = _beta(x, ta, tSk, tNk, ng, loops)
+        k2 = _beta(x + h / 2 * k1, ta + h / 2, tSk, tNk, ng, loops)
+        k3 = _beta(x + h / 2 * k2, ta + h / 2, tSk, tNk, ng, loops)
+        k4 = _beta(x + h * k3, tb, tSk, tNk, ng, loops)
         x = x + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
-        t = t + h
         # tree-level jumps when a threshold is crossed going up (hep-ph/9904295: lambda below M is lower by
         # 5 Y^4 K in their convention, i.e. (5/2) N y^4 K in ours)
-        cross_n = (~nseen) & (t >= tN)
+        cross_n = (~nseen) & (k + 1 >= kN)
         x[4] += np.where(cross_n, 2.5 * ng * x[7] ** 2 * K, 0)
         nseen |= cross_n
-        cross_j = (~jseen) & (t >= tJ)
+        cross_j = (~jseen) & (k + 1 >= kJ)
         x[4] += np.where(cross_j, dl, 0)
         jseen |= cross_j
         low = x[4] < lmin
-        lmin, tmin = np.where(low, x[4], lmin), np.where(low, t, tmin)
+        lmin, tmin = np.where(low, x[4], lmin), np.where(low, tb, tmin)
+        ta = tb
     return {"x": x.T.copy(), "lam_min": lmin, "mu_min": np.exp(tmin / 2),
             "columns": ("g1^2", "g2^2", "g3^2", "yt^2", "lambda", "lam_hS", "lam_s", "y_nu^2")}
 

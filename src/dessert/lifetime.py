@@ -35,14 +35,24 @@ def ln_p0(lam_min, mu_min, h0=None):
     return math.log(0.15) + 4 * np.log(mu_min / H) - S
 
 
-def seesaw_bound(x0, mu0, mu1, m_nu_eV=0.05, ngen=3, lo=11.0, hi=16.0, it=50, steps=2000):
+def seesaw_bound(x0, mu0, mu1, m_nu_eV=0.05, ngen=3, lo=11.0, hi=16.0, it=50, steps=2000, y_max=1.0):
     """log10 of the M_N (GeV) at which ln P0 = 0, by bisection in log10 M_N on [lo, hi]. NaN if no sign change.
 
-    x0: Standard Model couplings at mu0 (one row). Larger M_N means a larger y_nu and a deeper minimum."""
+    x0: Standard Model couplings at mu0 (one row). Larger M_N means a larger y_nu and a deeper minimum.
+    The bracket ends where y_nu = y_max (default 1), below the Landau pole of y_nu; a bracket that reaches a larger
+    y_nu is cut there. A value that is not finite inside the bracket raises ValueError (attempt 1 returned NaN)."""
+    v = 246.0 / math.sqrt(2)
+    hi = min(hi, math.log10(y_max ** 2 * v ** 2 / (m_nu_eV * 1e-9)))
+    if hi <= lo:
+        raise ValueError(f"bracket [{lo}, {hi}] is empty: y_nu = {y_max} is reached below M_N = 10^{lo} GeV")
+
     def f(lm):
         M = 10.0 ** lm
         r = extended.run(x0, mu0, mu1, steps=steps, M_N=M, yn2=extended.yn2_from_mnu(m_nu_eV, M), ngen=ngen)
-        return float(ln_p0(r["lam_min"], r["mu_min"])[0])
+        val = float(ln_p0(r["lam_min"], r["mu_min"])[0])
+        if not np.isfinite(val) and val != -np.inf:
+            raise ValueError(f"ln P0 is not finite at log10 M_N = {lm}")
+        return val
 
     flo, fhi = f(lo), f(hi)
     if not (flo < 0 < fhi):

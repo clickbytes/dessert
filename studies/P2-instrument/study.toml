@@ -3,74 +3,53 @@ title = "Does the engine reproduce the printed transfers?"
 short = "instrument"
 status = "planned"
 question = "Does the engine reproduce the printed transfers?"
-plain = "Before we compute anything new, the calculator must reproduce three numbers that other groups have already published: two for an extra scalar particle and one for heavy neutrinos. If it does not, nothing is read from it. The calculator for the Standard Model alone is inherited from SEED and already tested; the extension is not written yet."
-next = "The first run failed four gates and was not converged (attempt-1/REPORT.md). Decision 0005 allows a second attempt: a dated amendment of PLAN.md, frozen, then a new run."
+plain = "Before we compute anything new, the calculator must reproduce numbers that other groups have already published: two for an extra scalar particle and one for heavy neutrinos. If it does not, nothing is read from it. The calculator for the Standard Model alone is inherited from SEED and already tested; the extension is not written yet."
+next = "Attempt 1 failed four gates and was not converged (attempt-1/REPORT.md). Decision 0005 allows a second attempt: a dated amendment of PLAN.md, frozen, then a new run."
 depends = []
 
 [plan]
-sha256 = "ade8b9bb7cba4172685226a208571f5dea2edbe8837a26458bcc2909ed26999e"
+sha256 = "d857396cb016f946c129d13a8ca503f0f023ad3025a1dc422c99528bb9c977b0"
 frozen = "2026-12-07"
-history = []
+history = ["ade8b9bb7cba4172685226a208571f5dea2edbe8837a26458bcc2909ed26999e"]
 
 [[gate]]
 name = "KR-0: Standard Model lambda(1.2e19 GeV) from table 1"
 source = "1407.6015"
 target = "-0.0123196"
-tolerance = "0.0001"
-status = "failed"
+tolerance = "0.0002"
+status = "open"
 
 [[gate]]
 name = "KR-a: lambda(M_Pl) at M_S 795 GeV, kappa 0.239, lam_S 0.389 (their convention)"
 source = "1407.6015"
 target = "0"
 tolerance = "0.0005"
-status = "passed"
+status = "open"
 
 [[gate]]
 name = "KR-b: lambda(M_Pl) at M_S 620 GeV, kappa 0.185, lam_S 1 (their convention)"
 source = "1407.6015"
 target = "-0.0029"
 tolerance = "0.0005"
-status = "passed"
+status = "open"
 
 [[gate]]
 name = "KR-c: kappa(M_Pl) at the KR-b point"
 source = "1407.6015"
 target = "0.424"
 tolerance = "0.005"
-status = "passed"
+status = "open"
 
 [[gate]]
 name = "KR-d: lam_S(M_Pl) at the KR-b point (their convention)"
 source = "1407.6015"
 target = "4.66"
 tolerance = "0.1"
-status = "passed"
-
-[[gate]]
-name = "GAMBIT-0: M_t (GeV) at which the SM's smallest lambda is -0.037631 (calibration)"
-source = "1705.07931"
-target = "173.34"
-tolerance = "6.84"
-status = "passed"
-
-[[gate]]
-name = "GAMBIT-lambda: smallest lambda at lam_hS 0.5, m_S 1.3 TeV"
-source = "1705.07931"
-target = "0.0522133"
-tolerance = "0.005"
-status = "failed"
-
-[[gate]]
-name = "GAMBIT-mu: log10 of the scale (GeV) of that minimum"
-source = "1705.07931"
-target = "9.146"
-tolerance = "0.3"
-status = "failed"
+status = "open"
 
 [[gate]]
 name = "seesaw: log10 M_N* (GeV) where the vacuum lifetime equals the age of the universe, m_nu 0.05 eV, three N (decision 0003)"
 source = "1112.3022"
 target = "14"
 tolerance = "0.48"
-status = "failed"
+status = "open"

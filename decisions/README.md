@@ -9,3 +9,4 @@ Choices that are not physics: scope, names, method, the owner's rulings. One fil
 | [0003](0003-seesaw-gate-is-a-lifetime-bound.md) | gate (c) of P2 is the vacuum-lifetime bound on M_N, not the loss of stability |
 | [0004](0004-one-resident-hypothesis.md) | a third hypothesis, H_1 (one resident), and study P9 |
 | [0005](0005-second-attempt-of-p2.md) | a second attempt at the gates of P2, and what its plan amendment must fix |
+| [0006](0006-gambit-gates-leave-p2.md) | the three GAMBIT gates leave P2 (the convention of the Higgs quartic was not found at L3) |

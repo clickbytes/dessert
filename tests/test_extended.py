@@ -76,3 +76,26 @@ def test_yn2_from_mnu():
     # m = y^2 v^2 / M with v = 246/sqrt 2: round trip
     y2 = extended.yn2_from_mnu(0.05, 1e14)
     assert math.isclose(float(y2) * (246 / math.sqrt(2)) ** 2 / 1e14 * 1e9, 0.05, rel_tol=1e-12)
+
+
+def _seesaw_x0():
+    return matching.start(173.34, 125.15, 0.1184, 80.384)
+
+
+def test_seesaw_bracket_ends_below_the_landau_pole():
+    for ngen in (1, 3):
+        b = lifetime.seesaw_bound(_seesaw_x0(), 173.34, engine.MPL, 0.05, ngen=ngen, steps=400)
+        assert 12.0 < b < math.log10((246 / math.sqrt(2)) ** 2 / 0.05e-9)   # finite and with y_nu < 1
+
+
+def test_empty_seesaw_bracket_fails_explicitly():
+    import pytest
+    with pytest.raises(ValueError):
+        lifetime.seesaw_bound(_seesaw_x0(), 173.34, engine.MPL, 0.05, lo=15.5, steps=100)
+
+
+def test_threshold_inside_a_step_does_not_move_the_result_with_the_step_count():
+    X = _x0()[:1]
+    a = extended.run(X, 173.34, 1e10, steps=300, M_S=3.3e4, lam_hS=0.3, lam_s=0.02)
+    b = extended.run(X, 173.34, 1e10, steps=3000, M_S=3.3e4, lam_hS=0.3, lam_s=0.02)
+    assert abs(a["x"][0, 4] - b["x"][0, 4]) < 1e-8
