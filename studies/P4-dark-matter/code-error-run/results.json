@@ -1,0 +1,58 @@
+{
+  "study": "P4",
+  "plan_sha256": "5f363ab67f59be04f60b67a520544ff718f591cddf8a421c7ad9d7985a6ef0cb",
+  "date": "2026-12-07",
+  "code_commit": "dd68a5d819abc2f9cd0025f07052605d07e8c32d",
+  "device": "cpu float64 (numpy)",
+  "gates": [
+    {
+      "name": "relic-line lam_hS at 795 GeV (fit of 1306.4710) against the point of 1407.6015",
+      "target": 0.239,
+      "tolerance": 0.024,
+      "value": 0.24343432427852038,
+      "passed": true
+    },
+    {
+      "name": "lambda(M_Pl) at the 1407.6015 point that gives zero, through this code",
+      "target": 0.0,
+      "tolerance": 0.0005,
+      "value": -3.8903209510422916e-05,
+      "passed": true
+    }
+  ],
+  "all_gates_passed": true,
+  "read": true,
+  "numbers": {
+    "lambda_SM_MPl": -0.010471080756687658,
+    "summary": {
+      "central": {
+        "min_R": 3.9789659485987374,
+        "m_at_min_R": 4326.402161493258,
+        "masses_overclosing_GeV": [
+          4651.022555037366,
+          4999.999999999999
+        ]
+      },
+      "minus": {
+        "min_R": 3.9789659485987374,
+        "m_at_min_R": 4326.402161493258,
+        "masses_overclosing_GeV": [
+          4651.022555037366,
+          4999.999999999999
+        ]
+      },
+      "plus": {
+        "min_R": 3.9789659485987374,
+        "m_at_min_R": 4326.402161493258,
+        "masses_overclosing_GeV": [
+          4651.022555037366,
+          4999.999999999999
+        ]
+      }
+    },
+    "R_795": 18.872630164609237,
+    "lam_fill_795": 1.4999999999993179,
+    "verdict": "negative: excluded by at least a factor 3.98",
+    "convergence_max_diff": 0.0
+  }
+}

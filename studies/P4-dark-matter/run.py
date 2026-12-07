@@ -40,7 +40,7 @@ def fill(m, target, steps=2000):
     lo, hi = np.zeros_like(m), np.full_like(m, 1.5)
     for _ in range(40):
         mid = (lo + hi) / 2
-        above = lam_mpl(m, mid, steps) - LSM > target
+        above = ~(lam_mpl(m, mid, steps) - LSM <= target)  # a non-perturbative (NaN) point counts as above
         hi, lo = np.where(above, mid, hi), np.where(above, lo, mid)
     return (lo + hi) / 2
 
