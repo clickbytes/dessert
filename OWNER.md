@@ -67,3 +67,11 @@ If the Higgs self-interaction really vanishes at the highest energy, then the to
 SEED sealed fourteen predictions. Some need an empty desert and some need it populated, so they cannot all be right. This study fixes in advance how the two camps will be scored when measurements arrive, counting every number of a chosen row, including those that already look bad.
 
 **Next step:** Wait for P4 to P7. Then write the scoring rule as a sealed file before any new measurement is read.
+
+## P9: Can one resident do the work: a single new or poorly known particle that explains several facts at once?
+
+**State:** idea (a question, not yet read).
+
+Maybe there is not a crowd of unknown particles between the known world and the Planck scale, but one: either a known particle whose properties we have not measured yet (the Higgs field's self-interaction, or whether the neutrino is its own antiparticle), or one new particle that does several jobs at once. A single newcomer has few free settings, so if it must explain several facts it has to predict concrete numbers. This study looks for such a newcomer and, if one is found, writes down what it predicts before the experiments look.
+
+**Next step:** Wait for P2. Read at L3: a mixing singlet with a strong electroweak phase transition, asymptotic safety and the Higgs mass, the LHC limits on Higgs-singlet mixing and S to hh, and the gravitational-wave reach of a phase transition.

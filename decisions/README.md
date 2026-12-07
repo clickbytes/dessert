@@ -7,3 +7,4 @@ Choices that are not physics: scope, names, method, the owner's rulings. One fil
 | [0001](0001-fork-from-seed.md) | fork from SEED by shared history; a new way of working |
 | [0002](0002-seed-as-submodule.md) | SEED also as a read-only submodule, pinned at the fork point |
 | [0003](0003-seesaw-gate-is-a-lifetime-bound.md) | gate (c) of P2 is the vacuum-lifetime bound on M_N, not the loss of stability |
+| [0004](0004-one-resident-hypothesis.md) | a third hypothesis, H_1 (one resident), and study P9 |

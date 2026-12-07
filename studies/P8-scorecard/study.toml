@@ -5,7 +5,7 @@ status = "idea"
 question = "In bits, which camp do the sealed rows favour if their numbers land?"
 plain = "SEED sealed fourteen predictions. Some need an empty desert and some need it populated, so they cannot all be right. This study fixes in advance how the two camps will be scored when measurements arrive, counting every number of a chosen row, including those that already look bad."
 next = "Wait for P4 to P7. Then write the scoring rule as a sealed file before any new measurement is read."
-depends = ["P4", "P5", "P6", "P7"]
+depends = ["P4", "P5", "P6", "P7", "P9"]
 
 [plan]
 sha256 = ""
