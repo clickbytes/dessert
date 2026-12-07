@@ -16,6 +16,7 @@ Every study, its state and its gates. Source of truth: `studies/*/study.toml`. R
 | P8 | [In bits, which camp do the sealed rows favour if their numbers land?](studies/P8-scorecard/README.md) | **closed** | P4, P5, P6, P7, P9, P10 | 2 of 2 | 2026-12-07 |
 | P9 | [Can one resident do the work: a single new or poorly known particle that explains several facts at once?](studies/P9-one-resident/README.md) | **closed** | P2, P3 | 2 of 2 | 2026-12-07 |
 | P10 | [Can a Peccei-Quinn field with right-handed neutrinos (SMASH) meet the conditions of the project at once?](studies/P10-pq-seesaw/README.md) | **closed** | P2, P3 | 2 of 2 | 2026-12-07 |
+| P11 | [Ledger version 2: what does the scalaron of R^2 inflation transfer?](studies/P11-ledger-v2/README.md) | **planned** | P1 | — | 2026-12-07 |
 
 States: **idea**: a question, not yet read; **reading**: the literature is being read; **planned**: the plan is frozen; nothing run; **validated**: the instrument passed its gates; **run**: run; report and review to write; **closed**: done.
 
@@ -33,6 +34,7 @@ flowchart LR
   P8["P8 scorecard<br/>closed"]:::closed
   P9["P9 one resident<br/>closed"]:::closed
   P10["P10 PQ + neutrinos<br/>closed"]:::closed
+  P11["P11 ledger-v2<br/>planned"]:::planned
   P2 --> P3
   P3 --> P4
   P3 --> P5
@@ -48,6 +50,7 @@ flowchart LR
   P3 --> P9
   P2 --> P10
   P3 --> P10
+  P1 --> P11
   classDef idea fill:#ffffff,color:#1f2328,stroke:#8c959f,stroke-dasharray:4 3
   classDef reading fill:#fff3c4,color:#1f2328,stroke:#b58900
   classDef planned fill:#ffe0c2,color:#1f2328,stroke:#d9480f

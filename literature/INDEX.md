@@ -38,6 +38,7 @@ One note per paper. The level says how the paper was read; a gate may rest only 
 | [1705.07931](1705.07931.md) | GAMBIT, 2017 | Status of the scalar singlet dark matter model | L3 | P2, P4 |
 | [1806.11281](1806.11281.md) | Athron et al., 2018 | Impact of vacuum stability, perturbativity and XENON1T on global fits of Z2 and Z3 scalar singlet dark matter | L2 | P4 |
 | [1808.10465](1808.10465.md) | GAMBIT, 2018 | Global analyses of Higgs portal singlet dark matter models using GAMBIT | L2 | P1 |
+| [2008.01096](2008.01096.md) | Ema, Mukaida and van de Vis, 2020 | Renormalization Group Equations of Higgs-R^2 Inflation | L2 | P11 |
 | [2112.01487](2112.01487.md) | SHiP, 2021 | The SHiP experiment at the proposed CERN SPS Beam Dump Facility | L1 | P5 |
 | [2406.09971](2406.09971.md) | ATLAS, 2024 | Combination of searches for Higgs boson pair production in pp collisions at 13 TeV with the ATLAS detector | L1 | P1 |
 | [2406.11438](2406.11438.md) | KamLAND-Zen Collaboration, 2024 | Search for Majorana Neutrinos with the Complete KamLAND-Zen Dataset | L1 | P5 |

@@ -1,0 +1,13 @@
+id = "P11"
+title = "Ledger version 2: what does the scalaron of R^2 inflation transfer?"
+short = "ledger-v2"
+status = "planned"
+question = "What does the scalaron of R^2 inflation transfer to lambda(M_Pl)?"
+plain = "The list of possible residents of the desert had one empty line, the scalaron, a heavy particle some versions of inflation need. This study fills it from a published calculation."
+next = "Plan, freeze, run."
+depends = ["P1"]
+
+[plan]
+sha256 = "36cd048bae2da685b6d2cc9f3ececc409c81f05c5ded9c371339590b23b11339"
+frozen = "2026-12-07"
+history = []
