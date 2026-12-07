@@ -1,0 +1,85 @@
+{
+  "study": "P7",
+  "plan_sha256": "411f95f714f852c8a7e1660ae698feeb32a714afdecb16014a19238ef86a3dce",
+  "date": "2026-12-07",
+  "code_commit": "5bebd50006643d9070a81ca85a6a8741009ba9c5",
+  "device": "cpu float64 (numpy)",
+  "gates": [
+    {
+      "name": "lambda(M_Pl) at the reference point of 1307.3536",
+      "target": -0.0143,
+      "tolerance": 0.0001,
+      "value": -0.014361408265068083,
+      "passed": true
+    },
+    {
+      "name": "d lambda(M_Pl) / d M_t per GeV (eq. 61)",
+      "target": -0.0066,
+      "tolerance": 0.0007,
+      "value": -0.006489339499300753,
+      "passed": true
+    },
+    {
+      "name": "lambda(M_Pl) change for alpha_s + 0.0007 (eq. 61)",
+      "target": 0.0018,
+      "tolerance": 0.0002,
+      "value": 0.0018556823088093834,
+      "passed": true
+    },
+    {
+      "name": "d lambda(M_Pl) / d M_h per GeV (eq. 61)",
+      "target": 0.0029,
+      "tolerance": 0.0003,
+      "value": 0.0028114142001543063,
+      "passed": true
+    }
+  ],
+  "all_gates_passed": true,
+  "read": true,
+  "numbers": {
+    "rows": {
+      "A": {
+        "top_pole_central_GeV": 172.6,
+        "D_obs": 0.010471080754019134,
+        "sigma_D": 0.0030162907949579957,
+        "z": 3.4715090373655277,
+        "in_budgets": 5.5110951336942815,
+        "four_loop_D_obs": 0.009307495761532284,
+        "four_loop_sigma_D": 0.003032314719371885,
+        "converged": true
+      },
+      "A'": {
+        "top_pole_central_GeV": 172.6,
+        "D_obs": 0.010471080754019134,
+        "sigma_D": 0.004398809484257494,
+        "z": 2.380435158988619,
+        "in_budgets": 5.5110951336942815,
+        "four_loop_D_obs": 0.009307495761532284,
+        "four_loop_sigma_D": 0.0044049335133981606,
+        "converged": true
+      },
+      "B": {
+        "top_pole_central_GeV": 172.2679486929587,
+        "D_obs": 0.008323739222127062,
+        "sigma_D": 0.012356303869975573,
+        "z": 0.6736431306414219,
+        "in_budgets": 4.380915380066875,
+        "four_loop_D_obs": 0.007164568985482498,
+        "four_loop_sigma_D": 0.012334758692911105,
+        "converged": true
+      }
+    },
+    "forecasts": {
+      "alpha_s today": {
+        "sigma_D": 0.002558066310290129,
+        "z_of_today_D": 4.093357827315873
+      },
+      "alpha_s 0.0001": {
+        "sigma_D": 0.0010346184925356626,
+        "z_of_today_D": 10.120716795189317
+      }
+    },
+    "verdict": "z(A) >= 2 and z(A') >= 2: priority to P4, P9, P10",
+    "tension_A_B": false
+  }
+}

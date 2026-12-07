@@ -54,11 +54,11 @@ Two things at the far end could move the result. Inflation driven by the Higgs f
 
 ## P7: What does the top mass say about the desert, before and after a threshold scan?
 
-**State:** planned (the plan is frozen; nothing run).
+**State:** closed (done).
 
-If the Higgs self-interaction really vanishes at the highest energy, then the top-quark mass tells us how much unseen physics there is in between. Today the reading is slightly positive, about two standard errors from zero. This study computes that reading with its full error budget and registers, before the measurement, what a future collider scan would show.
+If the Higgs self-interaction really vanishes at the highest energy, the top-quark mass tells us how much unseen physics lies in between. With the 2026 average of the top mass the reading is positive, about five budgets and 3.5 standard errors from zero, or 2.4 if the way the top mass is defined is given an extra half-GeV of doubt. A cleaner but less precise top mass gives the same central value but cannot decide. So the next steps look for what could supply that positive amount.
 
-**Next step:** Plan frozen; run run.py.
+**Next step:** Closed. Raise the PDG 2026 note to L3 to remove the partial tag. The decision rule sends the work to P3, then P4, P9 and P10 first.
 
 ## P8: In bits, which camp do the sealed rows favour if their numbers land?
 

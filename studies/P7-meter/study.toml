@@ -1,10 +1,10 @@
 id = "P7"
 title = "What does the top mass say about the desert, before and after a threshold scan?"
 short = "meter"
-status = "planned"
+status = "closed"
 question = "What does the top mass say about the desert, before and after a threshold scan?"
-plain = "If the Higgs self-interaction really vanishes at the highest energy, then the top-quark mass tells us how much unseen physics there is in between. Today the reading is slightly positive, about two standard errors from zero. This study computes that reading with its full error budget and registers, before the measurement, what a future collider scan would show."
-next = "Plan frozen; run run.py."
+plain = "If the Higgs self-interaction really vanishes at the highest energy, the top-quark mass tells us how much unseen physics lies in between. With the 2026 average of the top mass the reading is positive, about five budgets and 3.5 standard errors from zero, or 2.4 if the way the top mass is defined is given an extra half-GeV of doubt. A cleaner but less precise top mass gives the same central value but cannot decide. So the next steps look for what could supply that positive amount."
+next = "Closed. Raise the PDG 2026 note to L3 to remove the partial tag. The decision rule sends the work to P3, then P4, P9 and P10 first."
 depends = ["P2"]
 
 [plan]
@@ -17,25 +17,25 @@ name = "lambda(M_Pl) at the reference point of 1307.3536"
 source = "1307.3536"
 target = "-0.0143"
 tolerance = "0.0001"
-status = "open"
+status = "passed"
 
 [[gate]]
 name = "d lambda(M_Pl) / d M_t per GeV (eq. 61)"
 source = "1307.3536"
 target = "-0.0066"
 tolerance = "0.0007"
-status = "open"
+status = "passed"
 
 [[gate]]
 name = "lambda(M_Pl) change for alpha_s + 0.0007 (eq. 61)"
 source = "1307.3536"
 target = "0.0018"
 tolerance = "0.0002"
-status = "open"
+status = "passed"
 
 [[gate]]
 name = "d lambda(M_Pl) / d M_h per GeV (eq. 61)"
 source = "1307.3536"
 target = "0.0029"
 tolerance = "0.0003"
-status = "open"
+status = "passed"

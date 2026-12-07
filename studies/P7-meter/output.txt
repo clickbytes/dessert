@@ -1,0 +1,15 @@
+P7: the meter, CPU float64, 800 steps (convergence against 1600)
+   PASS  lambda(M_Pl) at the reference point of 1307.3536: -0.0143614 (target -0.0143 +- 0.0001)
+   PASS  d lambda(M_Pl) / d M_t per GeV (eq. 61): -0.00648934 (target -0.0066 +- 0.0007)
+   PASS  lambda(M_Pl) change for alpha_s + 0.0007 (eq. 61): 0.00185568 (target 0.0018 +- 0.0002)
+   PASS  d lambda(M_Pl) / d M_h per GeV (eq. 61): 0.00281141 (target 0.0029 +- 0.0003)
+
+   row A: M_t 172.600  D_obs +0.01047 +- 0.00302  z +3.47  (+5.5 B)  [four-loop y_t: +0.00931 +- 0.00303]
+   row A': M_t 172.600  D_obs +0.01047 +- 0.00440  z +2.38  (+5.5 B)  [four-loop y_t: +0.00931 +- 0.00440]
+   row B: M_t 172.268  D_obs +0.00832 +- 0.01236  z +0.67  (+4.4 B)  [four-loop y_t: +0.00716 +- 0.01233]
+   reference (1307.3536 inputs): D = +0.01436
+   forecast, sigma_mt 0.1 GeV, alpha_s today: sigma_D 0.00256; today's D_obs would be 4.1 sigma
+   forecast, sigma_mt 0.1 GeV, alpha_s 0.0001: sigma_D 0.00103; today's D_obs would be 10.1 sigma
+
+decision rule: z(A) >= 2 and z(A') >= 2: priority to P4, P9, P10; rows A and B differ by more than one sigma: False
+all gates passed: True; converged: True; may be read: True

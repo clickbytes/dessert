@@ -1,0 +1,8 @@
+# P7: review
+
+1. **Most boring explanation.** The Monte Carlo top mass is not the pole mass and differs from it by about a GeV; then D_obs is not +0.010 but anything from about +0.004 to +0.017 (slope 0.0065 per GeV), and nothing is in the desert. Row B, with a clean definition, cannot tell (z = 0.7). This is the known "metastability" tension in other words.
+2. **Chosen after seeing data.** Nothing in the plan was changed after the run. Choices made before the run but on known numbers: the 0.5 GeV of row A′ (a guess at the interpretation error; with 1.0 GeV z(A′) would be about 1.5 by the same arithmetic, under the threshold of 2 [arithmetic]), the Gaussian treatment of the theory errors, and using the PDG average with its scale factor 1.5 (χ² 18.5, CL 0.018: the inputs disagree).
+3. **Closest published work.** Buttazzo et al. 1307.3536 (the same running; their "metastable" verdict) and SEED iterations 146 and 164 (the critical top mass). What is added: the reading as a budget of the desert (D), with today's PDG 2026 inputs and a decision rule registered before the run.
+4. **Input that changes the conclusion within its error.** The interpretation of the Monte Carlo mass: an extra 1 GeV moves z below 2 (point 2). α_s at ± 0.0009 moves D by 0.0024 and is in σ_D already.
+5. **Opposite result, possible?** Yes: z(A) < 1 needed a top mass below about 171.4 GeV or a D_obs below 0.003; the PDG average has been within 1 GeV of that over the last decade. Row B could have come out negative.
+6. **Not shown.** That there is new physics: the meter reads a transfer only if λ(M_Pl) = 0, which is an assumption. That the transfer is +0.010 exactly: the result is partial (L2 inputs) and hangs on the top-mass definition.
