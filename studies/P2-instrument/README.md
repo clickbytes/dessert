@@ -39,4 +39,4 @@ Passing the gates shows that the formulas are transcribed and normalised correct
 
 ## Next step
 
-Build the extension (`src/dessert/extended.py`, `lifetime.py`) and its tests as PLAN.md section 1 says, then run the nine gates with `run.py`.
+Attempt 1 failed four gates ([attempt-1/REPORT.md](attempt-1/REPORT.md)). Decision [0005](../../decisions/0005-second-attempt-of-p2.md) allows attempt 2: a dated amendment of PLAN.md, frozen, then a new run of `run.py`.

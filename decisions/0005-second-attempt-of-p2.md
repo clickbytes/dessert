@@ -1,10 +1,10 @@
 # 0005: a second attempt at the gates of P2
 
-Date: 2026-12-07. Proposed by the assistant on a branch; **approved by the owner on 2026-12-07**, together with leave to push each clean step to `main`. It answers section 4 of [the P2 report](../studies/P2-instrument/REPORT.md), which asks for exactly this file before anything else is done.
+Date: 2026-12-07. Proposed by the assistant on a branch; **approved by the owner on 2026-12-07**, together with leave to push each clean step to `main`. It answers section 4 of [the P2 report](../studies/P2-instrument/attempt-1/REPORT.md), which asks for exactly this file before anything else is done.
 
 ## Choice
 
-P2 may be attempted a second time. Attempt 1 (plan frozen at `ade8b9bb7cba`, code at `0e33f52`, four gates failed, two values not converged) stays in the history as it is: its `REPORT.md`, `output.txt` and `results.json` are kept under the name of attempt 1 and are not edited.
+P2 may be attempted a second time. Attempt 1 (plan frozen at `ade8b9bb7cba`, code at `0e33f52`, four gates failed, two values not converged) stays in the history as it is: its `REPORT.md`, `output.txt` and `results.json` are kept, unedited, in `studies/P2-instrument/attempt-1/`.
 
 ## Why a second attempt is allowed
 
