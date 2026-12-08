@@ -1,0 +1,41 @@
+G0 lambda(M_Pl) at measured point = -0.01060 (target -0.0106 +- 0.0001): passed
+measured: lambda = 0 at 3.823e+10 GeV; min lambda = -0.01090 at 3.72e+17 GeV
+FOUNDATION forms: end-point lambda(M_Pl)=0 -> M_t = 170.81; tangency min lambda=0 -> 170.78 GeV
+S4.1 lambda_eff (1 loop): tangency -> M_t = 170.83 GeV (shift +0.05); end-point -> 170.84
+S3.1 lambda(k_tr) = 0:
+   k_tr = 1e10.6  : M_t =  172.54 GeV
+   k_tr = 1e11    : M_t =  172.29 GeV
+   k_tr = 1e12    : M_t =  171.76 GeV
+   k_tr = 1e13    : M_t =  171.39 GeV
+   k_tr = 1e14    : M_t =  171.13 GeV
+   k_tr = 1e15    : M_t =  170.95 GeV
+   k_tr = 1e16    : M_t =  170.84 GeV
+   k_tr = 1e17    : M_t =  170.79 GeV
+   k_tr = 1e17.5  : M_t =  170.78 GeV
+   k_tr = 1e18    : M_t =  170.78 GeV
+   k_tr = 1e18.386: M_t =  170.78 GeV
+   k_tr = 1e18.5  : M_t =  170.79 GeV
+   k_tr = 1e19.086: M_t =  170.81 GeV
+   measured M_t needs k_tr = 3.82e+10 GeV -> xi ~ M_Pl/k_tr = 3.2e+08 (reduced: 6.4e+07)
+S3.2 M_h needed at M_t = 172.57: end-point 128.67, tangency 128.69 GeV (measured 125.20 +- 0.11)
+S2.1 step model (additive, no feedback on running):
+   step at 1e3    : needs h = 0.0109; lambda before the step >= -B: True
+   step at 1e5    : needs h = 0.0109; lambda before the step >= -B: True
+   step at 1e8    : needs h = 0.0109; lambda before the step >= -B: True
+   step at 1e10   : needs h = 0.0109; lambda before the step >= -B: True
+   step at 1e10.5 : needs h = 0.0109; lambda before the step >= -B: True
+   step at 1e10.6 : needs h = 0.0109; lambda before the step >= -B: True
+   step at 1e11   : needs h = 0.0109; lambda before the step >= -B: True
+   step at 1e13   : needs h = 0.0109; lambda before the step >= -B: False
+   step at 1e15   : needs h = 0.0109; lambda before the step >= -B: False
+   largest admissible step scale = instability scale 3.82e+10 GeV (plus the B tolerance)
+S2.1.2 noise (2000 histories x 30 thresholds): pass end-point 0.088, pass tangency 0.056, gain x1.6
+S2.2 singlet m_S = 500 GeV: sin^2 theta = 5.64e-03, |sin theta| = 0.075
+S2.2 singlet m_S = 1000 GeV: sin^2 theta = 1.34e-03, |sin theta| = 0.037
+S2.2 singlet m_S = 3000 GeV: sin^2 theta = 1.47e-04, |sin theta| = 0.012
+S2.3.1 KSVZ at 1e+09: tangency M_t 170.85 (SM 170.78), end-point 170.91; g3(M_Pl) 0.4989 vs SM 0.4872; min lambda at measured M_t -0.01037
+S2.3.1 KSVZ at 1e+10: tangency M_t 170.82 (SM 170.78), end-point 170.88; g3(M_Pl) 0.4977 vs SM 0.4872; min lambda at measured M_t -0.01054
+S2.3.1 KSVZ at 1e+11: tangency M_t 170.80 (SM 170.78), end-point 170.86; g3(M_Pl) 0.4965 vs SM 0.4872; min lambda at measured M_t -0.01065
+S3.4 scalaron r = 12/N^2, N = 50: 0.0048
+S3.4 scalaron r = 12/N^2, N = 55: 0.0040
+S3.4 scalaron r = 12/N^2, N = 60: 0.0033

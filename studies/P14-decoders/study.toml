@@ -4,10 +4,17 @@ short = "decoders"
 status = "planned"
 question = "Which decoder hides the 1.6 GeV between the critical and the measured top mass?"
 plain = "The Higgs curve would just touch zero if the top quark were 1.6 GeV lighter. Five suspects could hide the difference: how the top mass is read, new particles in the desert, gravitons near the Planck scale, how the potential is read, and the state of the vacuum. Each gets a test that can clear it."
-next = ""
+next = "Review to write. Next runs: full singlet and SMASH models with feedback on the running (S2.1 without the step approximation); P13 target condition so that g3(M_Pl) can serve as the second witness; reconcile the one-loop V_eff tangency (170.83 GeV) with the published two-loop 171.2 GeV."
 depends = ["P7", "P13"]
 
 [plan]
 sha256 = "1bc6affeac7453e75ed46489838438c48c8f7b7f24ab2a97937819fa82659811"
 frozen = "2026-12-08"
 history = []
+
+[[gate]]
+name = "lambda(M_Pl) at the measured point (M_t 172.57, M_h 125.20, alpha_s 0.1180)"
+source = "SEED:iteration-134"
+target = "-0.0106"
+tolerance = "0.0001"
+status = "passed"

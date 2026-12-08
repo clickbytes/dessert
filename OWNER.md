@@ -107,3 +107,11 @@ Our calculator was checked against a second published singlet calculation, by th
 The top-quark mass is today the only meter of what lives in the desert, and it says how much but not where. A particle in the desert that feels the strong or electromagnetic force would also change how those forces grow or weaken with energy, and so the strength of electricity and the proton's mass at low energy. This study asks whether that change is big enough to be measured, which would give a second, independent reading of the same unknown.
 
 **Next step:** Read first: the running of alpha_s and alpha above a heavy coloured or charged threshold (one and two loops), and the SMASH vector-like quark. Then decide whether a plan is worth freezing or the study closes by citation.
+
+## P14: Which decoder hides the 1.6 GeV between the critical and the measured top mass?
+
+**State:** planned (the plan is frozen; nothing run).
+
+The Higgs curve would just touch zero if the top quark were 1.6 GeV lighter. Five suspects could hide the difference: how the top mass is read, new particles in the desert, gravitons near the Planck scale, how the potential is read, and the state of the vacuum. Each gets a test that can clear it.
+
+**Next step:** Review to write. Next runs: full singlet and SMASH models with feedback on the running (S2.1 without the step approximation); P13 target condition so that g3(M_Pl) can serve as the second witness; reconcile the one-loop V_eff tangency (170.83 GeV) with the published two-loop 171.2 GeV.
