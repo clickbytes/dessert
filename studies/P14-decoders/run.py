@@ -10,6 +10,10 @@ ap = argparse.ArgumentParser(); ap.add_argument("--seed", default=os.environ.get
 args, _ = ap.parse_known_args()
 sys.path.insert(0, os.path.join(args.seed, "experiments", "2026-12-07-iter134"))
 import rge134 as r  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src"))
+from dessert import study  # noqa: E402
+
+STUDY_DIR, META = study.open_run(__file__)   # refuses to run unless PLAN.md is frozen and unchanged
 
 MU0, MPL, MPLR, V = 173.34, 1.22e19, 2.435e18, 246.22
 B = 0.0019
@@ -62,6 +66,8 @@ L10 = LNMU / math.log(10)
 P0 = profiles(start(172.57, 125.20))[:, :, 0]
 lam0 = P0[:, 4]
 g0 = lam0[-1]; out["G0_lambda_MPL"] = g0
+GATE = study.Gate("lambda(M_Pl) at the measured point (M_t 172.57, M_h 125.20, alpha_s 0.1180)", -0.0106, 0.0001)
+GATE.check(float(g0))
 print(f"G0 lambda(M_Pl) at measured point = {g0:+.5f} (target -0.0106 +- 0.0001): {'passed' if abs(g0 + 0.0106) <= 1e-4 else 'FAILED'}")
 mu_cross = 10 ** root(L10, lam0); imin = lam0.argmin()
 out.update(mu_instability=mu_cross, lam_min=float(lam0[imin]), mu_min=float(10 ** L10[imin]))
@@ -146,4 +152,4 @@ for mQ in (1e9, 1e10, 1e11):
 for Ne in (50, 55, 60):
     print(f"S3.4 scalaron r = 12/N^2, N = {Ne}: {12/Ne**2:.4f}")
 
-json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results.json"), "w"), indent=1, default=float)
+study.record(STUDY_DIR, META, [GATE], json.loads(json.dumps(out, default=float)), "cpu", bool(GATE.passed))
