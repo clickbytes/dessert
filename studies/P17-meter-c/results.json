@@ -1,0 +1,112 @@
+{
+  "study": "P17",
+  "plan_sha256": "1d3595f321b7b329d3902cae0e24c262525531c72ef703c853cd7f6e9a93f2e8",
+  "date": "2026-12-08",
+  "code_commit": "466a6f6452dd1bf842f095639c94d50ae74869c6",
+  "device": "cpu float64 (numpy)",
+  "gates": [
+    {
+      "name": "lambda(M_Pl) at the reference point of 1307.3536",
+      "target": -0.0143,
+      "tolerance": 0.0001,
+      "value": -0.014361408265068083,
+      "passed": true
+    },
+    {
+      "name": "d lambda(M_Pl) / d M_t per GeV (eq. 61)",
+      "target": -0.0066,
+      "tolerance": 0.0007,
+      "value": -0.006489339499300753,
+      "passed": true
+    },
+    {
+      "name": "lambda(M_Pl) change for alpha_s + 0.0007 (eq. 61)",
+      "target": 0.0018,
+      "tolerance": 0.0002,
+      "value": 0.0018556823088093834,
+      "passed": true
+    },
+    {
+      "name": "d lambda(M_Pl) / d M_h per GeV (eq. 61)",
+      "target": 0.0029,
+      "tolerance": 0.0003,
+      "value": 0.0028114142001543063,
+      "passed": true
+    },
+    {
+      "name": "row A minus P7's D_obs (same seed, same code path)",
+      "target": 0.0,
+      "tolerance": 1e-06,
+      "value": 0.0,
+      "passed": true
+    }
+  ],
+  "all_gates_passed": true,
+  "read": true,
+  "numbers": {
+    "rows": {
+      "A": {
+        "top_pole_GeV": 172.6,
+        "sigma_top_GeV": 0.27,
+        "D_obs": 0.010471080754019134,
+        "sigma_D": 0.0030162907949579957,
+        "z": 3.4715090373655277,
+        "in_budgets": 5.5110951336942815,
+        "bits_populated_vs_empty": 6.704489087696819,
+        "four_loop_D_obs": 0.009307495761532284,
+        "converged": true
+      },
+      "C": {
+        "top_pole_GeV": 172.81,
+        "sigma_top_GeV": 0.26,
+        "D_obs": 0.011832312042187659,
+        "sigma_D": 0.002989562445407041,
+        "z": 3.9578741900394196,
+        "in_budgets": 6.227532653782978,
+        "bits_populated_vs_empty": 9.298478895320091,
+        "four_loop_D_obs": 0.010665937618495387,
+        "converged": true
+      },
+      "C'": {
+        "top_pole_GeV": 172.31,
+        "sigma_top_GeV": 0.25,
+        "D_obs": 0.008595339362461901,
+        "sigma_D": 0.0029322655966378657,
+        "z": 2.9312963233335045,
+        "in_budgets": 4.523862822348369,
+        "bits_populated_vs_empty": 4.166613507954262,
+        "four_loop_D_obs": 0.007435609697603812,
+        "converged": true
+      },
+      "C''": {
+        "top_pole_GeV": 172.81,
+        "sigma_top_GeV": 0.5024937810560445,
+        "D_obs": 0.011832312042187659,
+        "sigma_D": 0.004067066401007608,
+        "z": 2.909298957906423,
+        "in_budgets": 6.227532653782978,
+        "bits_populated_vs_empty": 4.545725049678585,
+        "four_loop_D_obs": 0.010665937618495387,
+        "converged": true
+      },
+      "AC": {
+        "top_pole_GeV": 172.7089608540925,
+        "sigma_top_GeV": 0.18728325550778505,
+        "D_obs": 0.011177063254786847,
+        "sigma_D": 0.0027537782120567104,
+        "z": 4.058810257794526,
+        "in_budgets": 5.882664870940446,
+        "bits_populated_vs_empty": 9.763670541821632,
+        "four_loop_D_obs": 0.01001203073130055,
+        "converged": true
+      },
+      "C_alpha_s_0.1204": {
+        "D_obs": 0.005604157209473635,
+        "sigma_D": 0.002532771423095151,
+        "z": 2.212658101861053,
+        "bits_populated_vs_empty": 1.2716364044227066
+      }
+    },
+    "verdict": "z(C) >= 2 and z(C'') >= 2: the gap does not depend on the Monte Carlo mass; H2 loses its main support"
+  }
+}

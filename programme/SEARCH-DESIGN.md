@@ -11,6 +11,22 @@ The design is the frozen plan of study P16 ([`studies/P16-witness-matrix/PLAN.md
 | H3 | gravity with ξ ~ 10⁸ | P14 S3.1: the only gravitational way | gravity at the Planck end (P14: 170.78 to 170.95 GeV for any onset) |
 | H1 | 𝒮, Ξ, Ξ₁ (class T), any portal scalar (class L), SMASH | P15, P10 | fermions (wrong sign, P3, P5); scalars above the instability scale (tangency, P14); the stable dark-matter singlet (P4); septuplets near 1 TeV and nonets below 10¹⁰ GeV (Landau pole, P15) |
 
+## What P16 found (2026-12-08)
+
+- On today's data every hypothesis that supplies D earns the same ≈ 2.6 bits against H0; the suppliers cannot be told apart (P16, section 1).
+- With a log-uniform mass, a class T resident most likely sits near 10⁷ GeV, where the Higgs couplings and the W mass do not see it (EIG ≤ 0.03 bits).
+- Only the top mass (≈ 0.4 to 0.6 bits) and SMASH's two signals (r 0.39, axion 0.27 bits) carry information.
+
 ## Order of work
 
-To be filled from P16's results.
+| # | item | why here | state |
+|---|---|---|---|
+| 1 | read the cross-section pole mass (2603.28865) | the affordable step with the most bits (0.38, hours) | done: P17, z = 3.96, the gap does not depend on the Monte Carlo mass |
+| 2 | space A: is there any condition beyond λ = 0? | P16 §4: the next work must create meters; a second condition would be a meter of its own | P18 |
+| 3 | P13: a target for the gauge meter | the only computed witness for H1-L, triplets and coloured scalars | open (needs a target condition) |
+| 4 | gravitational-wave witnesses (a Peccei–Quinn transition near 10¹⁰ GeV, axion strings) | the only possible witness for H1 above 10 TeV other than SMASH's | open |
+| 5 | α_s: the joint m_t–α_s posterior | P17: α_s now moves the meter more than the top mass | waits for a publication |
+| — | external, years: r to ± 0.001, haloscopes 50 to 200 µeV, further cross-section pole masses | 0.27 to 0.39 bits each | outside the programme |
+| — | external, decades: a threshold scan (with α_s) | the largest single step, 0.57 bits | outside the programme |
+
+End conditions are unchanged (brief, section 1): (a) ≥ 10 bits from two independent meters and a sealed prediction; (b) the closed list exhausted and the deciding measurements listed.

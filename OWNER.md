@@ -126,16 +126,16 @@ P14 left one live suspect: a new boson that appears early enough. The published 
 
 ## P16: Which next measurement or calculation separates the hypotheses about the gap most, per unit of cost?
 
-**State:** planned (the plan is frozen; nothing run).
+**State:** closed (done).
 
 Eight explanations of the top-mass gap are on a closed list: nothing missing, a biased read-out, gravity, and five kinds of new scalar particle. Each predicts something different for other measurements (the W mass, the Higgs couplings, an axion signal, gravitational waves from inflation) or nothing beyond the top mass. This study writes those predictions in one table and computes, in bits, how much each possible next step would tell us. It orders the work; it does not say which explanation is true.
 
-**Next step:** Run, then write the report and SEARCH-DESIGN.md from it.
+**Next step:** Closed. The order of work it sets is in programme/SEARCH-DESIGN.md: after the cross-section top mass (P17), calculations that create new meters (P13, space A in P18, gravitational waves).
 
 ## P17: Does the gap survive when the top mass is read from cross sections, without the Monte Carlo mass?
 
-**State:** planned (the plan is frozen; nothing run).
+**State:** closed (done).
 
-Until now the gap rested on one way of measuring the top mass, the one that leans on computer simulations of collisions. A 2026 analysis reads the top mass from how often top pairs are produced at each energy, without using those direct measurements. This study puts that mass on the meter: if the gap stays, it is not a quirk of how the top mass was defined in the simulations.
+Until now the gap rested on one way of measuring the top mass, the one that leans on computer simulations of collisions. A 2026 analysis reads the top mass from how often top pairs are produced at each energy, without those direct measurements, and finds it slightly heavier. On the meter the gap grows: about four standard errors instead of three and a half. So the gap is not a quirk of the simulations. It does depend on the strength of the strong force used in the running: with the value that same analysis prefers, the gap shrinks to about two standard errors.
 
-**Next step:** Run, then write the report.
+**Next step:** Closed. Next: the joint m_t and alpha_s of 2603.28865 if it is published; a combination of A and C that models their shared events; P18 (is there any condition beyond lambda = 0).

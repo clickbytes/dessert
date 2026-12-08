@@ -31,7 +31,8 @@ Status: **established** (computed with gates passed, or read at L3 or better), *
 | K2.2 | pole from cross sections; MS-bar from cross sections (PDG 2024) | 172.4 ± 0.7; 162.5 +2.1 −1.5 GeV | P14 report S1 | cited in P14 | partial |
 | K2.3 | pole-mass ambiguity | ≈ 0.11 GeV renormalon + ≈ 0.3 GeV higher orders | 1605.03609 via P14 S1 | not noted in `literature/` | partial |
 | K2.4 | the read-out can explain at most ≈ 0.5 GeV of the 1.8 GeV | | P14 S1 | file + cited | partial |
-| K2.5 | NNPDF 2026 global fit, pole mass | 172.80 ± 0.26 GeV | arXiv 2603.28865, abstract only (brief §2) | L1, no note | not checked → study P17 |
+| K2.5 | pole mass from differential tt̄ cross sections, no direct mass as input (Ball, ter Hoeve, Stegeman; not the NNPDF collaboration) | 172.81 ± 0.26 GeV (NNLO: 172.31 ± 0.25; settings span 171.95 to 172.81) | `literature/2603.28865.md` | L3 | established as a number; on the meter D = +0.0118 ± 0.0030, z 3.96 (P17) |
+| K2.6 | with the α_s of the same fit (0.1204) the meter reads z 2.2 | | P17 | file | established; α_s is now the lever |
 
 ## K3. Decoders (P14)
 
@@ -80,7 +81,7 @@ Status: **established** (computed with gates passed, or read at L3 or better), *
 | id | brief section | claim | status |
 |---|---|---|---|
 | K6.1 | 4.5 | inverse ceremony: Jacobian singular values 38.2 … 0.32; bridge battery (only Gatto–Sartori–Tonin survives); flavour scan 630 relations, 2 hits, 0.66 expected | not checked (`inverse-ceremony/` not in reach) |
-| K6.2 | 4.6 | tension and bits per top-mass read-out (6.3 bits from NNPDF) | not checked (`H0-czy-mamy-wszystko` not in reach); recomputed in P17 |
+| K6.2 | 4.6 | tension and bits per top-mass read-out (6.3 bits from NNPDF) | not checked (`H0-czy-mamy-wszystko` not in reach); P17 recomputes: 9.3 bits for row C with P7's error budget, 4.6 with the settings spread; P16 with E1's full budget gives ≈ 2.6 bits |
 | K6.3 | 4.3, 4.4 | THEORY-OF-OBJECTIVITY and HRCM readings | not used (outside this repository; decision 0016) |
 
 ## Differences between the brief (section 4) and the files
@@ -89,7 +90,8 @@ Status: **established** (computed with gates passed, or read at L3 or better), *
 2. **P14's tangency figures** (170.78 GeV, depth 0.0109) are on SEED's iteration-134 map at 172.57 GeV; the brief states them beside P15's (row A, 0.0108) correctly, and both are kept apart here (K1.10, K1.11).
 3. **Window of Ξ**: the brief rounds 1.54 TeV to 1.5 TeV and Ξ₁'s 1.45 TeV to 1.4 TeV; the files are used.
 4. **The positive control of `../big-unknown/PLAN.md`** (λ = 0 must be a 2σ hit at the measured point across the window) cannot pass with today's inputs: the measured point sits 3.5σ from λ(M_Pl) = 0 (K1.2). This is a flaw of that plan, not a finding about λ; study P18 states space A with the top mass hidden instead.
-5. Nothing else in section 4 contradicts a file read here.
+5. **"NNPDF 2026, 172.80 ± 0.26, abstract only"** (brief §2, §4.6): the paper (read in full, L3) is by three authors using the public NNPDF framework, and its value is 172.81 ± 0.26 GeV.
+6. Nothing else in section 4 contradicts a file read here.
 
 ## Residuals, each in a form that does not depend on a choice of description
 

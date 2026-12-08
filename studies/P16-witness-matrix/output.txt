@@ -1,0 +1,40 @@
+P16: witness matrix and expected information; 40000 inner draws per hypothesis, 20000 outer draws, 23 tasks on 16 threads
+   PASS  EIG of an oracle minus the entropy of today's posterior (bits): -0.000634333 (target 0 +- 0.02)
+   PASS  EIG of an action with error 1e6 (bits): -5.21052e-10 (target 0 +- 0.02)
+
+today's posterior (data: mc, pole, sin, T)
+   H0     prior 0.250  posterior 0.0649  Bayes factor against H0 +0.00 bits
+   H2     prior 0.250  posterior 0.1596  Bayes factor against H0 +1.30 bits
+   H3     prior 0.250  posterior 0.3873  Bayes factor against H0 +2.58 bits
+   H1-S   prior 0.050  posterior 0.0772  Bayes factor against H0 +2.57 bits
+   H1-X   prior 0.050  posterior 0.0790  Bayes factor against H0 +2.61 bits
+   H1-X1  prior 0.050  posterior 0.0769  Bayes factor against H0 +2.57 bits
+   H1-L   prior 0.050  posterior 0.0782  Bayes factor against H0 +2.59 bits
+   H1-SM  prior 0.050  posterior 0.0768  Bayes factor against H0 +2.56 bits
+   entropy of the label today: 2.640 bits
+
+witness matrix (today-weighted 16 / 50 / 84 %)
+   H0: mc 172.4 [172, 173]; pole 171.8 [171, 172]; D 0 [0, 0]; sin 0 [0, 0]; T 0 [0, 0]; r 0 [0, 0]; axion 0.001 [0.001, 0.001]; effective draws 1611
+   H2: mc 172.6 [172, 173]; pole 171.4 [171, 172]; D 0 [0, 0]; sin 0 [0, 0]; T 0 [0, 0]; r 0 [0, 0]; axion 0.001 [0.001, 0.001]; effective draws 5984
+   H3: mc 172.6 [172, 173]; pole 172.5 [172, 173]; D 0.01004 [0.006, 0.0142]; sin 0 [0, 0]; T 0 [0, 0]; r 0 [0, 0]; axion 0.001 [0.001, 0.001]; effective draws 7111
+   H1-S: mc 172.6 [172, 173]; pole 172.5 [172, 173]; D 0.01014 [0.00598, 0.0142]; sin 5.752e-06 [1.25e-08, 0.00188]; T 0 [0, 0]; r 0 [0, 0]; axion 0.001 [0.001, 0.001]; logM 6.768 [4.22, 9.44]; effective draws 7134
+   H1-X: mc 172.6 [172, 173]; pole 172.5 [172, 173]; D 0.01009 [0.00594, 0.0144]; sin 0 [0, 0]; T 2.446e-09 [2.05e-14, 0.000352]; r 0 [0, 0]; axion 0.001 [0.001, 0.001]; logM 6.88 [4.25, 9.44]; effective draws 7235
+   H1-X1: mc 172.6 [172, 173]; pole 172.5 [172, 173]; D 0.009972 [0.00589, 0.0143]; sin 0 [0, 0]; T -1.111e-09 [-0.00011, -8.52e-15]; r 0 [0, 0]; axion 0.001 [0.001, 0.001]; logM 6.881 [4.3, 9.46]; effective draws 7188
+   H1-L: mc 172.6 [172, 173]; pole 172.5 [172, 173]; D 0.01003 [0.00589, 0.0142]; sin 0 [0, 0]; T 0 [0, 0]; r 0 [0, 0]; axion 0.001 [0.001, 0.001]; effective draws 7234
+   H1-SM: mc 172.6 [172, 173]; pole 172.5 [172, 173]; D 0.01009 [0.00595, 0.0143]; sin 0 [0, 0]; T 0 [0, 0]; r 0.007018 [0.00501, 0.00904]; axion 0.8 [0.8, 0.8]; effective draws 7089
+
+expected information gain by action (seed 1, seed 2), and the expected posterior of the true hypothesis
+   A   [('pole', 0.26)]                   hours    EIG 0.380 (0.388) +- 0.006 bits; E[P(true)] 0.300
+   B   [('thr', 0.05)]                    decades  EIG 0.472 (0.476) +- 0.006 bits; E[P(true)] 0.321
+   B2  [('thr', 0.05), ('as', 0.04)]      decades  EIG 0.570 (0.579) +- 0.007 bits; E[P(true)] 0.344
+   C1  [('T', 0.02)]                      years    EIG 0.002 (0.002) +- 0.001 bits; E[P(true)] 0.211
+   C2  [('T', 0.002)]                     decades  EIG 0.032 (0.031) +- 0.002 bits; E[P(true)] 0.219
+   D1  [('sin', 0.05)]                    years    EIG 0.000 (-0.000) +- 0.000 bits; E[P(true)] 0.210
+   D2  [('sin', 0.02)]                    decades  EIG 0.001 (0.000) +- 0.000 bits; E[P(true)] 0.210
+   E   [('axion', None)]                  years    EIG 0.271 (0.278) +- 0.007 bits; E[P(true)] 0.278
+   F   [('r', 0.001)]                     years    EIG 0.389 (0.384) +- 0.007 bits; E[P(true)] 0.298
+   G   [('pole', 0.4)]                    years    EIG 0.298 (0.306) +- 0.006 bits; E[P(true)] 0.281
+
+order by EIG: B2 (0.57, decades), B (0.47, decades), F (0.39, years), A (0.38, hours), G (0.30, years), E (0.27, years), C2 (0.03, decades), C1 (0.00, years), D2 (0.00, decades), D1 (0.00, years)
+cheapest-first among those within 0.1 bit of the best affordable: F, A, G
+all gates passed: True; converged: True; may be read: True

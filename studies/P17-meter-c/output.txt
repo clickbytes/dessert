@@ -1,0 +1,16 @@
+P17: the meter with the pole mass of 2603.28865; CPU float64, 800 steps (convergence against 1600)
+   row A   : M_t 172.600 +- 0.270  D_obs +0.01047 +- 0.00302  z +3.47  (+5.5 B)  bits +6.70  [four-loop y_t: +0.00931]
+   row C   : M_t 172.810 +- 0.260  D_obs +0.01183 +- 0.00299  z +3.96  (+6.2 B)  bits +9.30  [four-loop y_t: +0.01067]
+   row C'  : M_t 172.310 +- 0.250  D_obs +0.00860 +- 0.00293  z +2.93  (+4.5 B)  bits +4.17  [four-loop y_t: +0.00744]
+   row C'' : M_t 172.810 +- 0.502  D_obs +0.01183 +- 0.00407  z +2.91  (+6.2 B)  bits +4.55  [four-loop y_t: +0.01067]
+   row AC  : M_t 172.709 +- 0.187  D_obs +0.01118 +- 0.00275  z +4.06  (+5.9 B)  bits +9.76  [four-loop y_t: +0.01001]
+   variant C with alpha_s 0.1204 +- 0.0007: D_obs +0.00560 +- 0.00253  z +2.21  bits +1.27
+
+   PASS  lambda(M_Pl) at the reference point of 1307.3536: -0.0143614 (target -0.0143 +- 0.0001)
+   PASS  d lambda(M_Pl) / d M_t per GeV (eq. 61): -0.00648934 (target -0.0066 +- 0.0007)
+   PASS  lambda(M_Pl) change for alpha_s + 0.0007 (eq. 61): 0.00185568 (target 0.0018 +- 0.0002)
+   PASS  d lambda(M_Pl) / d M_h per GeV (eq. 61): 0.00281141 (target 0.0029 +- 0.0003)
+   PASS  row A minus P7's D_obs (same seed, same code path): 0 (target 0 +- 1e-06)
+
+decision rule: z(C) >= 2 and z(C'') >= 2: the gap does not depend on the Monte Carlo mass; H2 loses its main support
+all gates passed: True; converged: True; may be read: True

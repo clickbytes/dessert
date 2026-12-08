@@ -1,10 +1,10 @@
 id = "P16"
 title = "Which next measurement or calculation separates the hypotheses about the gap most, per unit of cost?"
 short = "witness matrix"
-status = "planned"
+status = "closed"
 question = "Given today's data, which next step (a reading, a calculation or a measurement) gives the most information about which hypothesis explains the gap between the critical and the measured top mass?"
 plain = "Eight explanations of the top-mass gap are on a closed list: nothing missing, a biased read-out, gravity, and five kinds of new scalar particle. Each predicts something different for other measurements (the W mass, the Higgs couplings, an axion signal, gravitational waves from inflation) or nothing beyond the top mass. This study writes those predictions in one table and computes, in bits, how much each possible next step would tell us. It orders the work; it does not say which explanation is true."
-next = "Run, then write the report and SEARCH-DESIGN.md from it."
+next = "Closed. The order of work it sets is in programme/SEARCH-DESIGN.md: after the cross-section top mass (P17), calculations that create new meters (P13, space A in P18, gravitational waves)."
 depends = ["P7", "P14", "P15"]
 
 [plan]
@@ -17,11 +17,11 @@ name = "EIG of an oracle minus the entropy of today's posterior (bits)"
 source = "SEED: definition"
 target = "0"
 tolerance = "0.02"
-status = "open"
+status = "passed"
 
 [[gate]]
 name = "EIG of an action with error 1e6 (bits)"
 source = "SEED: definition"
 target = "0"
 tolerance = "0.02"
-status = "open"
+status = "passed"
