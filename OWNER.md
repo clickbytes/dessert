@@ -99,3 +99,11 @@ The list of possible residents of the desert had one empty line, the scalaron, a
 Our calculator was checked against a second published singlet calculation, by the GAMBIT collaboration. After matching how the two groups write the coupling, where the singlet starts, and the order of the calculation, the size of the singlet's effect agrees to 1.5 percent. The energy at which the effect is weakest stays a factor 2.6 off, against an allowed 2; that quantity is extremely sensitive and no other study uses it.
 
 **Next step:** Closed with gate 3 failed (decision 0013): the singlet effect agrees with GAMBIT to 1.5 %, the scale of the flat minimum is a factor 2.6 off. Validates nothing; P2 remains the validation.
+
+## P13: Is the running of the gauge couplings a second meter of the desert?
+
+**State:** idea (a question, not yet read).
+
+The top-quark mass is today the only meter of what lives in the desert, and it says how much but not where. A particle in the desert that feels the strong or electromagnetic force would also change how those forces grow or weaken with energy, and so the strength of electricity and the proton's mass at low energy. This study asks whether that change is big enough to be measured, which would give a second, independent reading of the same unknown.
+
+**Next step:** Read first: the running of alpha_s and alpha above a heavy coloured or charged threshold (one and two loops), and the SMASH vector-like quark. Then decide whether a plan is worth freezing or the study closes by citation.
