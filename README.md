@@ -17,7 +17,8 @@ Between the heaviest known particle (the top quark, 173 GeV) and the energy wher
 - λ is the strength of the Higgs field's interaction with itself. λ_SM(M_Pl) is its value at the Planck scale if only the known particles exist.
 - D is what everything unknown adds on the way. "The desert is empty" means |D| < B, with the budget **B = 0.0019**.
 - If λ vanishes at the Planck scale (the condition behind SEED's prediction E14, m_t(m_t) = 161.44 ± 0.29 GeV), then the top-quark mass is a **meter** for D.
-- Today the meter reads D = +0.009 ± 0.005: about two standard errors from empty. A threshold scan of top-quark pairs at a future collider would narrow that to ± 0.002.
+- Today the meter reads D = +0.009 ± 0.005 in the charter's first estimate (about two standard errors from empty). Study P7 repeats it with the 2026 PDG average of the top mass and reads about +0.010, five budgets, 3.5 standard errors from zero (2.4 with an extra half GeV of doubt on the top-mass definition); the reading rests entirely on how the top mass is defined. A threshold scan of top-quark pairs at a future collider would narrow it to about ± 0.002.
+- **FOUNDATION** is the name used across the lab's projects for the condition on the Higgs sector at the Planck scale: λ(M_Pl) = 0 (F1) and its rate of change β_λ(M_Pl) = 0 (F2). Here λ is the Higgs quartic, written λ_H elsewhere. The terms are fixed in the [glossary](https://github.com/clickbytes/clickbytes/blob/main/GLOSSARY.md).
 
 The full statement, with sources and limits, is the [charter](CHARTER.md). The rules that stop a miss from being explained away afterwards are [sealed](RULES.md).
 
@@ -26,13 +27,22 @@ The full statement, with sources and limits, is the [charter](CHARTER.md). The r
 - [`STATUS.md`](STATUS.md): every study, its state, its gates, and the map of dependencies.
 - [`OWNER.md`](OWNER.md): the same in plain words, one paragraph per study.
 
-Nothing has been computed in this repository yet beyond reproducing the inherited numbers. The next step is study P2: make the calculator reproduce three published numbers before anything new is read from it.
+All twelve studies (P1 to P12) are closed (2026-12-08); the table in [`STATUS.md`](STATUS.md) is the authority. In plain words:
+
+- **The instrument works** (P2, six gates). A comparison with GAMBIT's singlet (P12) agrees on the size of the effect to 1.5 %, but the scale of the minimum is a factor 2.6 off against an allowed 2; it closed with that gate failed by decision 0013 and validates nothing, so P2 remains the validation.
+- **The meter reads positive** (P7): if λ vanishes at the Planck scale, the desert must supply about +0.010.
+- **The simplest filler is ruled out** (P4, P9): a dark-matter particle tied to the Higgs would have been seen by detectors by a factor of about twenty. A particle that shifts the Higgs field when it appears can fill the gap at any mass, so it predicts no mass (P3, P9, P10).
+- **Neutrinos** (P5): an empty desert needs a nearly massless lightest neutrino, which gives Σm = 0.059 eV (normal ordering) or 0.100 eV (inverted); sealed as E15.
+- **The far end is not clean** (P6): if the Higgs drives inflation, the step in λ is four to fifteen times the whole budget.
+- **Scoring** (P8): the sealed rows fall into two camps by what they need of the desert; the rule for scoring them was fixed before any measurement arrives.
+
+Nothing here is a discovery. The numbers say what the desert must contain if the FOUNDATION holds and what is already excluded; they do not say that it holds.
 
 ## Layout
 
 | path | what it holds |
 |---|---|
-| [`CHARTER.md`](CHARTER.md) | what the project is, the formula, the budget, the ledger of candidates, the eight work packages |
+| [`CHARTER.md`](CHARTER.md) | what the project is, the formula, the budget, the ledger of candidates, the first eight work packages (P9 to P12 were added by decisions; see [`STATUS.md`](STATUS.md)) |
 | [`FRAMEWORK.md`](FRAMEWORK.md) | how we work: the life of a study, the seven rules, reading levels, the review questions |
 | [`RULES.md`](RULES.md) | the rules of the test, sealed |
 | [`studies/`](studies/) | one folder per question: `study.toml`, `README.md`, then `PLAN.md`, `run.py`, `results.json`, `REPORT.md`, `REVIEW.md` |
@@ -65,6 +75,20 @@ print(critical.msbar_mass(125.20, 0.1180, 80.3692))           # the top mass at 
 ```
 
 The GPU path is optional (`src/dessert/gpu/build.bat`, CUDA and Visual Studio build tools). Without it the engine runs in numpy and gives the same float64 numbers.
+
+<!-- related:start · generated from the relations registry of clickbytes/clickbytes; do not edit -->
+## Related projects
+
+Projects of the same lab that this one continues, uses or is used by. The list is generated from [`relations.toml`](https://github.com/clickbytes/clickbytes/blob/main/relations.toml); the terms are in the [glossary](https://github.com/clickbytes/clickbytes/blob/main/GLOSSARY.md).
+
+| Project | Relation | What it means here |
+|---|---|---|
+| [Mass Confusion](https://github.com/clickbytes/mass-confusion) | imported by | Q-0008 imports the closing reports of DESSERT's studies on dark matter (P4), neutrinos (P5) and one resident (P9); all three are closed. |
+| [SEED](https://github.com/clickbytes/SEED) | continues | A fork by shared history from SEED commit b99c7de, with SEED as a read-only submodule. SEED states the condition; DESSERT studies what it assumes. |
+| [THEORY-OF-OBJECTIVITY](https://github.com/clickbytes/THEORY-OF-OBJECTIVITY) | imported by | Its D4 shows that the FOUNDATION conditions F1 and F2 select couplings with one scalar and one heavy neutrino and predict no observable; DESSERT studies which third condition could. |
+| [HRCM (time-matters)](https://github.com/clickbytes/time-matters) | sibling of | Siblings through SEED; no direct link between the two programmes. |
+
+<!-- related:end -->
 
 ## What this project can and cannot do
 
