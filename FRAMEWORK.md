@@ -55,6 +55,17 @@ A study whose failed gate *is* its finding (a check of the instrument against a 
 | L3 | full text, read by an agent from the arXiv HTML | a gate, a sealed prediction |
 | L4 | own reading of the source, equations checked against the PDF | anything |
 
+How these map to the lab's other projects (the research compendia built on research-boilerplate; the full glossary is at [clickbytes/clickbytes](https://github.com/clickbytes/clickbytes/blob/main/GLOSSARY.md)):
+
+| here | compendium | note |
+|---|---|---|
+| study (P1 to P12) | a question (Q-) and the iterations (I-) that answer it | a study keeps its question, plan, run and review in one folder |
+| a sealed prediction (E1, E14, E15) | a claim (C-) with a sealed hash | the sealing here is by sha256 in `sealed/SEALS.sha256` |
+| a note in `literature/` | a source (S-) | L1 = abstract; L2 = extract or secondary; L3 = full text read by an agent; L4 = own reading. A compendium's "not read" has no note here |
+| a decision (`decisions/`) | a decision (D-) | not to be confused with THEORY-OF-OBJECTIVITY's propositions D1 to D4 |
+
+DESSERT does not use the compendium template (`build.py`, `research.py`): other projects depend on its study numbers and reports. The mapping is how a reader of one finds the other.
+
 A formula that enters code must be at L3 or better, and its conversion to the house convention ([`src/dessert/conventions.py`](src/dessert/conventions.py)) must be shown.
 
 ## 5. The review questions
