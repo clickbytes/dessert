@@ -1,0 +1,13 @@
+id = "P14"
+title = "Which decoder hides the 1.6 GeV between the critical and the measured top mass?"
+short = "decoders"
+status = "planned"
+question = "Which decoder hides the 1.6 GeV between the critical and the measured top mass?"
+plain = "The Higgs curve would just touch zero if the top quark were 1.6 GeV lighter. Five suspects could hide the difference: how the top mass is read, new particles in the desert, gravitons near the Planck scale, how the potential is read, and the state of the vacuum. Each gets a test that can clear it."
+next = ""
+depends = ["P7", "P13"]
+
+[plan]
+sha256 = "1bc6affeac7453e75ed46489838438c48c8f7b7f24ab2a97937819fa82659811"
+frozen = "2026-12-08"
+history = []
