@@ -131,3 +131,11 @@ P14 left one live suspect: a new boson that appears early enough. The published 
 Eight explanations of the top-mass gap are on a closed list: nothing missing, a biased read-out, gravity, and five kinds of new scalar particle. Each predicts something different for other measurements (the W mass, the Higgs couplings, an axion signal, gravitational waves from inflation) or nothing beyond the top mass. This study writes those predictions in one table and computes, in bits, how much each possible next step would tell us. It orders the work; it does not say which explanation is true.
 
 **Next step:** Run, then write the report and SEARCH-DESIGN.md from it.
+
+## P17: Does the gap survive when the top mass is read from cross sections, without the Monte Carlo mass?
+
+**State:** planned (the plan is frozen; nothing run).
+
+Until now the gap rested on one way of measuring the top mass, the one that leans on computer simulations of collisions. A 2026 analysis reads the top mass from how often top pairs are produced at each energy, without using those direct measurements. This study puts that mass on the meter: if the gap stays, it is not a quirk of how the top mass was defined in the simulations.
+
+**Next step:** Run, then write the report.

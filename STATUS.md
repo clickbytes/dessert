@@ -22,6 +22,7 @@ Every study, its state and its gates. Source of truth: `studies/*/study.toml`. R
 | P14 | [Which decoder hides the 1.6 GeV between the critical and the measured top mass?](studies/P14-decoders/README.md) | **run** | P7, P13 | 1 of 1 | 2026-12-08 |
 | P15 | [Which scalar particles can supply the push the top mass points to, suddenly or gradually, and what would betray each of them?](studies/P15-residents/README.md) | **run** | P2, P3, P4, P14 | 4 of 4 | 2026-12-08 |
 | P16 | [Which next measurement or calculation separates the hypotheses about the gap most, per unit of cost?](studies/P16-witness-matrix/README.md) | **planned** | P7, P14, P15 | 0 of 2 | 2026-12-08 |
+| P17 | [Does the gap survive when the top mass is read from cross sections, without the Monte Carlo mass?](studies/P17-meter-c/README.md) | **planned** | P7 | 0 of 5 | 2026-12-08 |
 
 States: **idea**: a question, not yet read; **reading**: the literature is being read; **planned**: the plan is frozen; nothing run; **validated**: the instrument passed its gates; **run**: run; report and review to write; **closed**: done.
 
@@ -45,6 +46,7 @@ flowchart LR
   P14["P14 decoders<br/>run"]:::run
   P15["P15 residents<br/>run"]:::run
   P16["P16 witness matrix<br/>planned"]:::planned
+  P17["P17 meter C<br/>planned"]:::planned
   P2 --> P3
   P3 --> P4
   P3 --> P5
@@ -73,6 +75,7 @@ flowchart LR
   P7 --> P16
   P14 --> P16
   P15 --> P16
+  P7 --> P17
   classDef idea fill:#ffffff,color:#1f2328,stroke:#8c959f,stroke-dasharray:4 3
   classDef reading fill:#fff3c4,color:#1f2328,stroke:#b58900
   classDef planned fill:#ffe0c2,color:#1f2328,stroke:#d9480f
@@ -122,3 +125,8 @@ A gate is a printed number that the instrument must reproduce before anything is
 | P15 | this integrator minus dessert.extended, jump of 0.01 at 1e8 GeV (lambda at M_Pl) | SEED: definition | 0 | 1e-6 | passed |
 | P16 | EIG of an oracle minus the entropy of today's posterior (bits) | SEED: definition | 0 | 0.02 | open |
 | P16 | EIG of an action with error 1e6 (bits) | SEED: definition | 0 | 0.02 | open |
+| P17 | lambda(M_Pl) at the reference point of 1307.3536 | 1307.3536 | -0.0143 | 0.0001 | open |
+| P17 | d lambda(M_Pl) / d M_t per GeV (eq. 61) | 1307.3536 | -0.0066 | 0.0007 | open |
+| P17 | lambda(M_Pl) change for alpha_s + 0.0007 (eq. 61) | 1307.3536 | 0.0018 | 0.0002 | open |
+| P17 | d lambda(M_Pl) / d M_h per GeV (eq. 61) | 1307.3536 | 0.0029 | 0.0003 | open |
+| P17 | row A minus P7's D_obs (same seed, same code path) | SEED: definition | 0 | 1e-6 | open |

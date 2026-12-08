@@ -1,0 +1,48 @@
+id = "P17"
+title = "Does the gap survive when the top mass is read from cross sections, without the Monte Carlo mass?"
+short = "meter C"
+status = "planned"
+question = "Does the meter D stay positive when the top pole mass is taken from a global fit of differential cross sections that uses no direct mass measurement (arXiv 2603.28865)?"
+plain = "Until now the gap rested on one way of measuring the top mass, the one that leans on computer simulations of collisions. A 2026 analysis reads the top mass from how often top pairs are produced at each energy, without using those direct measurements. This study puts that mass on the meter: if the gap stays, it is not a quirk of how the top mass was defined in the simulations."
+next = "Run, then write the report."
+depends = ["P7"]
+
+[plan]
+sha256 = "1d3595f321b7b329d3902cae0e24c262525531c72ef703c853cd7f6e9a93f2e8"
+frozen = "2026-12-08"
+history = []
+
+[[gate]]
+name = "lambda(M_Pl) at the reference point of 1307.3536"
+source = "1307.3536"
+target = "-0.0143"
+tolerance = "0.0001"
+status = "open"
+
+[[gate]]
+name = "d lambda(M_Pl) / d M_t per GeV (eq. 61)"
+source = "1307.3536"
+target = "-0.0066"
+tolerance = "0.0007"
+status = "open"
+
+[[gate]]
+name = "lambda(M_Pl) change for alpha_s + 0.0007 (eq. 61)"
+source = "1307.3536"
+target = "0.0018"
+tolerance = "0.0002"
+status = "open"
+
+[[gate]]
+name = "d lambda(M_Pl) / d M_h per GeV (eq. 61)"
+source = "1307.3536"
+target = "0.0029"
+tolerance = "0.0003"
+status = "open"
+
+[[gate]]
+name = "row A minus P7's D_obs (same seed, same code path)"
+source = "SEED: definition"
+target = "0"
+tolerance = "1e-6"
+status = "open"

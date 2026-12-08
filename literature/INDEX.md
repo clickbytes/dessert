@@ -50,6 +50,7 @@ One note per paper. The level says how the paper was read; a gate may rest only 
 | [2503.14738](2503.14738.md) | DESI Collaboration, 2025 | DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints | L1 | P5 |
 | [2504.00672](2504.00672.md) | ATLAS and CMS, 2025 | Highlights of the HL-LHC physics projections by ATLAS and CMS | L2 | P1 |
 | [2505.02408](2505.02408.md) | Escudero and Hambye, 2025 | The Simplest Dark Matter Model at the Edge of Perturbativity | L3 | P4 |
+| [2603.28865](2603.28865.md) | Richard D. Ball, Jaco ter Hoeve, Roy Stegeman, 2026 | A Determination of the Top Mass from a Global PDF Analysis | L3 | P16, P17 |
 | [2607.09861](2607.09861.md) | not read (title and one section seen in a search result), 2026 | The Higgs boson through the lens of electroweak precision data | L2 | P15 |
 | [pdg-2026-neutrino](pdg-2026-neutrino.md) | Particle Data Group (F. Takahashi et al.), 2026 | Review of Particle Physics 2026: lepton summary table (neutrino mixing) and review 14 | L3 | P5 |
 | [pdg-2026-top-alphas](pdg-2026-top-alphas.md) | Particle Data Group (F. Takahashi et al.), 2026 | Review of Particle Physics 2026: t-quark mass listing and the QCD review (alpha_s) | L3 | P7 |
