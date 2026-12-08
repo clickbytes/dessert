@@ -1,4 +1,5 @@
-"""Study P12: P2's GAMBIT gates with lambda_GAMBIT = 2 lambda (PLAN.md, frozen; decision 0010)."""
+"""Study P12, attempt 2: P2's GAMBIT gates with lambda_GAMBIT = 2 lambda, singlet couplings at m_Z (PLAN.md with
+amendment 1, frozen; decisions 0010 and 0011)."""
 from __future__ import annotations
 
 import math
@@ -9,11 +10,26 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from dessert import engine, extended, matching, study  # noqa: E402
+from dessert import engine, extended, matching, sm, study  # noqa: E402
 
 D, META = study.open_run(__file__)
 IN = dict(Mh=125.09, a3=0.1185, MW=80.384)
 HALF = 0.5  # lambda_house = lambda_GAMBIT / 2
+MZ = 91.1876
+
+
+def sm_down(X, mu0, mu1, steps=400):
+    """RK4 in t = ln mu^2 on sm.beta (three loops), from mu0 to mu1 (either direction)."""
+    x = np.asarray(X, dtype=float).T.copy()
+    t0, t1 = 2 * math.log(mu0), 2 * math.log(mu1)
+    h = (t1 - t0) / steps
+    for _ in range(steps):
+        k1 = sm.beta(x, 3)
+        k2 = sm.beta(x + h / 2 * k1, 3)
+        k3 = sm.beta(x + h / 2 * k2, 3)
+        k4 = sm.beta(x + h * k3, 3)
+        x = x + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+    return x.T
 
 
 def x0(Mt):
@@ -37,7 +53,7 @@ def calibrate(steps, target=-0.037631 * HALF, lo=165.0, hi=185.0, it=50):
 
 def values(steps):
     Mt = calibrate(steps)
-    r = extended.run(x0(Mt), Mt, engine.MPL, steps=steps, M_S=Mt, lam_hS=0.5, lam_s=0.0)
+    r = extended.run(sm_down(x0(Mt), Mt, MZ), MZ, engine.MPL, steps=steps, M_S=MZ, lam_hS=0.5, lam_s=0.0)
     return {"GAMBIT-0": Mt, "GAMBIT-lambda": float(r["lam_min"][0]), "GAMBIT-mu": float(np.log10(r["mu_min"][0]))}
 
 
@@ -60,15 +76,20 @@ for key, g in zip(("GAMBIT-0", "GAMBIT-lambda", "GAMBIT-mu"), META["gate"]):
     say(gate.line() + ("" if ok else f"   [NOT CONVERGED: 4000 steps gives {v4[key]:.6g}]"))
 Mt = v2["GAMBIT-0"]
 lm, mu = sm_min(Mt, 2000)
-rb = extended.run(x0(Mt), Mt, engine.MPL, steps=2000, M_S=Mt, lam_hS=6.5e-4, lam_s=0.0)
+rb = extended.run(sm_down(x0(Mt), Mt, MZ), MZ, engine.MPL, steps=2000, M_S=MZ, lam_hS=6.5e-4, lam_s=0.0)
+back = extended.run(sm_down(x0(Mt), Mt, MZ), MZ, Mt, steps=400)["x"][0, :5]
+roundtrip = float(np.max(np.abs(back - x0(Mt)[0])))
 rep = {"SM_min_scale_GeV": mu, "SM_min_scale_printed_GeV": 2.514e17,
        "bestfit_min": float(rb["lam_min"][0]), "bestfit_min_printed_halved": -0.0375935 * HALF,
        "bestfit_min_scale_GeV": float(rb["mu_min"][0]), "bestfit_min_scale_printed_GeV": 2.523e17,
-       "M_t_z_against_likelihood_173.34_0.76": (Mt - 173.34) / 0.76}
+       "M_t_z_against_likelihood_173.34_0.76": (Mt - 173.34) / 0.76, "roundtrip_mZ_Mt_max_abs": roundtrip}
 say()
 say("Reported, not gates:")
 for k, x in rep.items():
     say(f"   {k}: {x:.6g}")
+roundtrip_ok = roundtrip < 1e-8
+say(f"round trip M_t -> m_Z -> M_t: max |diff| {roundtrip:.1e} (must be < 1e-8): {roundtrip_ok}")
+converged &= roundtrip_ok
 passed = all(g.passed for g in gates)
 say(f"all gates passed: {passed}; converged: {converged}; may be read: {passed and converged}")
 (D / "output.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
