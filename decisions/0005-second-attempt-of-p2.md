@@ -31,3 +31,7 @@ It freezes nothing and runs nothing. It does not change a gate, a tolerance or a
 ## Fallback
 
 If the convention of 1705.07931 cannot be established at L3, gates 6 to 8 are moved out of P2 by a further decision that names them; they are not replaced by weaker tests under the same names.
+
+## Owner's acceptance, 2026-12-08
+
+The owner was asked whether they accept that the tolerance of gate KR-0 was doubled (0.0001 → 0.0002) after seeing attempt 1. The doubling is stated in PLAN amendment 1, REPORT and REVIEW of P2. The owner answered **"Akceptuję KR-0"** (I accept KR-0). P2's validation stands without that reservation.

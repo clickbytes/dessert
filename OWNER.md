@@ -18,7 +18,7 @@ We keep one list of everything that could live between the heaviest known partic
 
 Before we compute anything new, the calculator must reproduce numbers that other groups have already published: four for an extra scalar particle (one of them, the Standard Model alone, only after the tolerance was widened) and one for heavy neutrinos. It does, to the stated tolerances, so the calculator may now be used. A comparison with a third published paper (GAMBIT) was dropped because its convention could not be read, and is still open.
 
-**Next step:** Closed (attempt 2: six gates passed). For the owner: the KR-0 tolerance was doubled after attempt 1 (PLAN amendment 1, REPORT, REVIEW); restoring the GAMBIT gates needs the FlexibleSUSY quartic convention (decision 0006).
+**Next step:** Closed (attempt 2: six gates passed). The KR-0 tolerance doubled after attempt 1 was accepted by the owner on 2026-12-08 (decision 0005). The GAMBIT convention is settled in decision 0010; the GAMBIT check is study P12.
 
 ## P3: How much of each resident fits in the budget?
 
@@ -98,4 +98,4 @@ The list of possible residents of the desert had one empty line, the scalaron, a
 
 Our calculator was checked against a second published singlet calculation, by the GAMBIT collaboration, after correcting a factor of two in how the two groups write the same coupling. The size of the singlet's effect now agrees to about 5 percent. The energy at which the effect is weakest does not agree within the allowed factor of two; this quantity is very sensitive and no other study uses it.
 
-**Next step:** Stays at planned (gate 3 failed; framework: validated needs every gate passed). REPORT and REVIEW written. Follow-up, if wanted, is a new attempt under a decision: singlet from m_Z at two loops.
+**Next step:** Attempt 2 (decision 0011): amendment frozen; run run.py.

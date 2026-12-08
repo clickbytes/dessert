@@ -14,3 +14,4 @@ Choices that are not physics: scope, names, method, the owner's rulings. One fil
 | [0008](0008-ledger-v2-scalaron.md) | ledger version 2 (study P11): the scalaron row, from 2008.01096 |
 | [0009](0009-gambit-higgs-quartic.md) | the Higgs quartic of GAMBIT: ½λ_h (H†H)² in 1806.11281, so λ_GAMBIT = 2λ; consistent with the factor 2.05 of P2 attempt 1 |
 | [0010](0010-gambit-convention-settled.md) | GAMBIT's Higgs quartic is twice ours: eq. 1 of 1806.11281 read at L3, and the scale of the printed SM minimum of 1705.07931 matches only that reading |
+| [0011](0011-second-attempt-of-p12.md) | a second attempt at P12: the singlet's couplings given at m_Z (approved by the owner, 2026-12-08) |

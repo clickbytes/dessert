@@ -4,7 +4,7 @@ short = "instrument"
 status = "closed"
 question = "Does the engine reproduce the printed transfers?"
 plain = "Before we compute anything new, the calculator must reproduce numbers that other groups have already published: four for an extra scalar particle (one of them, the Standard Model alone, only after the tolerance was widened) and one for heavy neutrinos. It does, to the stated tolerances, so the calculator may now be used. A comparison with a third published paper (GAMBIT) was dropped because its convention could not be read, and is still open."
-next = "Closed (attempt 2: six gates passed). For the owner: the KR-0 tolerance was doubled after attempt 1 (PLAN amendment 1, REPORT, REVIEW); restoring the GAMBIT gates needs the FlexibleSUSY quartic convention (decision 0006)."
+next = "Closed (attempt 2: six gates passed). The KR-0 tolerance doubled after attempt 1 was accepted by the owner on 2026-12-08 (decision 0005). The GAMBIT convention is settled in decision 0010; the GAMBIT check is study P12."
 depends = []
 
 [plan]

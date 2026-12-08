@@ -21,3 +21,11 @@ Written 2026-12-07, after decision 0010, before any run of this study.
 ## 3. Decision rule
 
 Gates 2 and 3 pass → the instrument reproduces GAMBIT's singlet point, and P2's validation gains a second, independent source. Either fails → reported as is. No tolerance moves after the run. The first attempt of these gates was a lesson: a failure here would point to the one-loop singlet against GAMBIT's two loops, or to λ_hS being taken at M_t instead of m_Z, and the report must say so without a rerun.
+
+## Amendment 1, 2026-12-08 (attempt 2, decision 0011; before the second run)
+
+1. Attempt 1's files are archived unedited in `attempt-1/`. Gate 3 failed there (9.78 against 9.146 ± 0.3) and did not converge (0.004 against 0.003). Gate 2 passed (0.0240).
+2. **Setup change, the only one.** The Standard Model couplings `matching.start(M_t, 125.09, 0.1185, 80.384)` are run from M_t down to m_Z = 91.1876 GeV with RK4 in t = ln μ² on `sm.beta` at three loops (400 steps). At m_Z the singlet's couplings are set to λ_hS = 0.5 and λ_s = 0. `extended.run` then starts from m_Z with the singlet on (M_S = m_Z), up to `engine.MPL`.
+3. **Check, part of "may be read".** Running the Standard Model back up from m_Z to M_t with `extended.run` (no resident) must return `matching.start` within 10⁻⁸ in every coupling.
+4. Gate 1 (the calibration of M_t) is unchanged, so its value is known from attempt 1 (173.97 GeV). Gates 2 and 3, their targets, their tolerances and the convergence rule are unchanged.
+5. **Chosen after seeing attempt 1:** the choice of this cause out of the two named, because it is the one that needs no new source. Its likely effect is unknown in sign for gate 3. It raises λ_hS at M_t a little and makes λ_s non-zero there, so it strengthens the singlet's push on λ; gate 2 can move by an amount of order 10⁻³.
