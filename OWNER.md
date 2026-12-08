@@ -102,11 +102,11 @@ Our calculator was checked against a second published singlet calculation, by th
 
 ## P13: Is the running of the gauge couplings a second meter of the desert?
 
-**State:** idea (a question, not yet read).
+**State:** planned (the plan is frozen; nothing run).
 
 The top-quark mass is today the only meter of what lives in the desert, and it says how much but not where. A particle in the desert that feels the strong or electromagnetic force would also change how those forces grow or weaken with energy, and so the strength of electricity and the proton's mass at low energy. This study asks whether that change is big enough to be measured, which would give a second, independent reading of the same unknown.
 
-**Next step:** Read first: the running of alpha_s and alpha above a heavy coloured or charged threshold (one and two loops), and the SMASH vector-like quark. Then decide whether a plan is worth freezing or the study closes by citation.
+**Next step:** Run the frozen plan: the top mass of asymptotically safe gravity (1803.04027) from the gauge couplings at M_Pl, and how much each charged resident moves it.
 
 ## P14: Which decoder hides the 1.6 GeV between the critical and the measured top mass?
 

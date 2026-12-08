@@ -1,13 +1,27 @@
 id = "P13"
 title = "Is the running of the gauge couplings a second meter of the desert?"
 short = "gauge-meter"
-status = "idea"
+status = "planned"
 question = "For each resident of the ledger, how much does it shift alpha_s, alpha and the ratio of the electron to the proton mass, and is any shift large enough to be read against measurement as a second meter next to the top mass?"
 plain = "The top-quark mass is today the only meter of what lives in the desert, and it says how much but not where. A particle in the desert that feels the strong or electromagnetic force would also change how those forces grow or weaken with energy, and so the strength of electricity and the proton's mass at low energy. This study asks whether that change is big enough to be measured, which would give a second, independent reading of the same unknown."
-next = "Read first: the running of alpha_s and alpha above a heavy coloured or charged threshold (one and two loops), and the SMASH vector-like quark. Then decide whether a plan is worth freezing or the study closes by citation."
+next = "Run the frozen plan: the top mass of asymptotically safe gravity (1803.04027) from the gauge couplings at M_Pl, and how much each charged resident moves it."
 depends = ["P2", "P3"]
 
 [plan]
-sha256 = ""
-frozen = ""
+sha256 = "ea1fd06b00c5078fcb6a0aad0bf673cbee7b3a8a4e37de3c66b85c13fe0a4ac3"
+frozen = "2026-12-09"
 history = []
+
+[[gate]]
+name = "g_Y(173 GeV) from the fixed point, f_g = 9.7e-3, one loop"
+source = "1803.04027"
+target = "0.358"
+tolerance = "0.002"
+status = "open"
+
+[[gate]]
+name = "y_t(173 GeV) on the critical trajectory, f_g = 9.7e-3, f_y = 1.188e-4, one loop"
+source = "1803.04027"
+target = "0.965"
+tolerance = "0.005"
+status = "open"

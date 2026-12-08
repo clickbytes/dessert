@@ -18,7 +18,7 @@ Every study, its state and its gates. Source of truth: `studies/*/study.toml`. R
 | P10 | [Can a Peccei-Quinn field with right-handed neutrinos (SMASH) meet the conditions of the project at once?](studies/P10-pq-seesaw/README.md) | **closed** | P2, P3 | 2 of 2 | 2026-12-07 |
 | P11 | [Ledger version 2: what does the scalaron of R^2 inflation transfer?](studies/P11-ledger-v2/README.md) | **closed** | P1 | — | 2026-12-07 |
 | P12 | [Does the instrument reproduce GAMBIT's singlet once the conventions agree?](studies/P12-gambit-check/README.md) | **closed** | P2 | 2 of 3 | 2026-12-08 |
-| P13 | [Is the running of the gauge couplings a second meter of the desert?](studies/P13-gauge-meter/README.md) | **idea** | P2, P3 | — | — |
+| P13 | [Is the running of the gauge couplings a second meter of the desert?](studies/P13-gauge-meter/README.md) | **planned** | P2, P3 | 0 of 2 | 2026-12-09 |
 | P14 | [Which decoder hides the 1.6 GeV between the critical and the measured top mass?](studies/P14-decoders/README.md) | **closed** | P7, P13 | 1 of 1 | 2026-12-08 |
 | P15 | [Which scalar particles can supply the push the top mass points to, suddenly or gradually, and what would betray each of them?](studies/P15-residents/README.md) | **closed** | P2, P3, P4, P14 | 4 of 4 | 2026-12-08 |
 | P16 | [Which next measurement or calculation separates the hypotheses about the gap most, per unit of cost?](studies/P16-witness-matrix/README.md) | **closed** | P7, P14, P15 | 2 of 2 | 2026-12-08 |
@@ -43,7 +43,7 @@ flowchart LR
   P10["P10 PQ + neutrinos<br/>closed"]:::closed
   P11["P11 ledger-v2<br/>closed"]:::closed
   P12["P12 gambit-check<br/>closed"]:::closed
-  P13["P13 gauge-meter<br/>idea"]:::idea
+  P13["P13 gauge-meter<br/>planned"]:::planned
   P14["P14 decoders<br/>closed"]:::closed
   P15["P15 residents<br/>closed"]:::closed
   P16["P16 witness matrix<br/>closed"]:::closed
@@ -122,6 +122,8 @@ A gate is a printed number that the instrument must reproduce before anything is
 | P12 | GAMBIT-0: M_t (GeV) at which the SM's smallest lambda is -0.037631/2 (calibration) | 1705.07931 | 173.34 | 6.84 | passed |
 | P12 | GAMBIT-lambda: smallest lambda at lam_hS 0.5, m_S 1.3 TeV, against 0.0522133/2 | 1705.07931 | 0.02610665 | 0.005 | passed |
 | P12 | GAMBIT-mu: log10 of the scale (GeV) of that minimum | 1705.07931 | 9.146 | 0.3 | failed |
+| P13 | g_Y(173 GeV) from the fixed point, f_g = 9.7e-3, one loop | 1803.04027 | 0.358 | 0.002 | open |
+| P13 | y_t(173 GeV) on the critical trajectory, f_g = 9.7e-3, f_y = 1.188e-4, one loop | 1803.04027 | 0.965 | 0.005 | open |
 | P14 | lambda(M_Pl) at the measured point (M_t 172.57, M_h 125.20, alpha_s 0.1180) | SEED:iteration-134 | -0.0106 | 0.0001 | passed |
 | P15 | lambda(M_Pl) at the reference point of 1307.3536 through this integrator, residents off | 1307.3536 | -0.0143 | 0.0001 | passed |
 | P15 | KR-b point through this integrator with N = 1 | 1407.6015 | -0.0029 | 0.0005 | passed |
