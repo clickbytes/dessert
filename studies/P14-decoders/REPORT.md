@@ -7,7 +7,7 @@ Run 2026-12-08 after the plan was frozen (`PLAN.md`, sha256 `1bc6affe…`, commi
 | Form of FOUNDATION | Top mass needed |
 | --- | --- |
 | end point, λ(1.22 × 10¹⁹ GeV) = 0 | 170.81 GeV |
-| tangency, min λ = 0 (invariant under the end scale) | 170.78 GeV, touching at 3.7 × 10¹⁷ GeV |
+| tangency, min λ = 0 (invariant under the end scale) | 170.78 GeV (the measured trajectory has its minimum at 3.7 × 10¹⁷ GeV; the touching point of the tangent trajectory is not printed by this run) |
 | measured | 172.57 ± 0.29 GeV (PDG 2024, direct) |
 
 The two forms agree to 0.03 GeV because the measured trajectory is flat near its minimum. Measured λ crosses zero at 3.8 × 10¹⁰ GeV.
