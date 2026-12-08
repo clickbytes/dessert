@@ -41,6 +41,8 @@ One note per paper. The level says how the paper was read; a gate may rest only 
 | [1803.04027](1803.04027.md) | Astrid Eichhorn, Aaron Held, 2018 | Mass difference for charged quarks from asymptotically safe quantum gravity | L3 | P13 |
 | [1806.11281](1806.11281.md) | Athron et al., 2018 | Impact of vacuum stability, perturbativity and XENON1T on global fits of Z2 and Z3 scalar singlet dark matter | L3 | P4 |
 | [1808.10465](1808.10465.md) | GAMBIT, 2018 | Global analyses of Higgs portal singlet dark matter models using GAMBIT | L2 | P1 |
+| [1910.04781](1910.04781.md) | Chia-Feng Chang, Yanou Cui, 2020 | Stochastic Gravitational Wave Background from Global Cosmic Strings | L3 | programme |
+| [1912.02569](1912.02569.md) | Yann Gouttenoire, Géraldine Servant, Peera Simakachorn, 2020 | Beyond the Standard Models with Cosmic Strings | L2 | programme |
 | [2008.01096](2008.01096.md) | Ema, Mukaida and van de Vis, 2020 | Renormalization Group Equations of Higgs-R^2 Inflation | L2 | P11 |
 | [2112.01487](2112.01487.md) | SHiP, 2021 | The SHiP experiment at the proposed CERN SPS Beam Dump Facility | L1 | P5 |
 | [2211.07505](2211.07505.md) | ATLAS Collaboration, 2023 | Search for doubly charged Higgs boson production in multi-lepton final states using 139 fb^-1 of proton-proton collisions at sqrt(s) = 13 TeV with the ATLAS detector | L3 | P15 |
