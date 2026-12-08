@@ -42,7 +42,7 @@ One note per paper. The level says how the paper was read; a gate may rest only 
 | [2008.01096](2008.01096.md) | Ema, Mukaida and van de Vis, 2020 | Renormalization Group Equations of Higgs-R^2 Inflation | L2 | P11 |
 | [2112.01487](2112.01487.md) | SHiP, 2021 | The SHiP experiment at the proposed CERN SPS Beam Dump Facility | L1 | P5 |
 | [2211.07505](2211.07505.md) | ATLAS Collaboration, 2023 | Search for doubly charged Higgs boson production in multi-lepton final states using 139 fb^-1 of proton-proton collisions at sqrt(s) = 13 TeV with the ATLAS detector | L1 | P15 |
-| [2307.01615](2307.01615.md) | not read (title and one section seen in a search result), 2023 | Testing Complex Singlet Scalar Cosmology at the Large Hadron Collider | L2 | P14, P15 |
+| [2307.01615](2307.01615.md) | Wenxing Zhang, Yizhou Cai, Michael J. Ramsey-Musolf, Lei Zhang, 2023 | Testing Complex Singlet Scalar Cosmology at the Large Hadron Collider | L2 | P14, P15 |
 | [2406.09971](2406.09971.md) | ATLAS, 2024 | Combination of searches for Higgs boson pair production in pp collisions at 13 TeV with the ATLAS detector | L1 | P1 |
 | [2406.11438](2406.11438.md) | KamLAND-Zen Collaboration, 2024 | Search for Majorana Neutrinos with the Complete KamLAND-Zen Dataset | L1 | P5 |
 | [2406.13516](2406.13516.md) | KATRIN Collaboration, 2024 | Direct neutrino-mass measurement based on 259 days of KATRIN data | L1 | P5 |
@@ -51,6 +51,6 @@ One note per paper. The level says how the paper was read; a gate may rest only 
 | [2504.00672](2504.00672.md) | ATLAS and CMS, 2025 | Highlights of the HL-LHC physics projections by ATLAS and CMS | L2 | P1 |
 | [2505.02408](2505.02408.md) | Escudero and Hambye, 2025 | The Simplest Dark Matter Model at the Edge of Perturbativity | L3 | P4 |
 | [2603.28865](2603.28865.md) | Richard D. Ball, Jaco ter Hoeve, Roy Stegeman, 2026 | A Determination of the Top Mass from a Global PDF Analysis | L3 | P16, P17 |
-| [2607.09861](2607.09861.md) | not read (title and one section seen in a search result), 2026 | The Higgs boson through the lens of electroweak precision data | L2 | P15 |
+| [2607.09861](2607.09861.md) | The Gfitter Group (Y. Fischer, J. Haller, A. Hoecker, R. Kogler, F. Labe, K. Mönig, D. Schwarz, J. Stelzer), 2026 | The Higgs boson through the lens of electroweak precision data | L2 | P15 |
 | [pdg-2026-neutrino](pdg-2026-neutrino.md) | Particle Data Group (F. Takahashi et al.), 2026 | Review of Particle Physics 2026: lepton summary table (neutrino mixing) and review 14 | L3 | P5 |
 | [pdg-2026-top-alphas](pdg-2026-top-alphas.md) | Particle Data Group (F. Takahashi et al.), 2026 | Review of Particle Physics 2026: t-quark mass listing and the QCD review (alpha_s) | L3 | P7 |

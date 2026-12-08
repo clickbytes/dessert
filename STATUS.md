@@ -19,11 +19,11 @@ Every study, its state and its gates. Source of truth: `studies/*/study.toml`. R
 | P11 | [Ledger version 2: what does the scalaron of R^2 inflation transfer?](studies/P11-ledger-v2/README.md) | **closed** | P1 | — | 2026-12-07 |
 | P12 | [Does the instrument reproduce GAMBIT's singlet once the conventions agree?](studies/P12-gambit-check/README.md) | **closed** | P2 | 2 of 3 | 2026-12-08 |
 | P13 | [Is the running of the gauge couplings a second meter of the desert?](studies/P13-gauge-meter/README.md) | **idea** | P2, P3 | — | — |
-| P14 | [Which decoder hides the 1.6 GeV between the critical and the measured top mass?](studies/P14-decoders/README.md) | **run** | P7, P13 | 1 of 1 | 2026-12-08 |
-| P15 | [Which scalar particles can supply the push the top mass points to, suddenly or gradually, and what would betray each of them?](studies/P15-residents/README.md) | **run** | P2, P3, P4, P14 | 4 of 4 | 2026-12-08 |
+| P14 | [Which decoder hides the 1.6 GeV between the critical and the measured top mass?](studies/P14-decoders/README.md) | **closed** | P7, P13 | 1 of 1 | 2026-12-08 |
+| P15 | [Which scalar particles can supply the push the top mass points to, suddenly or gradually, and what would betray each of them?](studies/P15-residents/README.md) | **closed** | P2, P3, P4, P14 | 4 of 4 | 2026-12-08 |
 | P16 | [Which next measurement or calculation separates the hypotheses about the gap most, per unit of cost?](studies/P16-witness-matrix/README.md) | **closed** | P7, P14, P15 | 2 of 2 | 2026-12-08 |
 | P17 | [Does the gap survive when the top mass is read from cross sections, without the Monte Carlo mass?](studies/P17-meter-c/README.md) | **closed** | P7 | 5 of 5 | 2026-12-08 |
-| P18 | [Is there a condition among the couplings near the Planck scale other than lambda = 0, one that predicts the top mass?](studies/P18-point-conditions/README.md) | **planned** | P7, P16 | 0 of 3 | 2026-12-08 |
+| P18 | [Is there a condition among the couplings near the Planck scale other than lambda = 0, one that predicts the top mass?](studies/P18-point-conditions/README.md) | **closed** | P7, P16 | 3 of 3 | 2026-12-08 |
 
 States: **idea**: a question, not yet read; **reading**: the literature is being read; **planned**: the plan is frozen; nothing run; **validated**: the instrument passed its gates; **run**: run; report and review to write; **closed**: done.
 
@@ -44,11 +44,11 @@ flowchart LR
   P11["P11 ledger-v2<br/>closed"]:::closed
   P12["P12 gambit-check<br/>closed"]:::closed
   P13["P13 gauge-meter<br/>idea"]:::idea
-  P14["P14 decoders<br/>run"]:::run
-  P15["P15 residents<br/>run"]:::run
+  P14["P14 decoders<br/>closed"]:::closed
+  P15["P15 residents<br/>closed"]:::closed
   P16["P16 witness matrix<br/>closed"]:::closed
   P17["P17 meter C<br/>closed"]:::closed
-  P18["P18 point conditions<br/>planned"]:::planned
+  P18["P18 point conditions<br/>closed"]:::closed
   P2 --> P3
   P3 --> P4
   P3 --> P5
@@ -134,6 +134,6 @@ A gate is a printed number that the instrument must reproduce before anything is
 | P17 | lambda(M_Pl) change for alpha_s + 0.0007 (eq. 61) | 1307.3536 | 0.0018 | 0.0002 | passed |
 | P17 | d lambda(M_Pl) / d M_h per GeV (eq. 61) | 1307.3536 | 0.0029 | 0.0003 | passed |
 | P17 | row A minus P7's D_obs (same seed, same code path) | SEED: definition | 0 | 1e-6 | passed |
-| P18 | lambda = 0 is found invariant across the window (1 = yes) | SEED: definition | 1 | 0 | open |
-| P18 | root of lambda(1.22e19 GeV) = 0 on the grid at central inputs (GeV) | SEED: E1 | 170.97 | 0.03 | open |
-| P18 | fake-universe hit rate minus coverage | SEED: definition | 0 | 0.03 | open |
+| P18 | lambda = 0 is found invariant across the window (1 = yes) | SEED: definition | 1 | 0 | passed |
+| P18 | root of lambda(1.22e19 GeV) = 0 on the grid at central inputs (GeV) | SEED: E1 | 170.97 | 0.03 | passed |
+| P18 | fake-universe hit rate minus coverage | SEED: definition | 0 | 0.03 | passed |

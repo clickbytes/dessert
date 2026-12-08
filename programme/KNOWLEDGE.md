@@ -4,6 +4,16 @@ Written 2026-12-08 from the files named in each row, read on that date. Every ro
 
 Status: **established** (computed with gates passed, or read at L3 or better), **partial** (rests on a note read at L1 or L2), **killed** (a hypothesis excluded by a stated criterion), **open**, **not checked** (the source is not in reach).
 
+## K0. The instruments, run once (2026-12-08)
+
+| check | result |
+|---|---|
+| `python tools/dessert.py check` | clean |
+| `python -m pytest -q` (this repository) | 27 passed |
+| SEED `python -m pytest -q` (submodule `upstream/seed`) | 114 passed, 3 skipped |
+| P15 `run.py` again | every number of `results.json` reproduced to a relative 3 × 10⁻¹⁴ (only the code commit differs) |
+| inverse-ceremony scripts | not run (not in reach) |
+
 ## K1. The condition and the gap
 
 | id | claim | number | source | level | status |
@@ -53,7 +63,7 @@ Status: **established** (computed with gates passed, or read at L3 or better), *
 | K4.3 | Z₂ singlet near 1 TeV fills D with λ_hS ≈ 0.20–0.23 (λ_s 0.1) | | P3 G1 | established |
 | K4.4 | singlet with a vacuum value fills D with λ_hS ≈ 0.053–0.073 at any mass | | P3 G2 | established |
 | K4.5 | the stable singlet that is all of dark matter and fills D | excluded by ≥ 19 (direct detection) or overcloses above ~700 GeV | P4, P9 | killed |
-| K4.6 | class T catalogue: 𝒮 (1,1)₀, Ξ (1,3)₀, Ξ₁ (1,3)₁; 16 others class L | | 1711.10391 via P15 | partial (L2) |
+| K4.6 | class T catalogue: 𝒮 (1,1)₀, Ξ (1,3)₀, Ξ₁ (1,3)₁; 16 others class L | | 1711.10391 via P15; table 1 and table 7 re-read verbatim 2026-12-08 (operator level confirms the classes) | partial (L2: the coefficients of D.6, D.44 not re-read) |
 | K4.7 | tangency jumps at 1 TeV: 0.00799 / 0.00695 / 0.00546; at 3 × 10¹⁰ GeV: 0.01169 / 0.01139 / 0.01093 | | P15 output | established (computed) |
 | K4.8 | windows: 𝒮 from 191 GeV; Ξ from 1.54 TeV (0.95 weak); Ξ₁ from 1.45 TeV (0.73 weak); all to 4.04 × 10¹⁰ GeV | | P15 report | partial (bounds L2) |
 | K4.9 | witnesses: \|sin θ\| 0.031 at 1 TeV (𝒮); T +0.108 (Ξ), −0.042 (Ξ₁) at 1 TeV, falling as 1/M² | | P15 report | established (computed from the jump) |
@@ -75,6 +85,7 @@ Status: **established** (computed with gates passed, or read at L3 or better), *
 | K5.5 | SMASH axion 50 to 200 µeV; r ≳ 0.004 | E12 | SEED `docs/predictions.md` row E12 | partial (abstract-level, soft window) |
 | K5.6 | P12: GAMBIT's singlet effect to 1.5 %; scale of the minimum 2.6 × off (gate failed) | | P12 report | established (with failed gate) |
 | K5.7 | P13: the gauge running as a second meter | no target condition yet | `studies/P13-gauge-meter` | open |
+| K5.8 | two-term relations among the five couplings near M_Pl, top mass hidden: 822 distinct invariant predictions cover 160 to 185 GeV completely; 475 hits at 172.60, none informative | coverage 1.0; best −4.6 bits after trials | P18 | killed (as evidence for a second condition) |
 
 ## K6. Rows of the brief not in reach
 

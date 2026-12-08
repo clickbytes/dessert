@@ -1,0 +1,38 @@
+P18: space A, two-term relations, top mass hidden on 1251 grid points; 44480 candidates; 16 processes; CPU float64
+   PASS  lambda = 0 is found invariant across the window (1 = yes): 1 (target 1 +- 0)
+   PASS  root of lambda(1.22e19 GeV) = 0 on the grid at central inputs (GeV): 170.972 (target 170.97 +- 0.03)
+   PASS  fake-universe hit rate minus coverage: 0 (target 0 +- 0.03)
+convergence: largest move of a prediction with doubled steps 0.0005 GeV (criterion 0.02): True
+
+invariant predictions: 6715 from 6480 candidates; distinct (0.02 GeV): 822
+coverage of [160, 185] GeV within 2 x 0.27 GeV: 1.0000; fake universes: hit rate 1.000
+lambda = 0: prediction 170.942 GeV, drift over the window 0.035 GeV
+hits against row A: 475; against row C: 422; trial penalty log2 N_inv = 9.68 bits
+   [C] g1^2*lambda + (1/14) g3^2*g3^2 = 0            M_t 172.843 +- 0.151  bits +5.04  after trials -4.64
+   [C] lambda + (1/2) yt^2*yt^2 = 0                  M_t 172.796 +- 0.161  bits +5.03  after trials -4.66
+   [C] g1^2*lambda + (3/28) g2^2*yt^2 = 0            M_t 172.795 +- 0.164  bits +5.02  after trials -4.67
+   [C] g1^2*lambda + (2/19) g2^2*yt^2 = 0            M_t 172.761 +- 0.164  bits +5.00  after trials -4.68
+   [C] lambda + (20/41) yt^2*yt^2 = 0                M_t 172.747 +- 0.161  bits +5.00  after trials -4.69
+   [C] g1^2*lambda + (1/9) g2^2*yt^2 = 0             M_t 172.866 +- 0.164  bits +4.99  after trials -4.69
+   [C] lambda + (6/19) g3^2*yt^2 = 0                 M_t 172.832 +- 0.179  bits +4.98  after trials -4.70
+   [C] g2^2*lambda + (10/123) g3^2*yt^2 = 0          M_t 172.799 +- 0.181  bits +4.97  after trials -4.71
+   [A] g1^2*lambda + (2/19) g3^2*yt^2 = 0            M_t 172.676 +- 0.148  bits +4.97  after trials -4.71
+   [C] lambda + (19/36) yt^2*yt^2 = 0                M_t 172.910 +- 0.153  bits +4.97  after trials -4.71
+   [A] g1^2*lambda + (1/16) g3^2*g3^2 = 0            M_t 172.608 +- 0.169  bits +4.97  after trials -4.72
+   [A] lambda + (19/42) yt^2*yt^2 = 0                M_t 172.605 +- 0.170  bits +4.97  after trials -4.72
+   [C] g2^2*lambda + (1/12) g3^2*yt^2 = 0            M_t 172.847 +- 0.181  bits +4.97  after trials -4.72
+   [C] lambda + (15/164) g1^2*g1^2 = 0               M_t 172.790 +- 0.184  bits +4.96  after trials -4.72
+   [C] lambda + (4/21) g3^2*g3^2 = 0                 M_t 172.778 +- 0.183  bits +4.96  after trials -4.72
+   [C] lambda + (3/32) g1^2*g1^2 = 0                 M_t 172.836 +- 0.184  bits +4.96  after trials -4.72
+   [A] lambda + (4/9) yt^2*yt^2 = 0                  M_t 172.573 +- 0.170  bits +4.96  after trials -4.72
+   [A] g2^2*lambda + (9/76) yt^2*yt^2 = 0            M_t 172.604 +- 0.177  bits +4.95  after trials -4.73
+   [C] lambda + (40/123) g3^2*yt^2 = 0               M_t 172.890 +- 0.175  bits +4.95  after trials -4.74
+   [C] lambda + (3/16) g3^2*g3^2 = 0                 M_t 172.750 +- 0.183  bits +4.94  after trials -4.74
+   [A] lambda + (9/32) g3^2*yt^2 = 0                 M_t 172.617 +- 0.178  bits +4.94  after trials -4.74
+   [A] g1^2*lambda + (9/152) g2^2*g3^2 = 0           M_t 172.594 +- 0.182  bits +4.94  after trials -4.75
+   [A] g1^2*lambda + (3/32) g2^2*yt^2 = 0            M_t 172.555 +- 0.177  bits +4.93  after trials -4.75
+   [A] lambda + (2/7) g3^2*yt^2 = 0                  M_t 172.645 +- 0.179  bits +4.93  after trials -4.75
+   [C] g3^2*lambda + (1/8) yt^2*yt^2 = 0             M_t 172.796 +- 0.198  bits +4.93  after trials -4.75
+
+decision rule: coverage > 0.05: the grammar predicts too many top masses for a hit to mean anything; space A at two terms cannot single out the top mass; three terms are not run
+all gates passed: True; converged: True; may be read: True

@@ -1,10 +1,10 @@
 id = "P18"
 title = "Is there a condition among the couplings near the Planck scale other than lambda = 0, one that predicts the top mass?"
 short = "point conditions"
-status = "planned"
+status = "closed"
 question = "Does a two-term relation among the five Standard Model couplings, from a fixed grammar, hold across 1e17 to 1.22e19 GeV for one top mass, and is that the measured top mass more often than the grammar's coverage allows by chance?"
-plain = "One way to look for a hidden rule is to try every short formula linking the strengths of the forces near the highest energy and keep those that come out true. Done naively this always succeeds, because there are so many formulas. Here the list of formulas is fixed in advance, the top-quark mass is hidden, each formula has to predict it, and the chance of a lucky hit is measured by how much of the possible range all the formulas together cover."
-next = "Run, then write the report."
+plain = "We tried every short formula linking the strengths of the forces near the highest energy, 44,480 of them, with the top-quark mass hidden. Hundreds of formulas land on the measured top mass, and they look like discoveries. But together they predict every top mass from 160 to 185 GeV: a random top mass would have been hit just as often. So a hit means nothing, and the only condition that stands is the original one, that the Higgs self-coupling vanishes. Searching longer formulas would only make this worse."
+next = "Closed. Space A at two terms is closed and three terms are not run (coverage 1.0). A relation search can count only with a principle that picks the relation in advance, or with a top mass known to about 0.05 GeV."
 depends = ["P7", "P16"]
 
 [plan]
@@ -17,18 +17,18 @@ name = "lambda = 0 is found invariant across the window (1 = yes)"
 source = "SEED: definition"
 target = "1"
 tolerance = "0"
-status = "open"
+status = "passed"
 
 [[gate]]
 name = "root of lambda(1.22e19 GeV) = 0 on the grid at central inputs (GeV)"
 source = "SEED: E1"
 target = "170.97"
 tolerance = "0.03"
-status = "open"
+status = "passed"
 
 [[gate]]
 name = "fake-universe hit rate minus coverage"
 source = "SEED: definition"
 target = "0"
 tolerance = "0.03"
-status = "open"
+status = "passed"

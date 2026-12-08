@@ -110,19 +110,19 @@ The top-quark mass is today the only meter of what lives in the desert, and it s
 
 ## P14: Which decoder hides the 1.6 GeV between the critical and the measured top mass?
 
-**State:** run (run; report and review to write).
+**State:** closed (done).
 
 The Higgs curve would just touch zero if the top quark were about 1.8 GeV lighter (1.6 with the four-loop QCD term). Five suspects could hide the difference. Two are cleared: gravity at the Planck end, wherever it starts, and the way the potential is read. The way the top mass is read can supply up to about half a GeV. Only a new boson that appears below about 4 x 10^10 GeV can close the rest, unless the top mass itself comes down.
 
-**Next step:** Review to write. Next runs: full singlet and SMASH models with feedback on the running (S2.1 without the step approximation); P13 target condition so that g3(M_Pl) can serve as the second witness; reconcile the one-loop V_eff tangency (170.83 GeV) with the published two-loop 171.2 GeV.
+**Next step:** Closed. Open from it: S2.3.3 gravitational waves from axion strings; S3.3 f_g and the gauge invariant; S4.2 scheme; S5.2 reheating against the instability scale; the 0.4 GeV between the one-loop tangency and the published two-loop bound.
 
 ## P15: Which scalar particles can supply the push the top mass points to, suddenly or gradually, and what would betray each of them?
 
-**State:** run (run; report and review to write).
+**State:** closed (done).
 
 P14 left one live suspect: a new boson that appears early enough. The published catalogue of scalars that can talk to known particles has 19 entries. Three of them push the Higgs self-interaction up at once when they appear: a singlet and two triplets, one of which is the particle of a known mechanism for neutrino masses. Each can fill the gap at any mass from about a TeV up to 4 x 10^10 GeV, and each would show differently: the singlet in the Higgs couplings, the triplets in the W mass with opposite signs. Any other scalar can fill the gap gradually if its tie to the Higgs is of medium strength, the stronger the later it appears. Nothing computed here rules any of them out; the list is short, but it does not pick one.
 
-**Next step:** Review to write. Raise 1711.10391 and the electroweak-fit note to L3 to remove the partial tag; read the direct-search limits for the three class T scalars; put the rows of section 5 into a third version of the ledger (a new study); give P13 its target so that the triplets and coloured scalars get a second meter.
+**Next step:** Closed. Raise 1711.10391 and the electroweak-fit note to L3; read the direct searches for the class T scalars; ledger version 3 (a new study); P13's target as a second meter for triplets and coloured scalars.
 
 ## P16: Which next measurement or calculation separates the hypotheses about the gap most, per unit of cost?
 
@@ -142,8 +142,8 @@ Until now the gap rested on one way of measuring the top mass, the one that lean
 
 ## P18: Is there a condition among the couplings near the Planck scale other than lambda = 0, one that predicts the top mass?
 
-**State:** planned (the plan is frozen; nothing run).
+**State:** closed (done).
 
-One way to look for a hidden rule is to try every short formula linking the strengths of the forces near the highest energy and keep those that come out true. Done naively this always succeeds, because there are so many formulas. Here the list of formulas is fixed in advance, the top-quark mass is hidden, each formula has to predict it, and the chance of a lucky hit is measured by how much of the possible range all the formulas together cover.
+We tried every short formula linking the strengths of the forces near the highest energy, 44,480 of them, with the top-quark mass hidden. Hundreds of formulas land on the measured top mass, and they look like discoveries. But together they predict every top mass from 160 to 185 GeV: a random top mass would have been hit just as often. So a hit means nothing, and the only condition that stands is the original one, that the Higgs self-coupling vanishes. Searching longer formulas would only make this worse.
 
-**Next step:** Run, then write the report.
+**Next step:** Closed. Space A at two terms is closed and three terms are not run (coverage 1.0). A relation search can count only with a principle that picks the relation in advance, or with a top mass known to about 0.05 GeV.
