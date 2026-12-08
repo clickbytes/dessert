@@ -139,3 +139,11 @@ Eight explanations of the top-mass gap are on a closed list: nothing missing, a 
 Until now the gap rested on one way of measuring the top mass, the one that leans on computer simulations of collisions. A 2026 analysis reads the top mass from how often top pairs are produced at each energy, without those direct measurements, and finds it slightly heavier. On the meter the gap grows: about four standard errors instead of three and a half. So the gap is not a quirk of the simulations. It does depend on the strength of the strong force used in the running: with the value that same analysis prefers, the gap shrinks to about two standard errors.
 
 **Next step:** Closed. Next: the joint m_t and alpha_s of 2603.28865 if it is published; a combination of A and C that models their shared events; P18 (is there any condition beyond lambda = 0).
+
+## P18: Is there a condition among the couplings near the Planck scale other than lambda = 0, one that predicts the top mass?
+
+**State:** planned (the plan is frozen; nothing run).
+
+One way to look for a hidden rule is to try every short formula linking the strengths of the forces near the highest energy and keep those that come out true. Done naively this always succeeds, because there are so many formulas. Here the list of formulas is fixed in advance, the top-quark mass is hidden, each formula has to predict it, and the chance of a lucky hit is measured by how much of the possible range all the formulas together cover.
+
+**Next step:** Run, then write the report.
