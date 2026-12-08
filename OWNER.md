@@ -102,11 +102,11 @@ Our calculator was checked against a second published singlet calculation, by th
 
 ## P13: Is the running of the gauge couplings a second meter of the desert?
 
-**State:** planned (the plan is frozen; nothing run).
+**State:** closed (done).
 
-The top-quark mass is today the only meter of what lives in the desert, and it says how much but not where. A particle in the desert that feels the strong or electromagnetic force would also change how those forces grow or weaken with energy, and so the strength of electricity and the proton's mass at low energy. This study asks whether that change is big enough to be measured, which would give a second, independent reading of the same unknown.
+If gravity behaves in a particular way above the Planck energy (asymptotic safety), the strengths of the electric and nuclear forces there fix the top-quark mass. With today's measured forces that gives 182 GeV, against the measured 172.6: this simple version of the idea misses by about ten GeV. Every particle in the desert that carries electric charge or colour moves that 182 by a fraction of a GeV to a few GeV, so the method can see them, but none of them closes a ten-GeV gap. A real second meter needs a calculation of the gravity part, not a fit.
 
-**Next step:** Run the frozen plan: the top mass of asymptotically safe gravity (1803.04027) from the gauge couplings at M_Pl, and how much each charged resident moves it.
+**Next step:** Closed. The gauge meter exists under asymptotic safety and sees every charged resident (shifts 0.3 to 4.3 GeV), but the simple model misses the top by 9.6 GeV (15 sigma), more than any resident moves it. It becomes useful only with a computed gravitational sector (f_g, f_y, degrees-of-freedom counting).
 
 ## P14: Which decoder hides the 1.6 GeV between the critical and the measured top mass?
 

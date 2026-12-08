@@ -84,7 +84,7 @@ Status: **established** (computed with gates passed, or read at L3 or better), *
 | K5.4 | 22 observables in 32 numbers have rank 14; 18 directions felt by none | | SEED `docs/seed-function.md` line 37 | established (SEED) |
 | K5.5 | SMASH axion 50 to 200 µeV; r ≳ 0.004 | E12 | SEED `docs/predictions.md` row E12 | partial (abstract-level, soft window) |
 | K5.6 | P12: GAMBIT's singlet effect to 1.5 %; scale of the minimum 2.6 × off (gate failed) | | P12 report | established (with failed gate) |
-| K5.7 | P13: the gauge running as a second meter | no target condition yet | `studies/P13-gauge-meter` | open |
+| K5.7 | P13: under asymptotic safety (1803.04027, critical trajectory) the gauge couplings at M_Pl fix M_t = 182.25 ± 0.56 GeV, 15σ above the measurement; charged residents shift it by 0.3 to 4.3 GeV, the singlet by 0 | the meter exists but its model misses by more than any resident moves it | P13 | open (needs a computed gravitational sector) |
 | K5.8 | two-term relations among the five couplings near M_Pl, top mass hidden: 822 distinct invariant predictions cover 160 to 185 GeV completely; 475 hits at 172.60, none informative | coverage 1.0; best −4.6 bits after trials | P18 | killed (as evidence for a second condition) |
 
 ## K6. Rows of the brief not in reach

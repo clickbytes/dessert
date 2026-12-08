@@ -23,7 +23,7 @@ The design is the frozen plan of study P16 ([`studies/P16-witness-matrix/PLAN.md
 |---|---|---|---|
 | 1 | read the cross-section pole mass (2603.28865) | the affordable step with the most bits (0.38, hours) | done: P17, z = 3.96, the gap does not depend on the Monte Carlo mass |
 | 2 | space A: is there any condition beyond λ = 0? | P16 §4: the next work must create meters; a second condition would be a meter of its own | done: P18, coverage 1.0, 475 hits all uninformative (best −4.6 bits after trials); three terms not run |
-| 3 | P13: a target for the gauge meter | the only computed witness for H1-L, triplets and coloured scalars | open (needs a target condition) |
+| 3 | P13: a target for the gauge meter | the only computed witness for H1-L, triplets and coloured scalars | done: P13, asymptotic safety gives 182.25 GeV (15σ above the measurement); charged residents move it 0.3 to 4.3 GeV, none closes the gap |
 | 4 | gravitational-wave witnesses (a Peccei–Quinn transition near 10¹⁰ GeV, axion strings) | the only possible witness for H1 above 10 TeV other than SMASH's | open |
 | 5 | α_s: the joint m_t–α_s posterior | P17: α_s now moves the meter more than the top mass | waits for a publication |
 | — | external, years: r to ± 0.001, haloscopes 50 to 200 µeV, further cross-section pole masses | 0.27 to 0.39 bits each | outside the programme |

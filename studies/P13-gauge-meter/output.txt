@@ -1,0 +1,24 @@
+P13: the top mass of asymptotically safe gravity (1803.04027, critical trajectory) as a second meter; CPU float64
+   PASS  g_Y(173 GeV) from the fixed point, f_g = 9.7e-3, one loop: 0.358026 (target 0.358 +- 0.002)
+   PASS  y_t(173 GeV) on the critical trajectory, f_g = 9.7e-3, f_y = 1.188e-4, one loop: 0.964397 (target 0.965 +- 0.005)
+   reported: y_t(M_tr) critical 0.4344, y_b(M_tr) 0.00625, y_b(173 GeV) 0.0177; s0 = y_b*^2 = 1.335e-05
+
+M_t^AS (central inputs, M_tr 1e19 GeV, s = s0): 182.247 GeV; doubled steps 182.247; converged True
+   s = 0: 182.243 GeV
+   s = 4s0: 182.261 GeV
+   transition at 1.22e+19 GeV: 182.385 GeV
+   transition at 2.435e+18 GeV: 181.271 GeV
+   inputs (500 draws): sigma 0.564 GeV; s systematic 0.014 GeV
+   against row A (172.6 +- 0.27): +9.647 GeV = +15.43 sigma_tot
+   against row C (172.81 +- 0.26): +9.437 GeV = +15.20 sigma_tot
+   FOUNDATION (lambda(M_Pl) = 0, P6): 170.972 GeV
+
+residents: shift of M_t^AS (one-loop Delta b above M and above M_tr)
+   Xi1 (1,3)_1              M 1e+03: +0.64; M 1e+06: -0.03; M 1e+10: -0.81  seen: True
+   S1 (1,1)_1               M 1e+03: -0.31; M 1e+06: -0.41; M 1e+10: -0.55  seen: True
+   Xi (1,3)_0               M 1e+03: +0.67; M 1e+06: +0.52; M 1e+10: +0.36  seen: True
+   SMASH quark (3,1)_-1/3   M 1e+03: +4.32; M 1e+06: +2.47; M 1e+10: +1.06  seen: True
+   singlet S (control)      M 1e+03: +0.00; M 1e+06: +0.00; M 1e+10: +0.00  seen: False
+
+decision rule: M_t^AS is 15.4 sigma_tot from row A; residents that lower M_t^AS are favoured under asymptotic safety; a closing mass would be a candidate prediction (owner first)
+all gates passed: True; converged: True; may be read: True
