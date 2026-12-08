@@ -17,7 +17,7 @@ Every study, its state and its gates. Source of truth: `studies/*/study.toml`. R
 | P9 | [Can one resident do the work: a single new or poorly known particle that explains several facts at once?](studies/P9-one-resident/README.md) | **closed** | P2, P3 | 2 of 2 | 2026-12-07 |
 | P10 | [Can a Peccei-Quinn field with right-handed neutrinos (SMASH) meet the conditions of the project at once?](studies/P10-pq-seesaw/README.md) | **closed** | P2, P3 | 2 of 2 | 2026-12-07 |
 | P11 | [Ledger version 2: what does the scalaron of R^2 inflation transfer?](studies/P11-ledger-v2/README.md) | **closed** | P1 | — | 2026-12-07 |
-| P12 | [Does the instrument reproduce GAMBIT's singlet once the conventions agree?](studies/P12-gambit-check/README.md) | **planned** | P2 | 0 of 3 | 2026-12-08 |
+| P12 | [Does the instrument reproduce GAMBIT's singlet once the conventions agree?](studies/P12-gambit-check/README.md) | **planned** | P2 | 2 of 3 | 2026-12-08 |
 
 States: **idea**: a question, not yet read; **reading**: the literature is being read; **planned**: the plan is frozen; nothing run; **validated**: the instrument passed its gates; **run**: run; report and review to write; **closed**: done.
 
@@ -93,6 +93,6 @@ A gate is a printed number that the instrument must reproduce before anything is
 | P9 | relic-line lam_hS at 795 GeV against the 1407.6015 point | 1407.6015 | 0.239 | 0.024 | passed |
 | P10 | lambda(M_Pl) at the reference point of 1307.3536 | 1307.3536 | -0.0143 | 0.0001 | passed |
 | P10 | log10 instability scale at M_t 172.57 (SEED iteration 159) | SEED: iteration 159 | 10.652 | 0.05 | passed |
-| P12 | GAMBIT-0: M_t (GeV) at which the SM's smallest lambda is -0.037631/2 (calibration) | 1705.07931 | 173.34 | 6.84 | open |
-| P12 | GAMBIT-lambda: smallest lambda at lam_hS 0.5, m_S 1.3 TeV, against 0.0522133/2 | 1705.07931 | 0.02610665 | 0.005 | open |
-| P12 | GAMBIT-mu: log10 of the scale (GeV) of that minimum | 1705.07931 | 9.146 | 0.3 | open |
+| P12 | GAMBIT-0: M_t (GeV) at which the SM's smallest lambda is -0.037631/2 (calibration) | 1705.07931 | 173.34 | 6.84 | passed |
+| P12 | GAMBIT-lambda: smallest lambda at lam_hS 0.5, m_S 1.3 TeV, against 0.0522133/2 | 1705.07931 | 0.02610665 | 0.005 | passed |
+| P12 | GAMBIT-mu: log10 of the scale (GeV) of that minimum | 1705.07931 | 9.146 | 0.3 | failed |

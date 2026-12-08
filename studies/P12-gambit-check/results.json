@@ -1,0 +1,54 @@
+{
+  "study": "P12",
+  "plan_sha256": "3eddb1e5f95a44cbc75177ce7e337c5ecd08c7a8ab0c56c9ebfea601fa632320",
+  "date": "2026-12-08",
+  "code_commit": "6ac5cab8eede64d7c14a5916477fe3b64a576acb",
+  "device": "cpu float64 (numpy)",
+  "gates": [
+    {
+      "name": "GAMBIT-0: M_t (GeV) at which the SM's smallest lambda is -0.037631/2 (calibration)",
+      "target": 173.34,
+      "tolerance": 6.84,
+      "value": 173.97242529849348,
+      "passed": true
+    },
+    {
+      "name": "GAMBIT-lambda: smallest lambda at lam_hS 0.5, m_S 1.3 TeV, against 0.0522133/2",
+      "target": 0.02610665,
+      "tolerance": 0.005,
+      "value": 0.026976519767429978,
+      "passed": true
+    },
+    {
+      "name": "GAMBIT-mu: log10 of the scale (GeV) of that minimum",
+      "target": 9.146,
+      "tolerance": 0.3,
+      "value": 9.512688789423535,
+      "passed": false
+    }
+  ],
+  "all_gates_passed": false,
+  "read": false,
+  "numbers": {
+    "values_2000": {
+      "GAMBIT-0": 173.97242529849348,
+      "GAMBIT-lambda": 0.026976519767429978,
+      "GAMBIT-mu": 9.512688789423535
+    },
+    "values_4000": {
+      "GAMBIT-0": 173.9724252984828,
+      "GAMBIT-lambda": 0.026976504747485787,
+      "GAMBIT-mu": 9.508407183412242
+    },
+    "reported": {
+      "SM_min_scale_GeV": 2.159674854516821e+17,
+      "SM_min_scale_printed_GeV": 2.514e+17,
+      "bestfit_min": -0.018815435027490755,
+      "bestfit_min_printed_halved": -0.01879675,
+      "bestfit_min_scale_GeV": 2.1424039779068342e+17,
+      "bestfit_min_scale_printed_GeV": 2.523e+17,
+      "M_t_z_against_likelihood_173.34_0.76": 0.8321385506493066,
+      "roundtrip_mZ_Mt_max_abs": 1.3322676295501878e-15
+    }
+  }
+}
