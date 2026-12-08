@@ -123,3 +123,11 @@ The Higgs curve would just touch zero if the top quark were about 1.8 GeV lighte
 P14 left one live suspect: a new boson that appears early enough. The published catalogue of scalars that can talk to known particles has 19 entries. Three of them push the Higgs self-interaction up at once when they appear: a singlet and two triplets, one of which is the particle of a known mechanism for neutrino masses. Each can fill the gap at any mass from about a TeV up to 4 x 10^10 GeV, and each would show differently: the singlet in the Higgs couplings, the triplets in the W mass with opposite signs. Any other scalar can fill the gap gradually if its tie to the Higgs is of medium strength, the stronger the later it appears. Nothing computed here rules any of them out; the list is short, but it does not pick one.
 
 **Next step:** Review to write. Raise 1711.10391 and the electroweak-fit note to L3 to remove the partial tag; read the direct-search limits for the three class T scalars; put the rows of section 5 into a third version of the ledger (a new study); give P13 its target so that the triplets and coloured scalars get a second meter.
+
+## P16: Which next measurement or calculation separates the hypotheses about the gap most, per unit of cost?
+
+**State:** planned (the plan is frozen; nothing run).
+
+Eight explanations of the top-mass gap are on a closed list: nothing missing, a biased read-out, gravity, and five kinds of new scalar particle. Each predicts something different for other measurements (the W mass, the Higgs couplings, an axion signal, gravitational waves from inflation) or nothing beyond the top mass. This study writes those predictions in one table and computes, in bits, how much each possible next step would tell us. It orders the work; it does not say which explanation is true.
+
+**Next step:** Run, then write the report and SEARCH-DESIGN.md from it.

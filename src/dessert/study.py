@@ -66,4 +66,23 @@ def record(study_dir: Path, meta: dict, gates: list[Gate], numbers: dict, device
            "all_gates_passed": all(g.passed for g in gates), "read": bool(read), "numbers": numbers}
     path = Path(study_dir) / "results.json"
     path.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    log_run(study_dir, out)
     return path
+
+
+def log_run(study_dir: Path, out: dict) -> None:
+    """Append one line to programme/runs.jsonl (decision 0016): every run leaves a trace, a failed one too.
+
+    Only a study inside this repository is logged; a temporary test study is not."""
+    root = Path(__file__).resolve().parents[2]
+    try:
+        rel = Path(study_dir).resolve().relative_to(root / "studies").as_posix()
+    except ValueError:
+        return
+    line = {"study": out["study"], "folder": f"studies/{rel}", "date": out["date"], "plan_sha256": out["plan_sha256"],
+            "code_commit": out["code_commit"], "device": out["device"],
+            "gates": f"{sum(bool(g['passed']) for g in out['gates'])} of {len(out['gates'])}", "read": out["read"]}
+    reg = root / "programme" / "runs.jsonl"
+    reg.parent.mkdir(exist_ok=True)
+    with reg.open("a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(line, ensure_ascii=False) + "\n")
