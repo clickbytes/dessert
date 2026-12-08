@@ -30,3 +30,12 @@ The design is the frozen plan of study P16 ([`studies/P16-witness-matrix/PLAN.md
 | — | external, decades: a threshold scan (with α_s) | the largest single step, 0.57 bits | outside the programme |
 
 End conditions are unchanged (brief, section 1): (a) ≥ 10 bits from two independent meters and a sealed prediction; (b) the closed list exhausted and the deciding measurements listed.
+
+## State at 2026-12-09: end condition (b) reached
+
+Every item the programme can do alone is done (1 to 4); item 5 waits for a publication. No meter reached 10 bits and nothing was sealed, so end condition (a) is not met. End condition (b) is: the closed list (H0 to H3) is exhausted on today's data, and the measurements that would decide it are listed above (a threshold scan with α_s, 0.57 bits; further cross-section pole masses; r to ± 0.001; haloscopes at 50 to 200 µeV; the sign of T for Ξ against Ξ₁, K5.10). What the programme established:
+
+- the gap is real and does not depend on the Monte Carlo mass (P17, z 3.96), and α_s would have to be about 0.1226 to close it (K5.9);
+- no second condition can be read from short formulas near M_Pl (P18, coverage 1.0);
+- the only second meter with a mechanism, asymptotic safety, misses the top by 9.6 GeV and sees residents only at the GeV level (P13);
+- the residents cannot be told apart on today's data (P16); the sign of T can separate the two triplets (K5.10); gravitational waves cannot witness a Peccei–Quinn resident at 10¹¹ GeV (K5.11).
