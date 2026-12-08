@@ -20,7 +20,7 @@ Every study, its state and its gates. Source of truth: `studies/*/study.toml`. R
 | P12 | [Does the instrument reproduce GAMBIT's singlet once the conventions agree?](studies/P12-gambit-check/README.md) | **closed** | P2 | 2 of 3 | 2026-12-08 |
 | P13 | [Is the running of the gauge couplings a second meter of the desert?](studies/P13-gauge-meter/README.md) | **idea** | P2, P3 | — | — |
 | P14 | [Which decoder hides the 1.6 GeV between the critical and the measured top mass?](studies/P14-decoders/README.md) | **run** | P7, P13 | 1 of 1 | 2026-12-08 |
-| P15 | [Which scalar particles can supply the push the top mass points to, suddenly or gradually, and what would betray each of them?](studies/P15-residents/README.md) | **planned** | P2, P3, P4, P14 | 0 of 4 | 2026-12-08 |
+| P15 | [Which scalar particles can supply the push the top mass points to, suddenly or gradually, and what would betray each of them?](studies/P15-residents/README.md) | **run** | P2, P3, P4, P14 | 4 of 4 | 2026-12-08 |
 
 States: **idea**: a question, not yet read; **reading**: the literature is being read; **planned**: the plan is frozen; nothing run; **validated**: the instrument passed its gates; **run**: run; report and review to write; **closed**: done.
 
@@ -42,7 +42,7 @@ flowchart LR
   P12["P12 gambit-check<br/>closed"]:::closed
   P13["P13 gauge-meter<br/>idea"]:::idea
   P14["P14 decoders<br/>run"]:::run
-  P15["P15 residents<br/>planned"]:::planned
+  P15["P15 residents<br/>run"]:::run
   P2 --> P3
   P3 --> P4
   P3 --> P5
@@ -111,7 +111,7 @@ A gate is a printed number that the instrument must reproduce before anything is
 | P12 | GAMBIT-lambda: smallest lambda at lam_hS 0.5, m_S 1.3 TeV, against 0.0522133/2 | 1705.07931 | 0.02610665 | 0.005 | passed |
 | P12 | GAMBIT-mu: log10 of the scale (GeV) of that minimum | 1705.07931 | 9.146 | 0.3 | failed |
 | P14 | lambda(M_Pl) at the measured point (M_t 172.57, M_h 125.20, alpha_s 0.1180) | SEED:iteration-134 | -0.0106 | 0.0001 | passed |
-| P15 | lambda(M_Pl) at the reference point of 1307.3536 through this integrator, residents off | 1307.3536 | -0.0143 | 0.0001 | open |
-| P15 | KR-b point through this integrator with N = 1 | 1407.6015 | -0.0029 | 0.0005 | open |
-| P15 | this integrator minus dessert.extended, Z2 singlet point (lambda at M_Pl) | SEED: definition | 0 | 1e-6 | open |
-| P15 | this integrator minus dessert.extended, jump of 0.01 at 1e8 GeV (lambda at M_Pl) | SEED: definition | 0 | 1e-6 | open |
+| P15 | lambda(M_Pl) at the reference point of 1307.3536 through this integrator, residents off | 1307.3536 | -0.0143 | 0.0001 | passed |
+| P15 | KR-b point through this integrator with N = 1 | 1407.6015 | -0.0029 | 0.0005 | passed |
+| P15 | this integrator minus dessert.extended, Z2 singlet point (lambda at M_Pl) | SEED: definition | 0 | 1e-6 | passed |
+| P15 | this integrator minus dessert.extended, jump of 0.01 at 1e8 GeV (lambda at M_Pl) | SEED: definition | 0 | 1e-6 | passed |

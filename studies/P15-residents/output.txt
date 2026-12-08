@@ -1,0 +1,92 @@
+P15: residents on the tangency meter; CPU float64, 2000 steps (convergence against 4000)
+   PASS  lambda(M_Pl) at the reference point of 1307.3536 through this integrator, residents off: -0.0143614 (target -0.0143 +- 0.0001)
+   PASS  KR-b point through this integrator with N = 1: -0.00296278 (target -0.0029 +- 0.0005)
+   PASS  this integrator minus dessert.extended, Z2 singlet point (lambda at M_Pl): 4.11997e-16 (target 0 +- 1e-06)
+   PASS  this integrator minus dessert.extended, jump of 0.01 at 1e8 GeV (lambda at M_Pl): 1.16096e-15 (target 0 +- 1e-06)
+
+Standard Model, row A: lambda(M_Pl) = -0.01047; lambda = 0 at 4.044e+10 GeV (the instability scale); smallest lambda -0.01078 at 3.54e+17 GeV
+
+Part B, class T (sudden push): the jump of tangency and the witnesses
+  S   (1,1)_0
+    M =  1.0e+03 GeV: jump 0.00799; g2(M_Pl) 0.5054; |sin theta| 3.14e-02
+    M =  1.0e+04 GeV: jump 0.00902; g2(M_Pl) 0.5054; |sin theta| 3.31e-03
+    M =  1.0e+06 GeV: jump 0.01048; g2(M_Pl) 0.5054; |sin theta| 3.57e-05
+    M =  1.0e+08 GeV: jump 0.01130; g2(M_Pl) 0.5054; |sin theta| 3.70e-07
+    M =  1.0e+10 GeV: jump 0.01166; g2(M_Pl) 0.5054; |sin theta| 3.76e-09
+    M =  3.0e+10 GeV: jump 0.01169; g2(M_Pl) 0.5054; |sin theta| 1.25e-09
+  Xi  (1,3)_0
+    M =  1.0e+03 GeV: jump 0.00695; g2(M_Pl) 0.5158; T +1.08e-01
+    M =  1.0e+04 GeV: jump 0.00805; g2(M_Pl) 0.5151; T +1.25e-03
+    M =  1.0e+06 GeV: jump 0.00972; g2(M_Pl) 0.5138; T +1.51e-07
+    M =  1.0e+08 GeV: jump 0.01077; g2(M_Pl) 0.5125; T +1.67e-11
+    M =  1.0e+10 GeV: jump 0.01132; g2(M_Pl) 0.5112; T +1.76e-15
+    M =  3.0e+10 GeV: jump 0.01139; g2(M_Pl) 0.5109; T +1.96e-16
+  Xi1 (1,3)_1
+    M =  1.0e+03 GeV: jump 0.00546; g2(M_Pl) 0.5269; T -4.24e-02; v_Delta 3.169e+00 GeV; y = m_nu/v_Delta 1.58e-11; g1(M_Pl) 0.6516
+    M =  1.0e+04 GeV: jump 0.00665; g2(M_Pl) 0.5255; T -5.16e-04; v_Delta 3.495e-01 GeV; y = m_nu/v_Delta 1.43e-10; g1(M_Pl) 0.6492
+    M =  1.0e+06 GeV: jump 0.00860; g2(M_Pl) 0.5227; T -6.67e-08; v_Delta 3.974e-03 GeV; y = m_nu/v_Delta 1.26e-08; g1(M_Pl) 0.6444
+    M =  1.0e+08 GeV: jump 0.00996; g2(M_Pl) 0.5199; T -7.73e-12; v_Delta 4.279e-05 GeV; y = m_nu/v_Delta 1.17e-06; g1(M_Pl) 0.6398
+    M =  1.0e+10 GeV: jump 0.01080; g2(M_Pl) 0.5172; T -8.38e-16; v_Delta 4.455e-07 GeV; y = m_nu/v_Delta 1.12e-04; g1(M_Pl) 0.6352
+    M =  3.0e+10 GeV: jump 0.01093; g2(M_Pl) 0.5165; T -9.42e-17; v_Delta 1.494e-07 GeV; y = m_nu/v_Delta 3.35e-04; g1(M_Pl) 0.6342
+  Xi  variant: portal and self-coupling from zero
+    M =  1.0e+03 GeV: jump 0.00575; g2(M_Pl) 0.5158; T +8.92e-02; lam_p(M_Pl) 0.118, lam_Xi(M_Pl) 0.188
+    M =  1.0e+04 GeV: jump 0.00704; g2(M_Pl) 0.5151; T +1.09e-03; lam_p(M_Pl) 0.106, lam_Xi(M_Pl) 0.171
+    M =  1.0e+06 GeV: jump 0.00907; g2(M_Pl) 0.5138; T +1.41e-07; lam_p(M_Pl) 0.086, lam_Xi(M_Pl) 0.143
+    M =  1.0e+08 GeV: jump 0.01040; g2(M_Pl) 0.5125; T +1.61e-11; lam_p(M_Pl) 0.069, lam_Xi(M_Pl) 0.118
+    M =  1.0e+10 GeV: jump 0.01114; g2(M_Pl) 0.5112; T +1.73e-15; lam_p(M_Pl) 0.055, lam_Xi(M_Pl) 0.096
+    M =  3.0e+10 GeV: jump 0.01124; g2(M_Pl) 0.5109; T +1.94e-16; lam_p(M_Pl) 0.052, lam_Xi(M_Pl) 0.091
+
+  mass windows (upper end: the instability scale 4.04e+10 GeV):
+    S  : from 191 GeV (|sin theta| < 0.216)
+    Xi : from 1537 GeV (T < 0.047, conditional at S = 0); from 948 GeV (T < 0.12, marginal)
+    Xi1: from 1445 GeV (T > -0.021, conditional); from 728 GeV (T > -0.08, marginal)
+    Xi1: neutrino Yukawa scale y = m_nu/v_Delta runs from 2.2e-11 (lower edge) to 4.5e-04 (instability scale)
+  killed in class T: none
+
+Part C, class L (gradual push): the smallest portal lam_p(M) of tangency, gauge-neutral proxy, lam_X(M) = 0
+  N = 1
+    M =  1.0e+03 GeV: lam_p 0.2627 (N lam_p^2 = 0.069); at M_Pl: lam_p 0.408, lam_X 0.060; largest coupling on the way 0.41
+    M =  1.0e+04 GeV: lam_p 0.2884 (N lam_p^2 = 0.083); at M_Pl: lam_p 0.427, lam_X 0.063; largest coupling on the way 0.43
+    M =  1.0e+06 GeV: lam_p 0.3418 (N lam_p^2 = 0.117); at M_Pl: lam_p 0.477, lam_X 0.069; largest coupling on the way 0.48
+    M =  1.0e+08 GeV: lam_p 0.4103 (N lam_p^2 = 0.168); at M_Pl: lam_p 0.557, lam_X 0.080; largest coupling on the way 0.56
+    M =  1.0e+10 GeV: lam_p 0.5456 (N lam_p^2 = 0.298); at M_Pl: lam_p 0.766, lam_X 0.119; largest coupling on the way 0.77
+  N = 2
+    M =  1.0e+03 GeV: lam_p 0.1924 (N lam_p^2 = 0.074); at M_Pl: lam_p 0.268, lam_X 0.028; largest coupling on the way 0.27
+    M =  1.0e+04 GeV: lam_p 0.2108 (N lam_p^2 = 0.089); at M_Pl: lam_p 0.280, lam_X 0.029; largest coupling on the way 0.28
+    M =  1.0e+06 GeV: lam_p 0.2488 (N lam_p^2 = 0.124); at M_Pl: lam_p 0.312, lam_X 0.032; largest coupling on the way 0.31
+    M =  1.0e+08 GeV: lam_p 0.2968 (N lam_p^2 = 0.176); at M_Pl: lam_p 0.361, lam_X 0.037; largest coupling on the way 0.36
+    M =  1.0e+10 GeV: lam_p 0.3902 (N lam_p^2 = 0.305); at M_Pl: lam_p 0.482, lam_X 0.052; largest coupling on the way 0.48
+  N = 4
+    M =  1.0e+03 GeV: lam_p 0.1394 (N lam_p^2 = 0.078); at M_Pl: lam_p 0.180, lam_X 0.014; largest coupling on the way 0.18
+    M =  1.0e+04 GeV: lam_p 0.1526 (N lam_p^2 = 0.093); at M_Pl: lam_p 0.189, lam_X 0.014; largest coupling on the way 0.19
+    M =  1.0e+06 GeV: lam_p 0.1796 (N lam_p^2 = 0.129); at M_Pl: lam_p 0.209, lam_X 0.015; largest coupling on the way 0.21
+    M =  1.0e+08 GeV: lam_p 0.2132 (N lam_p^2 = 0.182); at M_Pl: lam_p 0.242, lam_X 0.017; largest coupling on the way 0.24
+    M =  1.0e+10 GeV: lam_p 0.2782 (N lam_p^2 = 0.310); at M_Pl: lam_p 0.318, lam_X 0.024; largest coupling on the way 0.32
+  N = 12
+    M =  1.0e+03 GeV: lam_p 0.0825 (N lam_p^2 = 0.082); at M_Pl: lam_p 0.099, lam_X 0.004; largest coupling on the way 0.10
+    M =  1.0e+04 GeV: lam_p 0.0903 (N lam_p^2 = 0.098); at M_Pl: lam_p 0.104, lam_X 0.005; largest coupling on the way 0.10
+    M =  1.0e+06 GeV: lam_p 0.1059 (N lam_p^2 = 0.135); at M_Pl: lam_p 0.115, lam_X 0.005; largest coupling on the way 0.12
+    M =  1.0e+08 GeV: lam_p 0.1252 (N lam_p^2 = 0.188); at M_Pl: lam_p 0.133, lam_X 0.006; largest coupling on the way 0.13
+    M =  1.0e+10 GeV: lam_p 0.1620 (N lam_p^2 = 0.315); at M_Pl: lam_p 0.172, lam_X 0.008; largest coupling on the way 0.17
+  N = 1 (variant lam_X(M) = 0.1, the choice of P3)
+    M =  1.0e+03 GeV: lam_p 0.2469 (N lam_p^2 = 0.061); at M_Pl: lam_p 0.473, lam_X 0.291; largest coupling on the way 0.47
+    M =  1.0e+04 GeV: lam_p 0.2729 (N lam_p^2 = 0.075); at M_Pl: lam_p 0.491, lam_X 0.282; largest coupling on the way 0.49
+    M =  1.0e+06 GeV: lam_p 0.3281 (N lam_p^2 = 0.108); at M_Pl: lam_p 0.539, lam_X 0.269; largest coupling on the way 0.54
+    M =  1.0e+08 GeV: lam_p 0.3995 (N lam_p^2 = 0.160); at M_Pl: lam_p 0.622, lam_X 0.265; largest coupling on the way 0.62
+    M =  1.0e+10 GeV: lam_p 0.5400 (N lam_p^2 = 0.292); at M_Pl: lam_p 0.852, lam_X 0.305; largest coupling on the way 0.85
+
+Part D, one-loop pole of g2 for a complex scalar SU(2) n-plet at M (kill: below M_Pl)
+    M = 1e+03 GeV, n = 3: b2' = -2.500, no pole
+    M = 1e+03 GeV, n = 5: b2' = +0.167, pole at 10^507.5 GeV
+    M = 1e+03 GeV, n = 7: b2' = +6.167, pole at 10^16.6 GeV  KILLED
+    M = 1e+03 GeV, n = 9: b2' = +16.833, pole at 10^8.0 GeV  KILLED
+    M = 1e+06 GeV, n = 3: b2' = -2.500, no pole
+    M = 1e+06 GeV, n = 5: b2' = +0.167, pole at 10^566.1 GeV
+    M = 1e+06 GeV, n = 7: b2' = +6.167, pole at 10^21.1 GeV
+    M = 1e+06 GeV, n = 9: b2' = +16.833, pole at 10^11.5 GeV  KILLED
+    M = 1e+10 GeV, n = 3: b2' = -2.500, no pole
+    M = 1e+10 GeV, n = 5: b2' = +0.167, pole at 10^644.8 GeV
+    M = 1e+10 GeV, n = 7: b2' = +6.167, pole at 10^27.2 GeV
+    M = 1e+10 GeV, n = 9: b2' = +16.833, pole at 10^16.3 GeV  KILLED
+
+convergence (largest relative change of a jump or portal, 2000 against 4000 steps): 0.0e+00; all gates passed: True; may be read: True
