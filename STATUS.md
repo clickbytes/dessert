@@ -17,7 +17,7 @@ Every study, its state and its gates. Source of truth: `studies/*/study.toml`. R
 | P9 | [Can one resident do the work: a single new or poorly known particle that explains several facts at once?](studies/P9-one-resident/README.md) | **closed** | P2, P3 | 2 of 2 | 2026-12-07 |
 | P10 | [Can a Peccei-Quinn field with right-handed neutrinos (SMASH) meet the conditions of the project at once?](studies/P10-pq-seesaw/README.md) | **closed** | P2, P3 | 2 of 2 | 2026-12-07 |
 | P11 | [Ledger version 2: what does the scalaron of R^2 inflation transfer?](studies/P11-ledger-v2/README.md) | **closed** | P1 | — | 2026-12-07 |
-| P12 | [Does the instrument reproduce GAMBIT's singlet once the conventions agree?](studies/P12-gambit-check/README.md) | **planned** | P2 | 2 of 3 | 2026-12-08 |
+| P12 | [Does the instrument reproduce GAMBIT's singlet once the conventions agree?](studies/P12-gambit-check/README.md) | **closed** | P2 | 2 of 3 | 2026-12-08 |
 
 States: **idea**: a question, not yet read; **reading**: the literature is being read; **planned**: the plan is frozen; nothing run; **validated**: the instrument passed its gates; **run**: run; report and review to write; **closed**: done.
 
@@ -36,7 +36,7 @@ flowchart LR
   P9["P9 one resident<br/>closed"]:::closed
   P10["P10 PQ + neutrinos<br/>closed"]:::closed
   P11["P11 ledger-v2<br/>closed"]:::closed
-  P12["P12 gambit-check<br/>planned"]:::planned
+  P12["P12 gambit-check<br/>closed"]:::closed
   P2 --> P3
   P3 --> P4
   P3 --> P5

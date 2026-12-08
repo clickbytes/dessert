@@ -16,3 +16,4 @@ Choices that are not physics: scope, names, method, the owner's rulings. One fil
 | [0010](0010-gambit-convention-settled.md) | GAMBIT's Higgs quartic is twice ours: eq. 1 of 1806.11281 read at L3, and the scale of the printed SM minimum of 1705.07931 matches only that reading |
 | [0011](0011-second-attempt-of-p12.md) | a second attempt at P12: the singlet's couplings given at m_Z (approved by the owner, 2026-12-08) |
 | [0012](0012-third-attempt-of-p12.md) | a third attempt at P12: two-loop singlet running from PyR@TE 3 (validated against sm.beta and 1407.6015), off by default; minimum located by golden section |
+| [0013](0013-closing-with-a-failed-gate.md) | a study may close with a failed gate when that failure is its finding; P12 closes this way |

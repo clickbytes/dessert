@@ -1,4 +1,4 @@
-# P12 report, attempt 3 (final): GAMBIT's singlet point with two-loop singlet running (state: planned)
+# P12 report, attempt 3 (final): GAMBIT's singlet point with two-loop singlet running (state: closed with gate 3 failed, decision 0013)
 
 Plan with amendments 1 and 2 frozen at `10d6c44f4a44` (decisions 0010 to 0012); code committed before the run. Earlier attempts: [`attempt-1/`](attempt-1/REPORT.md) and [`attempt-2/`](attempt-2/REPORT.md). **Converged** for the first time: the minimum is now located by golden section. **Gate 3 failed**, so the run is not a validation. Numbers [computed].
 
@@ -23,4 +23,4 @@ Reported, not gates: GAMBIT's best-fit minimum is −0.018815 against −0.01879
 
 ## 3. State
 
-P12 stays at `planned` (FRAMEWORK: `validated` needs every gate passed). Decision 0012 made this the last attempt. The two-loop singlet option stays in the instrument, off by default. It is validated against `sm.beta` and 1407.6015 and is available to any future study.
+Decision 0012 made this the last attempt. P12 is **closed with gate 3 failed** under decision 0013: the failure is the finding, it is not relabelled, and P12 validates nothing. The two-loop singlet option stays in the instrument, off by default. It is validated against `sm.beta` and 1407.6015 and is available to any future study.

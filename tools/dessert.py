@@ -182,7 +182,10 @@ def check() -> list[str]:
                     err.append(f"{rel}: gate '{g['name']}' cites {src}, which has no note in literature/")
                 elif lit_level[src] not in ("L3", "L4"):
                     err.append(f"{rel}: gate '{g['name']}' rests on {src}, read at {lit_level[src]}; a gate needs L3 or L4")
-            if n >= STATUSES.index("validated") and g["status"] != "passed":
+            # decision 0013: a study whose failed gate IS its finding may close, naming the decision that closes it
+            failed_ok = (s["status"] == "closed" and g["status"] == "failed"
+                         and bool(list((ROOT / "decisions").glob(f"{s.get('closed_with_failed_gates', 'none')}-*.md"))))
+            if n >= STATUSES.index("validated") and g["status"] != "passed" and not failed_ok:
                 err.append(f"{rel}: state '{s['status']}' but gate '{g['name']}' is {g['status']}")
         plan = d / "PLAN.md"
         if n >= STATUSES.index("planned"):

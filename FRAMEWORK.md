@@ -30,6 +30,8 @@ idea → reading → planned → validated → run → closed
 
 A study may stop early: "closed by citation" when the reading already answers the question. It then needs no plan, but it still needs the report and the review. In `study.toml` this is `status = "closed"` with `closed_by = "citation"`.
 
+A study whose failed gate *is* its finding (a check of the instrument against a publication that does not agree after the agreed attempts) may close with that gate `failed`. It needs a decision that says so; `study.toml` names it with `closed_with_failed_gates = "<decision number>"`, and the report states plainly that the gate failed. The failed gate is never relabelled; it validates nothing (decision 0013).
+
 ## 3. The seven rules
 
 1. **Read first.** Before a plan is written, the nearest published work is read and noted. If it already answers the question, the study closes by citation.
