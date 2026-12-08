@@ -115,3 +115,11 @@ The top-quark mass is today the only meter of what lives in the desert, and it s
 The Higgs curve would just touch zero if the top quark were about 1.8 GeV lighter (1.6 with the four-loop QCD term). Five suspects could hide the difference. Two are cleared: gravity at the Planck end, wherever it starts, and the way the potential is read. The way the top mass is read can supply up to about half a GeV. Only a new boson that appears below about 4 x 10^10 GeV can close the rest, unless the top mass itself comes down.
 
 **Next step:** Review to write. Next runs: full singlet and SMASH models with feedback on the running (S2.1 without the step approximation); P13 target condition so that g3(M_Pl) can serve as the second witness; reconcile the one-loop V_eff tangency (170.83 GeV) with the published two-loop 171.2 GeV.
+
+## P15: Which scalar particles can supply the push the top mass points to, suddenly or gradually, and what would betray each of them?
+
+**State:** planned (the plan is frozen; nothing run).
+
+P14 left one live suspect: a new boson that appears early enough. This study lists which bosons can do it at all. The published catalogue of scalars that can talk to known particles has 19 entries; three of them push the Higgs self-interaction up at once when they appear, and any of the rest can push it up gradually. For each we compute how strong it must be and what other measurement would show it.
+
+**Next step:** Planned. Freeze, commit the plan, then run.

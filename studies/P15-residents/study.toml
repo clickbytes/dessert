@@ -1,0 +1,41 @@
+id = "P15"
+title = "Which scalar particles can supply the push the top mass points to, suddenly or gradually, and what would betray each of them?"
+short = "residents"
+status = "planned"
+question = "Which scalar particles can supply the push the top mass points to, suddenly or gradually, and what would betray each of them?"
+plain = "P14 left one live suspect: a new boson that appears early enough. This study lists which bosons can do it at all. The published catalogue of scalars that can talk to known particles has 19 entries; three of them push the Higgs self-interaction up at once when they appear, and any of the rest can push it up gradually. For each we compute how strong it must be and what other measurement would show it."
+next = "Planned. Freeze, commit the plan, then run."
+depends = ["P2", "P3", "P4", "P14"]
+
+[plan]
+sha256 = "4220d15ab4cf90cf9a3540d4953476c9663a2a974c289f715b6b7804a4954829"
+frozen = "2026-12-08"
+history = []
+
+[[gate]]
+name = "lambda(M_Pl) at the reference point of 1307.3536 through this integrator, residents off"
+source = "1307.3536"
+target = "-0.0143"
+tolerance = "0.0001"
+status = "open"
+
+[[gate]]
+name = "KR-b point through this integrator with N = 1"
+source = "1407.6015"
+target = "-0.0029"
+tolerance = "0.0005"
+status = "open"
+
+[[gate]]
+name = "this integrator minus dessert.extended, Z2 singlet point (lambda at M_Pl)"
+source = "SEED: definition"
+target = "0"
+tolerance = "1e-6"
+status = "open"
+
+[[gate]]
+name = "this integrator minus dessert.extended, jump of 0.01 at 1e8 GeV (lambda at M_Pl)"
+source = "SEED: definition"
+target = "0"
+tolerance = "1e-6"
+status = "open"
