@@ -9,5 +9,6 @@ Machine-readable inputs and outputs that more than one study uses. Each file nam
 | `P3-G2-singlet-vev.csv` | the same with the tree-level jump of a vacuum value | study P3 |
 | `P3-G3-neutrinos-N1.csv`, `P3-G3-neutrinos-N3.csv` | D on M_N × m_ν for one and three heavy neutrinos | study P3 |
 | `P3-G4-jump.csv` | D on M_J × δλ | study P3 |
+| `generated/SMS.model`, `generated/SMS_RGEs_pyrate.py` | the PyR@TE 3 model of the Standard Model plus a real Z2 singlet and its generated two-loop RGEs, unedited (decision 0012) | PyR@TE 3, commit 04b219c |
 
 Columns of the P3 files: the two parameters, D = λ(M_Pl) − λ_SM(M_Pl), the equivalent shift of the critical top pole mass in GeV, and a perturbativity flag (1 = every coupling below 4π up to M_Pl).

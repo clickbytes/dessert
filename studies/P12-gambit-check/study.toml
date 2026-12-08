@@ -4,31 +4,31 @@ short = "gambit-check"
 status = "planned"
 question = "With lambda_GAMBIT = 2 lambda, does extended.run reproduce GAMBIT's stabilised singlet point?"
 plain = "Our calculator was checked against a second published singlet calculation, by the GAMBIT collaboration, after correcting a factor of two in how the two groups write the same coupling and starting the singlet at the same energy GAMBIT uses. The size of the singlet's effect agrees to 3 percent. The energy at which the effect is weakest is off by a factor 2.3, just outside the allowed factor 2; that quantity is very sensitive and no other study uses it."
-next = "Stays at planned (attempt 2: gate 3 fails by 0.07 decades). A third attempt needs a decision and the two-loop singlet beta functions read at L3."
+next = "Attempt 3 (decision 0012): amendment 2 frozen; run run.py."
 depends = ["P2"]
 
 [plan]
-sha256 = "3eddb1e5f95a44cbc75177ce7e337c5ecd08c7a8ab0c56c9ebfea601fa632320"
+sha256 = "10d6c44f4a44347bcb77d5b5b75e1a9c833f4a567129f1e03eb1080ec9678321"
 frozen = "2026-12-08"
-history = ["5f15f5ecb8f235b5758415bbf11c80502a1307c16794c66c098fc02cecdf386b"]
+history = ["5f15f5ecb8f235b5758415bbf11c80502a1307c16794c66c098fc02cecdf386b", "3eddb1e5f95a44cbc75177ce7e337c5ecd08c7a8ab0c56c9ebfea601fa632320"]
 
 [[gate]]
 name = "GAMBIT-0: M_t (GeV) at which the SM's smallest lambda is -0.037631/2 (calibration)"
 source = "1705.07931"
 target = "173.34"
 tolerance = "6.84"
-status = "passed"
+status = "open"
 
 [[gate]]
 name = "GAMBIT-lambda: smallest lambda at lam_hS 0.5, m_S 1.3 TeV, against 0.0522133/2"
 source = "1705.07931"
 target = "0.02610665"
 tolerance = "0.005"
-status = "passed"
+status = "open"
 
 [[gate]]
 name = "GAMBIT-mu: log10 of the scale (GeV) of that minimum"
 source = "1705.07931"
 target = "9.146"
 tolerance = "0.3"
-status = "failed"
+status = "open"

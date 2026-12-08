@@ -1,0 +1,44 @@
+# YAML 1.1
+---
+Author: dessert
+Date: 08.12.2026
+Name: SMS
+Groups: {U1Y: U1, SU2L: SU2, SU3c: SU3}
+
+Fermions: {
+    Q : {Gen: 3, Qnb: {U1Y: 1/6, SU2L: 2, SU3c: 3}},
+    L : {Gen: 3, Qnb: {U1Y: -1/2, SU2L: 2}},
+    uR : {Gen: 3, Qnb: {U1Y: 2/3, SU3c: 3}},
+    dR : {Gen: 3, Qnb: {U1Y: -1/3, SU3c: 3}},
+    eR : {Gen: 3, Qnb: {U1Y: -1}},
+}
+
+RealScalars: {
+    S : {Qnb: {U1Y: 0}},
+}
+
+ComplexScalars: {
+    H : {RealFields: [Pi, Sigma], Norm: 1/sqrt(2), Qnb: {U1Y: 1/2, SU2L: 2}},
+}
+
+Potential: {
+    Definitions: {
+        Htilde[i] : Eps[i,j]*Hbar[j]
+    },
+    Yukawas: {
+        Yu : Qbar[i,a] Htilde[i] uR[a],
+    },
+    QuarticTerms: {
+        lambda : (Hbar[i] H[i])**2,
+        lamHS : 1/2 * S**2 * Hbar[i] H[i],
+        lamS : 1/4 * S**4
+    },
+}
+
+Substitutions: {
+    g_U1Y : g1,
+    g_SU2L : g2,
+    g_SU3c : g3,
+    g1 : sqrt(5/3) * g1,
+    Yu : [0, 0, 'yt'],
+}

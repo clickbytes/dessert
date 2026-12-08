@@ -99,3 +99,35 @@ def test_threshold_inside_a_step_does_not_move_the_result_with_the_step_count():
     a = extended.run(X, 173.34, 1e10, steps=300, M_S=3.3e4, lam_hS=0.3, lam_s=0.02)
     b = extended.run(X, 173.34, 1e10, steps=3000, M_S=3.3e4, lam_hS=0.3, lam_s=0.02)
     assert abs(a["x"][0, 4] - b["x"][0, 4]) < 1e-8
+
+
+def test_singlet_two_loop_is_off_by_default_and_matches_the_generated_file():
+    """Decision 0012: the default is one loop (every closed study); the two-loop terms are PyR@TE 3's, whose Standard
+    Model part equals sm.beta exactly."""
+    import importlib.util
+    from pathlib import Path
+    X = _x0()[:1]
+    a = extended.run(X, 173.34, 1e12, steps=300, M_S=1e3, lam_hS=0.4, lam_s=0.05)
+    b = extended.run(X, 173.34, 1e12, steps=300, M_S=1e3, lam_hS=0.4, lam_s=0.05, singlet_loops=1)
+    assert np.array_equal(a["x"], b["x"])
+    spec = importlib.util.spec_from_file_location(
+        "pyr", Path(__file__).resolve().parents[1] / "data" / "generated" / "SMS_RGEs_pyrate.py")
+    R = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(R)
+    g1, g2, g3, yt, lam, kap, ls = 0.46, 0.64, 1.16, 0.93, 0.126, 0.4, 0.05
+    k = 1 / (16 * math.pi ** 2)
+    x = np.array([[g1 ** 2], [g2 ** 2], [g3 ** 2], [yt ** 2], [lam], [kap], [ls], [0.0]])
+    two = extended._beta(x, np.array([10.0]), np.array([0.0]), np.array([1e300]), np.array([0.0]), 3, 2)[:, 0]
+    one = extended._beta(x, np.array([10.0]), np.array([0.0]), np.array([1e300]), np.array([0.0]), 3, 1)[:, 0]
+    d = two - one
+    assert math.isclose(d[5], 0.5 * k ** 2 * R.beta_lamHS(2, g1, g2, yt, lam, kap, ls, g3), rel_tol=1e-12)
+    assert math.isclose(d[6], 0.5 * k ** 2 * R.beta_lamS(2, kap, ls, g1, g2, yt), rel_tol=1e-12)
+    lam_sm_only = R.beta_lambda_(2, g1, g2, yt, lam, 0.0, g3)
+    assert math.isclose(d[4], 0.5 * k ** 2 * (R.beta_lambda_(2, g1, g2, yt, lam, kap, g3) - lam_sm_only), rel_tol=1e-12)
+    yt_sm_only = R.beta_yt(2, g1, g2, g3, yt, lam, 0.0)
+    assert math.isclose(d[3], yt * k ** 2 * (R.beta_yt(2, g1, g2, g3, yt, lam, kap) - yt_sm_only), rel_tol=1e-9)  # difference of ~142
+    # the generated Standard Model two-loop part is sm.beta's
+    xs = x[:5]
+    d_sm = (sm.beta(xs, 2) - sm.beta(xs, 1))[:, 0]
+    assert math.isclose(d_sm[4], 0.5 * k ** 2 * lam_sm_only, rel_tol=1e-12)
+    assert math.isclose(d_sm[3], yt * k ** 2 * yt_sm_only, rel_tol=1e-12)

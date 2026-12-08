@@ -1,6 +1,6 @@
 # P12 report, attempt 2: the GAMBIT gates with the singlet given at m_Z (state: planned)
 
-Plan with amendment 1 frozen at `3eddb1e5f95a` (decision 0011); code committed before the run. Attempt 1 is in [`attempt-1/`](attempt-1/REPORT.md). **The run may not be read as a validation.** Gate 3 failed again, and its scale again missed the convergence rule by a hair (0.004 decades against 0.003). The round trip M_t → m_Z → M_t returns the couplings within 1.3 × 10⁻¹⁵. Numbers [computed].
+Plan with amendment 1 frozen at `3eddb1e5f95a` (decision 0011); code committed before the run. Attempt 1 is in [`attempt-1/`](../attempt-1/REPORT.md). **The run may not be read as a validation.** Gate 3 failed again, and its scale again missed the convergence rule by a hair (0.004 decades against 0.003). The round trip M_t → m_Z → M_t returns the couplings within 1.3 × 10⁻¹⁵. Numbers [computed].
 
 ## 1. Gates, both attempts
 
