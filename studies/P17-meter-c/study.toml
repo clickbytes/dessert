@@ -1,10 +1,10 @@
-id = "P17"
+id = "P22"
 title = "Does the gap survive when the top mass is read from cross sections, without the Monte Carlo mass?"
 short = "meter C"
 status = "closed"
 question = "Does the meter D stay positive when the top pole mass is taken from a global fit of differential cross sections that uses no direct mass measurement (arXiv 2603.28865)?"
 plain = "Until now the gap rested on one way of measuring the top mass, the one that leans on computer simulations of collisions. A 2026 analysis reads the top mass from how often top pairs are produced at each energy, without those direct measurements, and finds it slightly heavier. On the meter the gap grows: about four standard errors instead of three and a half. So the gap is not a quirk of the simulations. It does depend on the strength of the strong force used in the running: with the value that same analysis prefers, the gap shrinks to about two standard errors."
-next = "Closed. Next: the joint m_t and alpha_s of 2603.28865 if it is published; a combination of A and C that models their shared events; P18 (is there any condition beyond lambda = 0)."
+next = "Closed. Next: the joint m_t and alpha_s of 2603.28865 if it is published; a combination of A and C that models their shared events; P23 (is there any condition beyond lambda = 0)."
 depends = ["P7"]
 
 [plan]

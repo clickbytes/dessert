@@ -1,4 +1,4 @@
-# P17 report: the gap without the Monte Carlo mass
+# P22 report: the gap without the Monte Carlo mass
 
 Plan frozen at `1d3595f321b7` and committed (466a6f6) before the run; CPU float64, P7's instrument and seed. All five gates pass (P7's four, unchanged values; row A reproduces P7's D_obs exactly). Every row converged (800 against 1600 steps). Numbers are [computed] from `output.txt`; the top masses are [cited, L3] from `literature/2603.28865.md`.
 
@@ -21,7 +21,7 @@ The four-loop term in y_t lowers every D by 0.0012, as in P7.
 
 ## 3. Reading
 
-- **No row reaches 10 bits.** The highest, AC, gives 9.8 bits, under the bar and under an assumption (independence of A and C) that overstates it: both rest on the same LHC tt̄ events. These bits also omit E1's non-perturbative 0.3 GeV and treat λ(M_Pl) = 0 as exact; P16, which carries the full budget, gives about 2.6 bits for the same kind of data. No claim is made (decision 0016).
+- **No row reaches 10 bits.** The highest, AC, gives 9.8 bits, under the bar and under an assumption (independence of A and C) that overstates it: both rest on the same LHC tt̄ events. These bits also omit E1's non-perturbative 0.3 GeV and treat λ(M_Pl) = 0 as exact; P21, which carries the full budget, gives about 2.6 bits for the same kind of data. No claim is made (decision 0016).
 - **α_s is now the lever.** With the world average (0.1180) row C reads z = 4.0; with the α_s that the same paper fits at NNLO (0.1204) it reads z = 2.2 and 1.3 bits. Taking a top mass from a fit and α_s from elsewhere mixes inputs; the paper's α_s for its headline setting is not given. An α_s of 0.1204 is 2.7σ above the world average.
 - The spread of the paper's own settings (0.86 GeV for one distribution) is three times its quoted error; with it (C″) the reading falls back to z = 2.9.
 

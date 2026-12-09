@@ -41,8 +41,8 @@ Status: **established** (computed with gates passed, or read at L3 or better), *
 | K2.2 | pole from cross sections; MS-bar from cross sections (PDG 2024) | 172.4 ± 0.7; 162.5 +2.1 −1.5 GeV | P14 report S1 | cited in P14 | partial |
 | K2.3 | pole-mass ambiguity | ≈ 0.11 GeV renormalon + ≈ 0.3 GeV higher orders | 1605.03609 via P14 S1 | not noted in `literature/` | partial |
 | K2.4 | the read-out can explain at most ≈ 0.5 GeV of the 1.8 GeV | | P14 S1 | file + cited | partial |
-| K2.5 | pole mass from differential tt̄ cross sections, no direct mass as input (Ball, ter Hoeve, Stegeman; not the NNPDF collaboration) | 172.81 ± 0.26 GeV (NNLO: 172.31 ± 0.25; settings span 171.95 to 172.81) | `literature/2603.28865.md` | L3 | established as a number; on the meter D = +0.0118 ± 0.0030, z 3.96 (P17) |
-| K2.6 | with the α_s of the same fit (0.1204) the meter reads z 2.2 | | P17 | file | established; α_s is now the lever |
+| K2.5 | pole mass from differential tt̄ cross sections, no direct mass as input (Ball, ter Hoeve, Stegeman; not the NNPDF collaboration) | 172.81 ± 0.26 GeV (NNLO: 172.31 ± 0.25; settings span 171.95 to 172.81) | `literature/2603.28865.md` | L3 | established as a number; on the meter D = +0.0118 ± 0.0030, z 3.96 (P22) |
+| K2.6 | with the α_s of the same fit (0.1204) the meter reads z 2.2 | | P22 | file | established; α_s is now the lever |
 
 ## K3. Decoders (P14)
 
@@ -86,16 +86,16 @@ Status: **established** (computed with gates passed, or read at L3 or better), *
 | K5.6 | P12: GAMBIT's singlet effect to 1.5 %; scale of the minimum 2.6 × off (gate failed) | | P12 report | established (with failed gate) |
 | K5.7 | P13: under asymptotic safety (1803.04027, critical trajectory) the gauge couplings at M_Pl fix M_t = 182.25 ± 0.56 GeV, 15σ above the measurement; charged residents shift it by 0.3 to 4.3 GeV, the singlet by 0 | the meter exists but its model misses by more than any resident moves it | P13 | open (needs a computed gravitational sector) |
 | K5.11 | gravitational waves from the axion-string network: Ω_GW ∝ η⁴, detectable for η ≳ 10¹⁴ GeV (1910.04781, 1912.02569); SMASH's f_A of 3 × 10¹⁰ to 1.2 × 10¹¹ GeV (1610.01639) lies three orders below, about 10⁻¹² in amplitude (arithmetic from the η⁴ scaling); detectable only with a non-standard early era (1912.02569, ref. 25, not read) | no gravitational-wave witness for H1 above 10 TeV in standard cosmology | 1910.04781, 1912.02569 | closed by citation |
-| K5.10 | the two triplets enter C_ϕD with opposite signs: −2κ_Ξ²/M⁴ (real Ξ) and +4κ_Ξ₁*κ_Ξ₁/M⁴ (complex Ξ₁) (1711.10391, appendix D.4.1, TeX source) | the sign of T is a witness that separates Ξ from Ξ₁, which P16 lumped together | 1711.10391 | open (a T-sign witness for a future EIG run) |
-| K5.9 | α_s as the lever of the gap: P17 row C gives D = 0.01183 at α_s 0.1180 and 0.00560 at 0.1204; linear extrapolation puts D = 0 at α_s ≈ 0.1226 (arithmetic, not run), 5σ above the PDG 2025 average 0.1180 ± 0.0009 (`pdg-2026-top-alphas`, eq. 9.25) and 6σ above FLAG 2024's 0.1183 ± 0.0007 (eq. 9.23) | α_s cannot close the gap within today's averages; NNPDF's own 0.1204 halves it | P17, pdg-2026-top-alphas | closed by arithmetic |
-| K5.8 | two-term relations among the five couplings near M_Pl, top mass hidden: 822 distinct invariant predictions cover 160 to 185 GeV completely; 475 hits at 172.60, none informative | coverage 1.0; best −4.6 bits after trials | P18 | killed (as evidence for a second condition) |
+| K5.10 | the two triplets enter C_ϕD with opposite signs: −2κ_Ξ²/M⁴ (real Ξ) and +4κ_Ξ₁*κ_Ξ₁/M⁴ (complex Ξ₁) (1711.10391, appendix D.4.1, TeX source) | the sign of T is a witness that separates Ξ from Ξ₁, which P21 lumped together | 1711.10391 | open (a T-sign witness for a future EIG run) |
+| K5.9 | α_s as the lever of the gap: P22 row C gives D = 0.01183 at α_s 0.1180 and 0.00560 at 0.1204; linear extrapolation puts D = 0 at α_s ≈ 0.1226 (arithmetic, not run), 5σ above the PDG 2025 average 0.1180 ± 0.0009 (`pdg-2026-top-alphas`, eq. 9.25) and 6σ above FLAG 2024's 0.1183 ± 0.0007 (eq. 9.23) | α_s cannot close the gap within today's averages; NNPDF's own 0.1204 halves it | P22, pdg-2026-top-alphas | closed by arithmetic |
+| K5.8 | two-term relations among the five couplings near M_Pl, top mass hidden: 822 distinct invariant predictions cover 160 to 185 GeV completely; 475 hits at 172.60, none informative | coverage 1.0; best −4.6 bits after trials | P23 | killed (as evidence for a second condition) |
 
 ## K6. Rows of the brief not in reach
 
 | id | brief section | claim | status |
 |---|---|---|---|
 | K6.1 | 4.5 | inverse ceremony: Jacobian singular values 38.2 … 0.32; bridge battery (only Gatto–Sartori–Tonin survives); flavour scan 630 relations, 2 hits, 0.66 expected | not checked (`inverse-ceremony/` not in reach) |
-| K6.2 | 4.6 | tension and bits per top-mass read-out (6.3 bits from NNPDF) | not checked (`H0-czy-mamy-wszystko` not in reach); P17 recomputes: 9.3 bits for row C with P7's error budget, 4.6 with the settings spread; P16 with E1's full budget gives ≈ 2.6 bits |
+| K6.2 | 4.6 | tension and bits per top-mass read-out (6.3 bits from NNPDF) | not checked (`H0-czy-mamy-wszystko` not in reach); P22 recomputes: 9.3 bits for row C with P7's error budget, 4.6 with the settings spread; P21 with E1's full budget gives ≈ 2.6 bits |
 | K6.3 | 4.3, 4.4 | THEORY-OF-OBJECTIVITY and HRCM readings | not used (outside this repository; decision 0016) |
 
 ## Differences between the brief (section 4) and the files
@@ -103,7 +103,7 @@ Status: **established** (computed with gates passed, or read at L3 or better), *
 1. **SEED F1 + F2 "M_t 174.3, M_h 132.0 GeV (iteration 134)"** (brief §2) is not found in SEED `docs/foundation.md` by a search for either number. Not used until located.
 2. **P14's tangency figures** (170.78 GeV, depth 0.0109) are on SEED's iteration-134 map at 172.57 GeV; the brief states them beside P15's (row A, 0.0108) correctly, and both are kept apart here (K1.10, K1.11).
 3. **Window of Ξ**: the brief rounds 1.54 TeV to 1.5 TeV and Ξ₁'s 1.45 TeV to 1.4 TeV; the files are used.
-4. **The positive control of `../big-unknown/PLAN.md`** (λ = 0 must be a 2σ hit at the measured point across the window) cannot pass with today's inputs: the measured point sits 3.5σ from λ(M_Pl) = 0 (K1.2). This is a flaw of that plan, not a finding about λ; study P18 states space A with the top mass hidden instead.
+4. **The positive control of `../big-unknown/PLAN.md`** (λ = 0 must be a 2σ hit at the measured point across the window) cannot pass with today's inputs: the measured point sits 3.5σ from λ(M_Pl) = 0 (K1.2). This is a flaw of that plan, not a finding about λ; study P23 states space A with the top mass hidden instead.
 5. **"NNPDF 2026, 172.80 ± 0.26, abstract only"** (brief §2, §4.6): the paper (read in full, L3) is by three authors using the public NNPDF framework, and its value is 172.81 ± 0.26 GeV.
 6. Nothing else in section 4 contradicts a file read here.
 

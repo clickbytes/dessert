@@ -1,4 +1,4 @@
-# P16: review
+# P21: review
 
 1. **Most boring explanation.** The ranking follows from the structure, not from the Monte Carlo: only the top mass and SMASH's two signals depend on the hypothesis at typical masses, so only they carry bits. The numbers add the sizes.
 2. **Chosen after seeing data.** Nothing; the plan was frozen before the run. Choices made before it on known numbers: the log-uniform mass prior (a prior uniform in M would put most residents near the instability scale and make the witnesses even weaker; one uniform in log M from 1 TeV but capped at 10 TeV would make C and D informative), the 0.8 detection probability for the axion, the r range of SMASH.

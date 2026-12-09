@@ -1,4 +1,4 @@
-# P16: which next step separates the hypotheses most?
+# P21: which next step separates the hypotheses most?
 
 ## Question
 
@@ -19,3 +19,5 @@ Two identities of the estimator: an oracle gains exactly the entropy of the labe
 ## What it will not decide
 
 Which hypothesis is true. The numbers depend on the stated priors and future errors.
+
+**Renumbered 2026-12-09** (owner's decision of 2026-12-08 to renumber after the owner's P16 to P20): this study was P16 when its plan was frozen and run. The folder name and the frozen PLAN.md keep the old number; `results.json` and `programme/runs.jsonl` record it as it was. Everywhere else it is P21.

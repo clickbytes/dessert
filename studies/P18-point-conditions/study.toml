@@ -1,11 +1,11 @@
-id = "P18"
+id = "P23"
 title = "Is there a condition among the couplings near the Planck scale other than lambda = 0, one that predicts the top mass?"
 short = "point conditions"
 status = "closed"
 question = "Does a two-term relation among the five Standard Model couplings, from a fixed grammar, hold across 1e17 to 1.22e19 GeV for one top mass, and is that the measured top mass more often than the grammar's coverage allows by chance?"
 plain = "We tried every short formula linking the strengths of the forces near the highest energy, 44,480 of them, with the top-quark mass hidden. Hundreds of formulas land on the measured top mass, and they look like discoveries. But together they predict every top mass from 160 to 185 GeV: a random top mass would have been hit just as often. So a hit means nothing, and the only condition that stands is the original one, that the Higgs self-coupling vanishes. Searching longer formulas would only make this worse."
 next = "Closed. Space A at two terms is closed and three terms are not run (coverage 1.0). A relation search can count only with a principle that picks the relation in advance, or with a top mass known to about 0.05 GeV."
-depends = ["P7", "P16"]
+depends = ["P7", "P21"]
 
 [plan]
 sha256 = "050ef51d4219dce528366c3c6f99e7dd92f43a64cc32d3018c59f28a373d0790"

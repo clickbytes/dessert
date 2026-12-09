@@ -1,4 +1,4 @@
-# P18: is there a condition near the Planck scale other than λ = 0?
+# P23: is there a condition near the Planck scale other than λ = 0?
 
 ## Question
 
@@ -19,3 +19,5 @@ The Standard Model engine (three loops) on a grid of hidden top masses; 44,480 r
 ## What it will not decide
 
 Relations among masses and mixings (space B); relations with three or more terms; whether a relation has a mechanism.
+
+**Renumbered 2026-12-09** (owner's decision of 2026-12-08 to renumber after the owner's P16 to P20): this study was P18 when its plan was frozen and run. The folder name and the frozen PLAN.md keep the old number; `results.json` and `programme/runs.jsonl` record it as it was. Everywhere else it is P23.

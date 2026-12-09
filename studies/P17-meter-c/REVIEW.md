@@ -1,4 +1,4 @@
-# P17: review
+# P22: review
 
 1. **Most boring explanation.** The cross-section pole mass and the Monte Carlo mass agree (172.81 and 172.60), so the gap is the same gap seen twice; the critical mass (E1, 170.97) is what both disagree with. If the cross-section theory is short by its toponium step, C′ (172.31) is the value and z = 2.9.
 2. **Chosen after seeing data.** Nothing changed after the run. Before it, on known numbers: the headline value as primary (the paper's choice), the 0.43 GeV spread of C″ (half the m_tt̄ row's range), the α_s variant.

@@ -21,9 +21,9 @@ Every study, its state and its gates. Source of truth: `studies/*/study.toml`. R
 | P13 | [Is the running of the gauge couplings a second meter of the desert?](studies/P13-gauge-meter/README.md) | **closed** | P2, P3 | 2 of 2 | 2026-12-09 |
 | P14 | [Which decoder hides the 1.6 GeV between the critical and the measured top mass?](studies/P14-decoders/README.md) | **closed** | P7, P13 | 1 of 1 | 2026-12-08 |
 | P15 | [Which scalar particles can supply the push the top mass points to, suddenly or gradually, and what would betray each of them?](studies/P15-residents/README.md) | **closed** | P2, P3, P4, P14 | 4 of 4 | 2026-12-08 |
-| P16 | [Which next measurement or calculation separates the hypotheses about the gap most, per unit of cost?](studies/P16-witness-matrix/README.md) | **closed** | P7, P14, P15 | 2 of 2 | 2026-12-08 |
-| P17 | [Does the gap survive when the top mass is read from cross sections, without the Monte Carlo mass?](studies/P17-meter-c/README.md) | **closed** | P7 | 5 of 5 | 2026-12-08 |
-| P18 | [Is there a condition among the couplings near the Planck scale other than lambda = 0, one that predicts the top mass?](studies/P18-point-conditions/README.md) | **closed** | P7, P16 | 3 of 3 | 2026-12-08 |
+| P21 | [Which next measurement or calculation separates the hypotheses about the gap most, per unit of cost?](studies/P16-witness-matrix/README.md) | **closed** | P7, P14, P15 | 2 of 2 | 2026-12-08 |
+| P22 | [Does the gap survive when the top mass is read from cross sections, without the Monte Carlo mass?](studies/P17-meter-c/README.md) | **closed** | P7 | 5 of 5 | 2026-12-08 |
+| P23 | [Is there a condition among the couplings near the Planck scale other than lambda = 0, one that predicts the top mass?](studies/P18-point-conditions/README.md) | **closed** | P7, P21 | 3 of 3 | 2026-12-08 |
 
 States: **idea**: a question, not yet read; **reading**: the literature is being read; **planned**: the plan is frozen; nothing run; **validated**: the instrument passed its gates; **run**: run; report and review to write; **closed**: done.
 
@@ -46,9 +46,9 @@ flowchart LR
   P13["P13 gauge-meter<br/>closed"]:::closed
   P14["P14 decoders<br/>closed"]:::closed
   P15["P15 residents<br/>closed"]:::closed
-  P16["P16 witness matrix<br/>closed"]:::closed
-  P17["P17 meter C<br/>closed"]:::closed
-  P18["P18 point conditions<br/>closed"]:::closed
+  P21["P21 witness matrix<br/>closed"]:::closed
+  P22["P22 meter C<br/>closed"]:::closed
+  P23["P23 point conditions<br/>closed"]:::closed
   P2 --> P3
   P3 --> P4
   P3 --> P5
@@ -74,12 +74,12 @@ flowchart LR
   P3 --> P15
   P4 --> P15
   P14 --> P15
-  P7 --> P16
-  P14 --> P16
-  P15 --> P16
-  P7 --> P17
-  P7 --> P18
-  P16 --> P18
+  P7 --> P21
+  P14 --> P21
+  P15 --> P21
+  P7 --> P22
+  P7 --> P23
+  P21 --> P23
   classDef idea fill:#ffffff,color:#1f2328,stroke:#8c959f,stroke-dasharray:4 3
   classDef reading fill:#fff3c4,color:#1f2328,stroke:#b58900
   classDef planned fill:#ffe0c2,color:#1f2328,stroke:#d9480f
@@ -129,13 +129,13 @@ A gate is a printed number that the instrument must reproduce before anything is
 | P15 | KR-b point through this integrator with N = 1 | 1407.6015 | -0.0029 | 0.0005 | passed |
 | P15 | this integrator minus dessert.extended, Z2 singlet point (lambda at M_Pl) | SEED: definition | 0 | 1e-6 | passed |
 | P15 | this integrator minus dessert.extended, jump of 0.01 at 1e8 GeV (lambda at M_Pl) | SEED: definition | 0 | 1e-6 | passed |
-| P16 | EIG of an oracle minus the entropy of today's posterior (bits) | SEED: definition | 0 | 0.02 | passed |
-| P16 | EIG of an action with error 1e6 (bits) | SEED: definition | 0 | 0.02 | passed |
-| P17 | lambda(M_Pl) at the reference point of 1307.3536 | 1307.3536 | -0.0143 | 0.0001 | passed |
-| P17 | d lambda(M_Pl) / d M_t per GeV (eq. 61) | 1307.3536 | -0.0066 | 0.0007 | passed |
-| P17 | lambda(M_Pl) change for alpha_s + 0.0007 (eq. 61) | 1307.3536 | 0.0018 | 0.0002 | passed |
-| P17 | d lambda(M_Pl) / d M_h per GeV (eq. 61) | 1307.3536 | 0.0029 | 0.0003 | passed |
-| P17 | row A minus P7's D_obs (same seed, same code path) | SEED: definition | 0 | 1e-6 | passed |
-| P18 | lambda = 0 is found invariant across the window (1 = yes) | SEED: definition | 1 | 0 | passed |
-| P18 | root of lambda(1.22e19 GeV) = 0 on the grid at central inputs (GeV) | SEED: E1 | 170.97 | 0.03 | passed |
-| P18 | fake-universe hit rate minus coverage | SEED: definition | 0 | 0.03 | passed |
+| P21 | EIG of an oracle minus the entropy of today's posterior (bits) | SEED: definition | 0 | 0.02 | passed |
+| P21 | EIG of an action with error 1e6 (bits) | SEED: definition | 0 | 0.02 | passed |
+| P22 | lambda(M_Pl) at the reference point of 1307.3536 | 1307.3536 | -0.0143 | 0.0001 | passed |
+| P22 | d lambda(M_Pl) / d M_t per GeV (eq. 61) | 1307.3536 | -0.0066 | 0.0007 | passed |
+| P22 | lambda(M_Pl) change for alpha_s + 0.0007 (eq. 61) | 1307.3536 | 0.0018 | 0.0002 | passed |
+| P22 | d lambda(M_Pl) / d M_h per GeV (eq. 61) | 1307.3536 | 0.0029 | 0.0003 | passed |
+| P22 | row A minus P7's D_obs (same seed, same code path) | SEED: definition | 0 | 1e-6 | passed |
+| P23 | lambda = 0 is found invariant across the window (1 = yes) | SEED: definition | 1 | 0 | passed |
+| P23 | root of lambda(1.22e19 GeV) = 0 on the grid at central inputs (GeV) | SEED: E1 | 170.97 | 0.03 | passed |
+| P23 | fake-universe hit rate minus coverage | SEED: definition | 0 | 0.03 | passed |

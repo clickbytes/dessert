@@ -1,4 +1,4 @@
-# P18: review
+# P23: review
 
 1. **Most boring explanation.** λ is near zero in the window and the grammar has many small coefficients; every relation "λ equals minus a small positive number" holds at some top mass. That is exactly what the coverage shows.
 2. **Chosen after seeing data.** Nothing changed after the run. Choices made before it: the grammar (from `../big-unknown/PLAN.md`), the tolerance w = 0.27 GeV, the range 160 to 185 GeV. A smaller w would lower the coverage; the plan fixed w at the measured error so that a hit means "consistent with the measurement".

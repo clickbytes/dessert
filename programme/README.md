@@ -16,10 +16,10 @@ The programme adds no new kind of object. Every computation is a study with a fr
 0  data            every run: manifest (plan hash, commit, device) + raw output + results.json + one line in runs.jsonl
                    conclusions are recomputed by scripts from raw data, never typed
 1  phase 0         KNOWLEDGE.md: claims, differences from the brief, residuals                       done 2026-12-08
-2  phase 1         P16: witness matrix and expected information (EIG) of every next step             -> SEARCH-DESIGN.md
-3  phase 2         one study per item, in the order of P16
-   3.A  P17        the top-mass meter with the NNPDF 2026 pole mass (read in full), D and z again
-   3.B  P18        space A: point conditions among the five couplings, top mass hidden and predicted;
+2  phase 1         P21: witness matrix and expected information (EIG) of every next step             -> SEARCH-DESIGN.md
+3  phase 2         one study per item, in the order of P21
+   3.A  P22        the top-mass meter with the NNPDF 2026 pole mass (read in full), D and z again
+   3.B  P23        space A: point conditions among the five couplings, top mass hidden and predicted;
                    null from the coverage of all predictions; 16 processes
    3.C             residents: witness bounds to L3, direct searches, ledger v3
    3.D  P13        a target for the gauge meter (second witness for triplets and coloured scalars)

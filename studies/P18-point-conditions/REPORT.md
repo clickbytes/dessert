@@ -1,4 +1,4 @@
-# P18 report: no second condition can be read from a two-term grammar
+# P23 report: no second condition can be read from a two-term grammar
 
 Plan frozen at `050ef51d4219` and committed (14dd613) before the run; CPU float64, 16 processes for the search. All three gates pass: λ = 0 is found invariant; its root at 1.22 × 10¹⁹ GeV is 170.972 GeV against E1's 170.97 ± 0.03; the 1000 fake universes reproduce the coverage exactly. Converged: doubling the steps moved no prediction by more than 0.0005 GeV. Numbers are [computed] from `output.txt`; every invariant prediction is in `predictions.csv` (6715 rows).
 
