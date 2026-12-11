@@ -1,0 +1,73 @@
+From 831b1c2bcb4792ab9fb407a334189e830510e9c0 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pawe=C5=82=20Pot=C4=99pa?= <pawel.potepa@hotmail.com>
+Date: Wed, 9 Dec 2026 00:44:33 +0100
+Subject: [PATCH 08/13] Literature: 2607.09861 section 2.4 at L3 (S, T, U fit);
+ 1711.10391 appendix D not readable from the PDF text layer, stays L2
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ literature/1711.10391.md |  4 ++++
+ literature/2607.09861.md | 18 +++++++++++++++---
+ literature/INDEX.md      |  2 +-
+ 3 files changed, 20 insertions(+), 4 deletions(-)
+
+diff --git a/literature/1711.10391.md b/literature/1711.10391.md
+index f918291..efbad87 100644
+--- a/literature/1711.10391.md
++++ b/literature/1711.10391.md
+@@ -36,3 +36,7 @@ An agent read the arXiv HTML of v2 verbatim in windows: abstract, introduction,
+ - Table 1, caption verbatim: "New scalar bosons contributing to the dimension-six SMEFT at tree level." Its 19 entries agree with the list above. One of them is φ, the heavy second doublet; the Standard Model Higgs is ϕ and is not in the table.
+ - Table 7 (verbatim, operator level): the operator 𝒪_ϕ4 = (ϕ†ϕ)² appears in the rows of 𝒮, Ξ and Ξ₁ only among the scalars; the rows of φ, Θ₁ and Θ₃ list 𝒪_ϕ = (ϕ†ϕ)³ and not 𝒪_ϕ4; 𝒪_ϕD = (ϕ†D_μϕ)((D^μϕ)†ϕ) appears in the rows of Ξ and Ξ₁ and not in that of 𝒮. This confirms the classes T and L of P15 at the level of which operators each field generates; the coefficients (D.6, D.44) remain at the first reading.
+ - Eqs. D.1 and D.2 (verbatim): the light doublet is renormalised as ϕ → Z_ϕ^{-1/2} ϕ with Z_ϕ ≡ 1 − (γ_ℒ1)*(γ_ℒ1)/M² − …; this is the Z_φ of eq. D.8 above.
++
++## Third attempt, 2026-12-09: appendix D
++
++The arXiv HTML could not be read past the start of eq. D.3, and the PDF's text layer (pdftotext) drops the Greek symbols (κ, Ξ, λ), so eqs. D.42 to D.44 (the O_ϕ and O_ϕD coefficients) cannot be quoted. Read verbatim: table 7 again (Ξ generates O_ϕD, O_ϕ, O_ϕ□; Ξ₁ also O_ϕD; 𝒮₁ generates only O_ll at tree level). The note stays at L2 for appendix D; a reading needs the journal PDF with a proper text layer or the TeX source.
+diff --git a/literature/2607.09861.md b/literature/2607.09861.md
+index eed0694..4f51a9d 100644
+--- a/literature/2607.09861.md
++++ b/literature/2607.09861.md
+@@ -3,9 +3,9 @@ id = "2607.09861"
+ title = "The Higgs boson through the lens of electroweak precision data"
+ authors = "The Gfitter Group (Y. Fischer, J. Haller, A. Hoecker, R. Kogler, F. Labe, K. Mönig, D. Schwarz, J. Stelzer)"
+ year = 2026
+-level = "L2"
+-read_on = "2026-12-08"
+-reader = "agent, one section as returned by a web search (no page fetched)"
++level = "L3"
++read_on = "2026-12-09"
++reader = "agent, arXiv HTML: sections 2.1, 2.3, 2.4, 3.3 to 3.5 verbatim (2026-12-09); earlier one section from a web search"
+ url = "https://arxiv.org/abs/2607.09861"
+ used_in = ["P15"]
+ title_checked = true
+@@ -31,3 +31,15 @@ An agent read about 41 % of the arXiv HTML of v1 (10 July 2026) verbatim: header
+ 
+ - Fit inputs, verbatim: "M_H = 125.13 ± 0.11 GeV" (eq. 1), "m_t = 172.52 ± 0.33(exp) ± 0.50(amb) GeV" (eq. 5); the W mass is the "May 2026 update of the LHC-Tevatron M_W Working Group combination", M_W = 80.3625 ± 0.0077 GeV (eq. 3).
+ - The CDF II value "differs by almost 4σ" and "is not included".
++
++## Third reading, 2026-12-09: section 2.4 (oblique parameters)
++
++Read verbatim from the arXiv HTML by an agent: sections 2.1, 2.3, 2.4 and 3.3 to 3.5 (to eq. 25); the rest only in summary.
++
++- Reference point: "M_{H,ref}=125 GeV and m_{t,ref}=172.5 GeV".
++- Eq. 13: S = 0.03 ± 0.10, T = 0.05 ± 0.12, U = −0.03 ± 0.09; correlations "+0.92 between S and T, −0.67 between S and U, and −0.88 between T and U". The error convention is not stated beside eq. 13.
++- With U = 0: "S|_{U=0}=0.01 ± 0.07 and T|_{U=0}=0.02 ± 0.05, with a correlation of +0.94" (Fig. 6).
++- No ρ₀, Δρ or triplet vacuum value in the sections read verbatim; T is defined (footnote 3) through custodial-symmetry breaking.
++- W mass input eq. 3: 80.3625 ± 0.0077 GeV (LHC-Tevatron combination of May 2026, CDF excluded: "differs by almost 4σ"); full-fit M_W 80.3584 ± 0.0048 GeV (table 2), indirect 80.3558 ± 0.0061 GeV (eq. 8); indirect m_t = 173.6 ± 1.5 GeV (eq. 10).
++
++Use: the T window for the triplets Ξ and Ξ₁ (P15, P16) can now cite eq. 13 and the U = 0 fit at L3; the conversion from T to the triplet vacuum value is not in this paper.
+diff --git a/literature/INDEX.md b/literature/INDEX.md
+index d90ecc0..7e3510f 100644
+--- a/literature/INDEX.md
++++ b/literature/INDEX.md
+@@ -53,6 +53,6 @@ One note per paper. The level says how the paper was read; a gate may rest only
+ | [2504.00672](2504.00672.md) | ATLAS and CMS, 2025 | Highlights of the HL-LHC physics projections by ATLAS and CMS | L2 | P1 |
+ | [2505.02408](2505.02408.md) | Escudero and Hambye, 2025 | The Simplest Dark Matter Model at the Edge of Perturbativity | L3 | P4 |
+ | [2603.28865](2603.28865.md) | Richard D. Ball, Jaco ter Hoeve, Roy Stegeman, 2026 | A Determination of the Top Mass from a Global PDF Analysis | L3 | P16, P17 |
+-| [2607.09861](2607.09861.md) | The Gfitter Group (Y. Fischer, J. Haller, A. Hoecker, R. Kogler, F. Labe, K. Mönig, D. Schwarz, J. Stelzer), 2026 | The Higgs boson through the lens of electroweak precision data | L2 | P15 |
++| [2607.09861](2607.09861.md) | The Gfitter Group (Y. Fischer, J. Haller, A. Hoecker, R. Kogler, F. Labe, K. Mönig, D. Schwarz, J. Stelzer), 2026 | The Higgs boson through the lens of electroweak precision data | L3 | P15 |
+ | [pdg-2026-neutrino](pdg-2026-neutrino.md) | Particle Data Group (F. Takahashi et al.), 2026 | Review of Particle Physics 2026: lepton summary table (neutrino mixing) and review 14 | L3 | P5 |
+ | [pdg-2026-top-alphas](pdg-2026-top-alphas.md) | Particle Data Group (F. Takahashi et al.), 2026 | Review of Particle Physics 2026: t-quark mass listing and the QCD review (alpha_s) | L3 | P7 |
+-- 
+2.55.0.windows.5
+

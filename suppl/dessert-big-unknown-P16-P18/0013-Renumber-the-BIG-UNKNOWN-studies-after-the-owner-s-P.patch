@@ -1,0 +1,527 @@
+From 483d74c38e9974794bd3c5a07f824d6439d0e983 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pawe=C5=82=20Pot=C4=99pa?= <pawel.potepa@hotmail.com>
+Date: Wed, 9 Dec 2026 01:01:57 +0100
+Subject: [PATCH 13/13] Renumber the BIG UNKNOWN studies after the owner's P16
+ to P20: P16 -> P21, P17 -> P22, P18 -> P23 (ids and references; folders,
+ frozen plans and run records keep the old number)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ OWNER.md                                | 10 +++---
+ STATUS.md                               | 44 ++++++++++++-------------
+ literature/1711.10391.md                |  2 +-
+ literature/2603.28865.md                |  4 +--
+ literature/2607.09861.md                |  2 +-
+ literature/INDEX.md                     |  2 +-
+ programme/KNOWLEDGE.md                  | 14 ++++----
+ programme/README.md                     |  8 ++---
+ programme/SEARCH-DESIGN.md              | 18 +++++-----
+ studies/P14-decoders/REVIEW.md          |  2 +-
+ studies/P15-residents/REVIEW.md         |  2 +-
+ studies/P16-witness-matrix/README.md    |  4 ++-
+ studies/P16-witness-matrix/REPORT.md    | 10 +++---
+ studies/P16-witness-matrix/REVIEW.md    |  2 +-
+ studies/P16-witness-matrix/study.toml   |  4 +--
+ studies/P17-meter-c/README.md           |  4 ++-
+ studies/P17-meter-c/REPORT.md           |  4 +--
+ studies/P17-meter-c/REVIEW.md           |  2 +-
+ studies/P17-meter-c/study.toml          |  4 +--
+ studies/P18-point-conditions/README.md  |  4 ++-
+ studies/P18-point-conditions/REPORT.md  |  2 +-
+ studies/P18-point-conditions/REVIEW.md  |  2 +-
+ studies/P18-point-conditions/study.toml |  4 +--
+ 23 files changed, 80 insertions(+), 74 deletions(-)
+
+diff --git a/OWNER.md b/OWNER.md
+index 9f48c6b..8c45ac3 100644
+--- a/OWNER.md
++++ b/OWNER.md
+@@ -124,23 +124,23 @@ P14 left one live suspect: a new boson that appears early enough. The published
+ 
+ **Next step:** Closed. Raise 1711.10391 and the electroweak-fit note to L3; read the direct searches for the class T scalars; ledger version 3 (a new study); P13's target as a second meter for triplets and coloured scalars.
+ 
+-## P16: Which next measurement or calculation separates the hypotheses about the gap most, per unit of cost?
++## P21: Which next measurement or calculation separates the hypotheses about the gap most, per unit of cost?
+ 
+ **State:** closed (done).
+ 
+ Eight explanations of the top-mass gap are on a closed list: nothing missing, a biased read-out, gravity, and five kinds of new scalar particle. Each predicts something different for other measurements (the W mass, the Higgs couplings, an axion signal, gravitational waves from inflation) or nothing beyond the top mass. This study writes those predictions in one table and computes, in bits, how much each possible next step would tell us. It orders the work; it does not say which explanation is true.
+ 
+-**Next step:** Closed. The order of work it sets is in programme/SEARCH-DESIGN.md: after the cross-section top mass (P17), calculations that create new meters (P13, space A in P18, gravitational waves).
++**Next step:** Closed. The order of work it sets is in programme/SEARCH-DESIGN.md: after the cross-section top mass (P22), calculations that create new meters (P13, space A in P23, gravitational waves).
+ 
+-## P17: Does the gap survive when the top mass is read from cross sections, without the Monte Carlo mass?
++## P22: Does the gap survive when the top mass is read from cross sections, without the Monte Carlo mass?
+ 
+ **State:** closed (done).
+ 
+ Until now the gap rested on one way of measuring the top mass, the one that leans on computer simulations of collisions. A 2026 analysis reads the top mass from how often top pairs are produced at each energy, without those direct measurements, and finds it slightly heavier. On the meter the gap grows: about four standard errors instead of three and a half. So the gap is not a quirk of the simulations. It does depend on the strength of the strong force used in the running: with the value that same analysis prefers, the gap shrinks to about two standard errors.
+ 
+-**Next step:** Closed. Next: the joint m_t and alpha_s of 2603.28865 if it is published; a combination of A and C that models their shared events; P18 (is there any condition beyond lambda = 0).
++**Next step:** Closed. Next: the joint m_t and alpha_s of 2603.28865 if it is published; a combination of A and C that models their shared events; P23 (is there any condition beyond lambda = 0).
+ 
+-## P18: Is there a condition among the couplings near the Planck scale other than lambda = 0, one that predicts the top mass?
++## P23: Is there a condition among the couplings near the Planck scale other than lambda = 0, one that predicts the top mass?
+ 
+ **State:** closed (done).
+ 
+diff --git a/STATUS.md b/STATUS.md
+index 1b42148..9f815d6 100644
+--- a/STATUS.md
++++ b/STATUS.md
+@@ -21,9 +21,9 @@ Every study, its state and its gates. Source of truth: `studies/*/study.toml`. R
+ | P13 | [Is the running of the gauge couplings a second meter of the desert?](studies/P13-gauge-meter/README.md) | **closed** | P2, P3 | 2 of 2 | 2026-12-09 |
+ | P14 | [Which decoder hides the 1.6 GeV between the critical and the measured top mass?](studies/P14-decoders/README.md) | **closed** | P7, P13 | 1 of 1 | 2026-12-08 |
+ | P15 | [Which scalar particles can supply the push the top mass points to, suddenly or gradually, and what would betray each of them?](studies/P15-residents/README.md) | **closed** | P2, P3, P4, P14 | 4 of 4 | 2026-12-08 |
+-| P16 | [Which next measurement or calculation separates the hypotheses about the gap most, per unit of cost?](studies/P16-witness-matrix/README.md) | **closed** | P7, P14, P15 | 2 of 2 | 2026-12-08 |
+-| P17 | [Does the gap survive when the top mass is read from cross sections, without the Monte Carlo mass?](studies/P17-meter-c/README.md) | **closed** | P7 | 5 of 5 | 2026-12-08 |
+-| P18 | [Is there a condition among the couplings near the Planck scale other than lambda = 0, one that predicts the top mass?](studies/P18-point-conditions/README.md) | **closed** | P7, P16 | 3 of 3 | 2026-12-08 |
++| P21 | [Which next measurement or calculation separates the hypotheses about the gap most, per unit of cost?](studies/P16-witness-matrix/README.md) | **closed** | P7, P14, P15 | 2 of 2 | 2026-12-08 |
++| P22 | [Does the gap survive when the top mass is read from cross sections, without the Monte Carlo mass?](studies/P17-meter-c/README.md) | **closed** | P7 | 5 of 5 | 2026-12-08 |
++| P23 | [Is there a condition among the couplings near the Planck scale other than lambda = 0, one that predicts the top mass?](studies/P18-point-conditions/README.md) | **closed** | P7, P21 | 3 of 3 | 2026-12-08 |
+ 
+ States: **idea**: a question, not yet read; **reading**: the literature is being read; **planned**: the plan is frozen; nothing run; **validated**: the instrument passed its gates; **run**: run; report and review to write; **closed**: done.
+ 
+@@ -46,9 +46,9 @@ flowchart LR
+   P13["P13 gauge-meter<br/>closed"]:::closed
+   P14["P14 decoders<br/>closed"]:::closed
+   P15["P15 residents<br/>closed"]:::closed
+-  P16["P16 witness matrix<br/>closed"]:::closed
+-  P17["P17 meter C<br/>closed"]:::closed
+-  P18["P18 point conditions<br/>closed"]:::closed
++  P21["P21 witness matrix<br/>closed"]:::closed
++  P22["P22 meter C<br/>closed"]:::closed
++  P23["P23 point conditions<br/>closed"]:::closed
+   P2 --> P3
+   P3 --> P4
+   P3 --> P5
+@@ -74,12 +74,12 @@ flowchart LR
+   P3 --> P15
+   P4 --> P15
+   P14 --> P15
+-  P7 --> P16
+-  P14 --> P16
+-  P15 --> P16
+-  P7 --> P17
+-  P7 --> P18
+-  P16 --> P18
++  P7 --> P21
++  P14 --> P21
++  P15 --> P21
++  P7 --> P22
++  P7 --> P23
++  P21 --> P23
+   classDef idea fill:#ffffff,color:#1f2328,stroke:#8c959f,stroke-dasharray:4 3
+   classDef reading fill:#fff3c4,color:#1f2328,stroke:#b58900
+   classDef planned fill:#ffe0c2,color:#1f2328,stroke:#d9480f
+@@ -129,13 +129,13 @@ A gate is a printed number that the instrument must reproduce before anything is
+ | P15 | KR-b point through this integrator with N = 1 | 1407.6015 | -0.0029 | 0.0005 | passed |
+ | P15 | this integrator minus dessert.extended, Z2 singlet point (lambda at M_Pl) | SEED: definition | 0 | 1e-6 | passed |
+ | P15 | this integrator minus dessert.extended, jump of 0.01 at 1e8 GeV (lambda at M_Pl) | SEED: definition | 0 | 1e-6 | passed |
+-| P16 | EIG of an oracle minus the entropy of today's posterior (bits) | SEED: definition | 0 | 0.02 | passed |
+-| P16 | EIG of an action with error 1e6 (bits) | SEED: definition | 0 | 0.02 | passed |
+-| P17 | lambda(M_Pl) at the reference point of 1307.3536 | 1307.3536 | -0.0143 | 0.0001 | passed |
+-| P17 | d lambda(M_Pl) / d M_t per GeV (eq. 61) | 1307.3536 | -0.0066 | 0.0007 | passed |
+-| P17 | lambda(M_Pl) change for alpha_s + 0.0007 (eq. 61) | 1307.3536 | 0.0018 | 0.0002 | passed |
+-| P17 | d lambda(M_Pl) / d M_h per GeV (eq. 61) | 1307.3536 | 0.0029 | 0.0003 | passed |
+-| P17 | row A minus P7's D_obs (same seed, same code path) | SEED: definition | 0 | 1e-6 | passed |
+-| P18 | lambda = 0 is found invariant across the window (1 = yes) | SEED: definition | 1 | 0 | passed |
+-| P18 | root of lambda(1.22e19 GeV) = 0 on the grid at central inputs (GeV) | SEED: E1 | 170.97 | 0.03 | passed |
+-| P18 | fake-universe hit rate minus coverage | SEED: definition | 0 | 0.03 | passed |
++| P21 | EIG of an oracle minus the entropy of today's posterior (bits) | SEED: definition | 0 | 0.02 | passed |
++| P21 | EIG of an action with error 1e6 (bits) | SEED: definition | 0 | 0.02 | passed |
++| P22 | lambda(M_Pl) at the reference point of 1307.3536 | 1307.3536 | -0.0143 | 0.0001 | passed |
++| P22 | d lambda(M_Pl) / d M_t per GeV (eq. 61) | 1307.3536 | -0.0066 | 0.0007 | passed |
++| P22 | lambda(M_Pl) change for alpha_s + 0.0007 (eq. 61) | 1307.3536 | 0.0018 | 0.0002 | passed |
++| P22 | d lambda(M_Pl) / d M_h per GeV (eq. 61) | 1307.3536 | 0.0029 | 0.0003 | passed |
++| P22 | row A minus P7's D_obs (same seed, same code path) | SEED: definition | 0 | 1e-6 | passed |
++| P23 | lambda = 0 is found invariant across the window (1 = yes) | SEED: definition | 1 | 0 | passed |
++| P23 | root of lambda(1.22e19 GeV) = 0 on the grid at central inputs (GeV) | SEED: E1 | 170.97 | 0.03 | passed |
++| P23 | fake-universe hit rate minus coverage | SEED: definition | 0 | 0.03 | passed |
+diff --git a/literature/1711.10391.md b/literature/1711.10391.md
+index 9078253..74d1e3d 100644
+--- a/literature/1711.10391.md
++++ b/literature/1711.10391.md
+@@ -48,4 +48,4 @@ Read from the arXiv source of v2 (`BSM_EFT_Dict.tex`, e-print of 8 Aug 2018), ve
+ - Lagrangian (section 2, eq. for −L_S): "(\kappa_{\Xi})_r \phi^\dagger \Xi^a_r \sigma^a \phi" for Ξ ~ (1,3)₀, and "(\kappa_{\Xi_1})_r \Xi_{1r}^{a\dagger} (\tilde{\phi}^\dagger \sigma^a \phi) + h.c." for Ξ₁ ~ (1,3)₁; for 𝒮: "(\kappa_{\mathcal{S}})_r \mathcal{S}_r \phi^\dagger \phi".
+ - Appendix D.4.1, the equation for C_ϕD (the equation is unlabelled in the source; its printed number was not checked): "Z_\phi^{2}~C_{\phi D} = - \frac{2 (\kappa_{\Xi})_{r}(\kappa_{\Xi})_{r}}{M_{\Xi_r}^{4}} + \frac{4 (\kappa_{\Xi_1})^*_{r}(\kappa_{\Xi_1})_{r}}{M_{\Xi_{1r}}^{4}} - …" (the rest are vector terms).
+ 
+-Use: **the two triplets push C_ϕD, and so T, in opposite directions** (with T ∝ −C_ϕD in the Warsaw basis; that conversion is not in this paper). The real triplet gives −2κ_Ξ²/M⁴ and the complex one +4|κ_Ξ₁|²/M⁴. A measured sign of T is therefore a witness that tells Ξ from Ξ₁, which P16 treated as one class. With appendix D.4.1 read for these terms, the note is L3 for the scalar C_ϕD.
++Use: **the two triplets push C_ϕD, and so T, in opposite directions** (with T ∝ −C_ϕD in the Warsaw basis; that conversion is not in this paper). The real triplet gives −2κ_Ξ²/M⁴ and the complex one +4|κ_Ξ₁|²/M⁴. A measured sign of T is therefore a witness that tells Ξ from Ξ₁, which P21 treated as one class. With appendix D.4.1 read for these terms, the note is L3 for the scalar C_ϕD.
+diff --git a/literature/2603.28865.md b/literature/2603.28865.md
+index 462a233..3b9cc77 100644
+--- a/literature/2603.28865.md
++++ b/literature/2603.28865.md
+@@ -7,7 +7,7 @@ level = "L3"
+ read_on = "2026-12-08"
+ reader = "agent, arXiv HTML of v3, whole body, tables 3.1 and 4.1 to 4.6 and appendix A (bibliography tail not read)"
+ url = "https://arxiv.org/abs/2603.28865"
+-used_in = ["P16", "P17"]
++used_in = ["P21", "P22"]
+ title_checked = true
+ +++
+ 
+@@ -29,4 +29,4 @@ How much was read: the full text of version 3 in HTML (dated 21 July 2026 in the
+ 
+ ## What this means for the meter
+ 
+-The value is a pole mass from cross sections, independent of the Monte Carlo template mass. Its spread across theory settings (171.95 to 172.81 GeV for one distribution, a range of 0.86 GeV) is about three times its quoted error, and the largest single step (+0.58 GeV) is the toponium correction. Study P17 uses the headline value and the NNLO value as two rows.
++The value is a pole mass from cross sections, independent of the Monte Carlo template mass. Its spread across theory settings (171.95 to 172.81 GeV for one distribution, a range of 0.86 GeV) is about three times its quoted error, and the largest single step (+0.58 GeV) is the toponium correction. Study P22 uses the headline value and the NNLO value as two rows.
+diff --git a/literature/2607.09861.md b/literature/2607.09861.md
+index 4f51a9d..0d240ff 100644
+--- a/literature/2607.09861.md
++++ b/literature/2607.09861.md
+@@ -42,4 +42,4 @@ Read verbatim from the arXiv HTML by an agent: sections 2.1, 2.3, 2.4 and 3.3 to
+ - No ρ₀, Δρ or triplet vacuum value in the sections read verbatim; T is defined (footnote 3) through custodial-symmetry breaking.
+ - W mass input eq. 3: 80.3625 ± 0.0077 GeV (LHC-Tevatron combination of May 2026, CDF excluded: "differs by almost 4σ"); full-fit M_W 80.3584 ± 0.0048 GeV (table 2), indirect 80.3558 ± 0.0061 GeV (eq. 8); indirect m_t = 173.6 ± 1.5 GeV (eq. 10).
+ 
+-Use: the T window for the triplets Ξ and Ξ₁ (P15, P16) can now cite eq. 13 and the U = 0 fit at L3; the conversion from T to the triplet vacuum value is not in this paper.
++Use: the T window for the triplets Ξ and Ξ₁ (P15, P21) can now cite eq. 13 and the U = 0 fit at L3; the conversion from T to the triplet vacuum value is not in this paper.
+diff --git a/literature/INDEX.md b/literature/INDEX.md
+index 52e15e2..2521cbd 100644
+--- a/literature/INDEX.md
++++ b/literature/INDEX.md
+@@ -54,7 +54,7 @@ One note per paper. The level says how the paper was read; a gate may rest only
+ | [2503.14738](2503.14738.md) | DESI Collaboration, 2025 | DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints | L1 | P5 |
+ | [2504.00672](2504.00672.md) | ATLAS and CMS, 2025 | Highlights of the HL-LHC physics projections by ATLAS and CMS | L2 | P1 |
+ | [2505.02408](2505.02408.md) | Escudero and Hambye, 2025 | The Simplest Dark Matter Model at the Edge of Perturbativity | L3 | P4 |
+-| [2603.28865](2603.28865.md) | Richard D. Ball, Jaco ter Hoeve, Roy Stegeman, 2026 | A Determination of the Top Mass from a Global PDF Analysis | L3 | P16, P17 |
++| [2603.28865](2603.28865.md) | Richard D. Ball, Jaco ter Hoeve, Roy Stegeman, 2026 | A Determination of the Top Mass from a Global PDF Analysis | L3 | P21, P22 |
+ | [2607.09861](2607.09861.md) | The Gfitter Group (Y. Fischer, J. Haller, A. Hoecker, R. Kogler, F. Labe, K. Mönig, D. Schwarz, J. Stelzer), 2026 | The Higgs boson through the lens of electroweak precision data | L3 | P15 |
+ | [pdg-2026-neutrino](pdg-2026-neutrino.md) | Particle Data Group (F. Takahashi et al.), 2026 | Review of Particle Physics 2026: lepton summary table (neutrino mixing) and review 14 | L3 | P5 |
+ | [pdg-2026-top-alphas](pdg-2026-top-alphas.md) | Particle Data Group (F. Takahashi et al.), 2026 | Review of Particle Physics 2026: t-quark mass listing and the QCD review (alpha_s) | L3 | P7 |
+diff --git a/programme/KNOWLEDGE.md b/programme/KNOWLEDGE.md
+index d40cb24..03c2249 100644
+--- a/programme/KNOWLEDGE.md
++++ b/programme/KNOWLEDGE.md
+@@ -41,8 +41,8 @@ Status: **established** (computed with gates passed, or read at L3 or better), *
+ | K2.2 | pole from cross sections; MS-bar from cross sections (PDG 2024) | 172.4 ± 0.7; 162.5 +2.1 −1.5 GeV | P14 report S1 | cited in P14 | partial |
+ | K2.3 | pole-mass ambiguity | ≈ 0.11 GeV renormalon + ≈ 0.3 GeV higher orders | 1605.03609 via P14 S1 | not noted in `literature/` | partial |
+ | K2.4 | the read-out can explain at most ≈ 0.5 GeV of the 1.8 GeV | | P14 S1 | file + cited | partial |
+-| K2.5 | pole mass from differential tt̄ cross sections, no direct mass as input (Ball, ter Hoeve, Stegeman; not the NNPDF collaboration) | 172.81 ± 0.26 GeV (NNLO: 172.31 ± 0.25; settings span 171.95 to 172.81) | `literature/2603.28865.md` | L3 | established as a number; on the meter D = +0.0118 ± 0.0030, z 3.96 (P17) |
+-| K2.6 | with the α_s of the same fit (0.1204) the meter reads z 2.2 | | P17 | file | established; α_s is now the lever |
++| K2.5 | pole mass from differential tt̄ cross sections, no direct mass as input (Ball, ter Hoeve, Stegeman; not the NNPDF collaboration) | 172.81 ± 0.26 GeV (NNLO: 172.31 ± 0.25; settings span 171.95 to 172.81) | `literature/2603.28865.md` | L3 | established as a number; on the meter D = +0.0118 ± 0.0030, z 3.96 (P22) |
++| K2.6 | with the α_s of the same fit (0.1204) the meter reads z 2.2 | | P22 | file | established; α_s is now the lever |
+ 
+ ## K3. Decoders (P14)
+ 
+@@ -86,16 +86,16 @@ Status: **established** (computed with gates passed, or read at L3 or better), *
+ | K5.6 | P12: GAMBIT's singlet effect to 1.5 %; scale of the minimum 2.6 × off (gate failed) | | P12 report | established (with failed gate) |
+ | K5.7 | P13: under asymptotic safety (1803.04027, critical trajectory) the gauge couplings at M_Pl fix M_t = 182.25 ± 0.56 GeV, 15σ above the measurement; charged residents shift it by 0.3 to 4.3 GeV, the singlet by 0 | the meter exists but its model misses by more than any resident moves it | P13 | open (needs a computed gravitational sector) |
+ | K5.11 | gravitational waves from the axion-string network: Ω_GW ∝ η⁴, detectable for η ≳ 10¹⁴ GeV (1910.04781, 1912.02569); SMASH's f_A of 3 × 10¹⁰ to 1.2 × 10¹¹ GeV (1610.01639) lies three orders below, about 10⁻¹² in amplitude (arithmetic from the η⁴ scaling); detectable only with a non-standard early era (1912.02569, ref. 25, not read) | no gravitational-wave witness for H1 above 10 TeV in standard cosmology | 1910.04781, 1912.02569 | closed by citation |
+-| K5.10 | the two triplets enter C_ϕD with opposite signs: −2κ_Ξ²/M⁴ (real Ξ) and +4κ_Ξ₁*κ_Ξ₁/M⁴ (complex Ξ₁) (1711.10391, appendix D.4.1, TeX source) | the sign of T is a witness that separates Ξ from Ξ₁, which P16 lumped together | 1711.10391 | open (a T-sign witness for a future EIG run) |
+-| K5.9 | α_s as the lever of the gap: P17 row C gives D = 0.01183 at α_s 0.1180 and 0.00560 at 0.1204; linear extrapolation puts D = 0 at α_s ≈ 0.1226 (arithmetic, not run), 5σ above the PDG 2025 average 0.1180 ± 0.0009 (`pdg-2026-top-alphas`, eq. 9.25) and 6σ above FLAG 2024's 0.1183 ± 0.0007 (eq. 9.23) | α_s cannot close the gap within today's averages; NNPDF's own 0.1204 halves it | P17, pdg-2026-top-alphas | closed by arithmetic |
+-| K5.8 | two-term relations among the five couplings near M_Pl, top mass hidden: 822 distinct invariant predictions cover 160 to 185 GeV completely; 475 hits at 172.60, none informative | coverage 1.0; best −4.6 bits after trials | P18 | killed (as evidence for a second condition) |
++| K5.10 | the two triplets enter C_ϕD with opposite signs: −2κ_Ξ²/M⁴ (real Ξ) and +4κ_Ξ₁*κ_Ξ₁/M⁴ (complex Ξ₁) (1711.10391, appendix D.4.1, TeX source) | the sign of T is a witness that separates Ξ from Ξ₁, which P21 lumped together | 1711.10391 | open (a T-sign witness for a future EIG run) |
++| K5.9 | α_s as the lever of the gap: P22 row C gives D = 0.01183 at α_s 0.1180 and 0.00560 at 0.1204; linear extrapolation puts D = 0 at α_s ≈ 0.1226 (arithmetic, not run), 5σ above the PDG 2025 average 0.1180 ± 0.0009 (`pdg-2026-top-alphas`, eq. 9.25) and 6σ above FLAG 2024's 0.1183 ± 0.0007 (eq. 9.23) | α_s cannot close the gap within today's averages; NNPDF's own 0.1204 halves it | P22, pdg-2026-top-alphas | closed by arithmetic |
++| K5.8 | two-term relations among the five couplings near M_Pl, top mass hidden: 822 distinct invariant predictions cover 160 to 185 GeV completely; 475 hits at 172.60, none informative | coverage 1.0; best −4.6 bits after trials | P23 | killed (as evidence for a second condition) |
+ 
+ ## K6. Rows of the brief not in reach
+ 
+ | id | brief section | claim | status |
+ |---|---|---|---|
+ | K6.1 | 4.5 | inverse ceremony: Jacobian singular values 38.2 … 0.32; bridge battery (only Gatto–Sartori–Tonin survives); flavour scan 630 relations, 2 hits, 0.66 expected | not checked (`inverse-ceremony/` not in reach) |
+-| K6.2 | 4.6 | tension and bits per top-mass read-out (6.3 bits from NNPDF) | not checked (`H0-czy-mamy-wszystko` not in reach); P17 recomputes: 9.3 bits for row C with P7's error budget, 4.6 with the settings spread; P16 with E1's full budget gives ≈ 2.6 bits |
++| K6.2 | 4.6 | tension and bits per top-mass read-out (6.3 bits from NNPDF) | not checked (`H0-czy-mamy-wszystko` not in reach); P22 recomputes: 9.3 bits for row C with P7's error budget, 4.6 with the settings spread; P21 with E1's full budget gives ≈ 2.6 bits |
+ | K6.3 | 4.3, 4.4 | THEORY-OF-OBJECTIVITY and HRCM readings | not used (outside this repository; decision 0016) |
+ 
+ ## Differences between the brief (section 4) and the files
+@@ -103,7 +103,7 @@ Status: **established** (computed with gates passed, or read at L3 or better), *
+ 1. **SEED F1 + F2 "M_t 174.3, M_h 132.0 GeV (iteration 134)"** (brief §2) is not found in SEED `docs/foundation.md` by a search for either number. Not used until located.
+ 2. **P14's tangency figures** (170.78 GeV, depth 0.0109) are on SEED's iteration-134 map at 172.57 GeV; the brief states them beside P15's (row A, 0.0108) correctly, and both are kept apart here (K1.10, K1.11).
+ 3. **Window of Ξ**: the brief rounds 1.54 TeV to 1.5 TeV and Ξ₁'s 1.45 TeV to 1.4 TeV; the files are used.
+-4. **The positive control of `../big-unknown/PLAN.md`** (λ = 0 must be a 2σ hit at the measured point across the window) cannot pass with today's inputs: the measured point sits 3.5σ from λ(M_Pl) = 0 (K1.2). This is a flaw of that plan, not a finding about λ; study P18 states space A with the top mass hidden instead.
++4. **The positive control of `../big-unknown/PLAN.md`** (λ = 0 must be a 2σ hit at the measured point across the window) cannot pass with today's inputs: the measured point sits 3.5σ from λ(M_Pl) = 0 (K1.2). This is a flaw of that plan, not a finding about λ; study P23 states space A with the top mass hidden instead.
+ 5. **"NNPDF 2026, 172.80 ± 0.26, abstract only"** (brief §2, §4.6): the paper (read in full, L3) is by three authors using the public NNPDF framework, and its value is 172.81 ± 0.26 GeV.
+ 6. Nothing else in section 4 contradicts a file read here.
+ 
+diff --git a/programme/README.md b/programme/README.md
+index 9eff9fe..8473fa0 100644
+--- a/programme/README.md
++++ b/programme/README.md
+@@ -16,10 +16,10 @@ The programme adds no new kind of object. Every computation is a study with a fr
+ 0  data            every run: manifest (plan hash, commit, device) + raw output + results.json + one line in runs.jsonl
+                    conclusions are recomputed by scripts from raw data, never typed
+ 1  phase 0         KNOWLEDGE.md: claims, differences from the brief, residuals                       done 2026-12-08
+-2  phase 1         P16: witness matrix and expected information (EIG) of every next step             -> SEARCH-DESIGN.md
+-3  phase 2         one study per item, in the order of P16
+-   3.A  P17        the top-mass meter with the NNPDF 2026 pole mass (read in full), D and z again
+-   3.B  P18        space A: point conditions among the five couplings, top mass hidden and predicted;
++2  phase 1         P21: witness matrix and expected information (EIG) of every next step             -> SEARCH-DESIGN.md
++3  phase 2         one study per item, in the order of P21
++   3.A  P22        the top-mass meter with the NNPDF 2026 pole mass (read in full), D and z again
++   3.B  P23        space A: point conditions among the five couplings, top mass hidden and predicted;
+                    null from the coverage of all predictions; 16 processes
+    3.C             residents: witness bounds to L3, direct searches, ledger v3
+    3.D  P13        a target for the gauge meter (second witness for triplets and coloured scalars)
+diff --git a/programme/SEARCH-DESIGN.md b/programme/SEARCH-DESIGN.md
+index e23e9d4..84e0a50 100644
+--- a/programme/SEARCH-DESIGN.md
++++ b/programme/SEARCH-DESIGN.md
+@@ -1,6 +1,6 @@
+ # Search design (phase 1)
+ 
+-The design is the frozen plan of study P16 ([`studies/P16-witness-matrix/PLAN.md`](../studies/P16-witness-matrix/PLAN.md)): the closed list of hypotheses with their priors, the meters, today's data, the actions with their costs. This page summarises it and, after P16's run, carries the order of work that follows from it.
++The design is the frozen plan of study P21 ([`studies/P16-witness-matrix/PLAN.md`](../studies/P16-witness-matrix/PLAN.md)): the closed list of hypotheses with their priors, the meters, today's data, the actions with their costs. This page summarises it and, after P21's run, carries the order of work that follows from it.
+ 
+ ## The closed list
+ 
+@@ -11,9 +11,9 @@ The design is the frozen plan of study P16 ([`studies/P16-witness-matrix/PLAN.md
+ | H3 | gravity with ξ ~ 10⁸ | P14 S3.1: the only gravitational way | gravity at the Planck end (P14: 170.78 to 170.95 GeV for any onset) |
+ | H1 | 𝒮, Ξ, Ξ₁ (class T), any portal scalar (class L), SMASH | P15, P10 | fermions (wrong sign, P3, P5); scalars above the instability scale (tangency, P14); the stable dark-matter singlet (P4); septuplets near 1 TeV and nonets below 10¹⁰ GeV (Landau pole, P15) |
+ 
+-## What P16 found (2026-12-08)
++## What P21 found (2026-12-08)
+ 
+-- On today's data every hypothesis that supplies D earns the same ≈ 2.6 bits against H0; the suppliers cannot be told apart (P16, section 1).
++- On today's data every hypothesis that supplies D earns the same ≈ 2.6 bits against H0; the suppliers cannot be told apart (P21, section 1).
+ - With a log-uniform mass, a class T resident most likely sits near 10⁷ GeV, where the Higgs couplings and the W mass do not see it (EIG ≤ 0.03 bits).
+ - Only the top mass (≈ 0.4 to 0.6 bits) and SMASH's two signals (r 0.39, axion 0.27 bits) carry information.
+ 
+@@ -21,11 +21,11 @@ The design is the frozen plan of study P16 ([`studies/P16-witness-matrix/PLAN.md
+ 
+ | # | item | why here | state |
+ |---|---|---|---|
+-| 1 | read the cross-section pole mass (2603.28865) | the affordable step with the most bits (0.38, hours) | done: P17, z = 3.96, the gap does not depend on the Monte Carlo mass |
+-| 2 | space A: is there any condition beyond λ = 0? | P16 §4: the next work must create meters; a second condition would be a meter of its own | done: P18, coverage 1.0, 475 hits all uninformative (best −4.6 bits after trials); three terms not run |
++| 1 | read the cross-section pole mass (2603.28865) | the affordable step with the most bits (0.38, hours) | done: P22, z = 3.96, the gap does not depend on the Monte Carlo mass |
++| 2 | space A: is there any condition beyond λ = 0? | P21 §4: the next work must create meters; a second condition would be a meter of its own | done: P23, coverage 1.0, 475 hits all uninformative (best −4.6 bits after trials); three terms not run |
+ | 3 | P13: a target for the gauge meter | the only computed witness for H1-L, triplets and coloured scalars | done: P13, asymptotic safety gives 182.25 GeV (15σ above the measurement); charged residents move it 0.3 to 4.3 GeV, none closes the gap |
+ | 4 | gravitational-wave witnesses (a Peccei–Quinn transition near 10¹⁰ GeV, axion strings) | the only possible witness for H1 above 10 TeV other than SMASH's | closed by citation (K5.11): axion strings at f_A ~ 10¹¹ GeV are about 10⁻¹² too weak (detectable from η ≳ 10¹⁴ GeV); the PQ transition itself has no gravitational-wave statement in the sources read |
+-| 5 | α_s: the joint m_t–α_s posterior | P17: α_s now moves the meter more than the top mass | waits for a publication |
++| 5 | α_s: the joint m_t–α_s posterior | P22: α_s now moves the meter more than the top mass | waits for a publication |
+ | — | external, years: r to ± 0.001, haloscopes 50 to 200 µeV, further cross-section pole masses | 0.27 to 0.39 bits each | outside the programme |
+ | — | external, decades: a threshold scan (with α_s) | the largest single step, 0.57 bits | outside the programme |
+ 
+@@ -35,7 +35,7 @@ End conditions are unchanged (brief, section 1): (a) ≥ 10 bits from two indepe
+ 
+ Every item the programme can do alone is done (1 to 4); item 5 waits for a publication. No meter reached 10 bits and nothing was sealed, so end condition (a) is not met. End condition (b) is: the closed list (H0 to H3) is exhausted on today's data, and the measurements that would decide it are listed above (a threshold scan with α_s, 0.57 bits; further cross-section pole masses; r to ± 0.001; haloscopes at 50 to 200 µeV; the sign of T for Ξ against Ξ₁, K5.10). What the programme established:
+ 
+-- the gap is real and does not depend on the Monte Carlo mass (P17, z 3.96), and α_s would have to be about 0.1226 to close it (K5.9);
+-- no second condition can be read from short formulas near M_Pl (P18, coverage 1.0);
++- the gap is real and does not depend on the Monte Carlo mass (P22, z 3.96), and α_s would have to be about 0.1226 to close it (K5.9);
++- no second condition can be read from short formulas near M_Pl (P23, coverage 1.0);
+ - the only second meter with a mechanism, asymptotic safety, misses the top by 9.6 GeV and sees residents only at the GeV level (P13);
+-- the residents cannot be told apart on today's data (P16); the sign of T can separate the two triplets (K5.10); gravitational waves cannot witness a Peccei–Quinn resident at 10¹¹ GeV (K5.11).
++- the residents cannot be told apart on today's data (P21); the sign of T can separate the two triplets (K5.10); gravitational waves cannot witness a Peccei–Quinn resident at 10¹¹ GeV (K5.11).
+diff --git a/studies/P14-decoders/REVIEW.md b/studies/P14-decoders/REVIEW.md
+index 02da086..4e9752c 100644
+--- a/studies/P14-decoders/REVIEW.md
++++ b/studies/P14-decoders/REVIEW.md
+@@ -2,7 +2,7 @@
+ 
+ Written 2026-12-08 by the assistant, after the run and before closing (programme BIG UNKNOWN, decision 0016).
+ 
+-1. **Most boring explanation.** The top mass is about 1.6 GeV lower than its Monte Carlo value. P17 has since tested this: a pole mass from cross sections with no Monte Carlo mass as input reads 172.81 ± 0.26 GeV, higher, so the boring explanation now needs the cross-section theory to be short as well (its NNLO value is 172.31).
++1. **Most boring explanation.** The top mass is about 1.6 GeV lower than its Monte Carlo value. P22 has since tested this: a pole mass from cross sections with no Monte Carlo mass as input reads 172.81 ± 0.26 GeV, higher, so the boring explanation now needs the cross-section theory to be short as well (its NNLO value is 172.31).
+ 2. **Chosen after seeing data.** The plan was frozen before the run. After it: the noise test's step distribution (±0.004) and the 30 thresholds per history were fixed in the plan but on no source; the ×1.6 specificity gain depends on them. The additive step model of S2.1 is a choice; P15 showed it is 35 % off at 1 TeV.
+ 3. **Closest published work.** Eichhorn and Held (1707.01107, abstract) for gravity; Buttazzo et al. (1307.3536) and 1408.0292 for stability; Shaposhnikov and Wetterich (2009) for the Higgs mass. What is added: the five suspects side by side with kill criteria fixed in advance, and the tangency form.
+ 4. **Input that changes the conclusion.** The top mass: at 171.0 GeV nothing needs explaining. α_s at its error moves the critical mass by 0.36 GeV and does not close the gap.
+diff --git a/studies/P15-residents/REVIEW.md b/studies/P15-residents/REVIEW.md
+index 15f7630..51fa581 100644
+--- a/studies/P15-residents/REVIEW.md
++++ b/studies/P15-residents/REVIEW.md
+@@ -2,7 +2,7 @@
+ 
+ Written 2026-12-08 by the assistant, after the run and before closing (programme BIG UNKNOWN, decision 0016). A rerun on 2026-12-08 (commit d7e52e2) reproduced every number of `results.json` to a relative 3 × 10⁻¹⁴.
+ 
+-1. **Most boring explanation.** None of the three class T scalars exists and the gap is in the top mass. P15 cannot tell: it computes what each resident would need, not whether it is there. P16 shows that, at typical masses, no witness in reach separates them.
++1. **Most boring explanation.** None of the three class T scalars exists and the gap is in the top mass. P15 cannot tell: it computes what each resident would need, not whether it is there. P21 shows that, at typical masses, no witness in reach separates them.
+ 2. **Chosen after seeing data.** Nothing in the plan changed after the run. Choices made in the plan on known numbers: portal quartics of the triplets set to zero (the variant shows a 17 % effect at 1 TeV for Ξ), the gauge-neutral proxy for class L, the witness bounds as single numbers from L2 notes.
+ 3. **Closest published work.** 1711.10391 (the catalogue, L2); the threshold mechanism (1203.0237, 1203.0156); type II seesaw stability papers (not read). What is added: every class T scalar put on the tangency meter with its witness, and class L as a curve of N λ_p² against mass.
+ 4. **Input that changes the conclusion.** The witness bounds: |sin θ| < 0.216 and T from one excerpt each (L2). A bound twice as strong moves each lower edge by a factor √2 (𝒮) or 2^¼ (triplets); no window closes.
+diff --git a/studies/P16-witness-matrix/README.md b/studies/P16-witness-matrix/README.md
+index 94a6551..bcf9546 100644
+--- a/studies/P16-witness-matrix/README.md
++++ b/studies/P16-witness-matrix/README.md
+@@ -1,4 +1,4 @@
+-# P16: which next step separates the hypotheses most?
++# P21: which next step separates the hypotheses most?
+ 
+ ## Question
+ 
+@@ -19,3 +19,5 @@ Two identities of the estimator: an oracle gains exactly the entropy of the labe
+ ## What it will not decide
+ 
+ Which hypothesis is true. The numbers depend on the stated priors and future errors.
++
++**Renumbered 2026-12-09** (owner's decision of 2026-12-08 to renumber after the owner's P16 to P20): this study was P16 when its plan was frozen and run. The folder name and the frozen PLAN.md keep the old number; `results.json` and `programme/runs.jsonl` record it as it was. Everywhere else it is P21.
+diff --git a/studies/P16-witness-matrix/REPORT.md b/studies/P16-witness-matrix/REPORT.md
+index 3ed094c..efdc943 100644
+--- a/studies/P16-witness-matrix/REPORT.md
++++ b/studies/P16-witness-matrix/REPORT.md
+@@ -1,6 +1,6 @@
+-# P16 report: the witness matrix, and which next step separates the hypotheses most
++# P21 report: the witness matrix, and which next step separates the hypotheses most
+ 
+-Plan frozen at `664e7c6bdb05` and committed (18ef622) before the run; CPU float64, 16 processes, 23 minutes. Both gates pass (oracle minus entropy −0.0006 bits; an uninformative action −5 × 10⁻¹⁰ bits). Every EIG agrees between two seeds within 0.01 bits (criterion 0.03). Numbers are [computed] from `output.txt`; they are conditional on the priors and future errors fixed in the plan, which are scenarios. (`results.json` names commit 466a6f6 as the code commit: P17's plan was committed while this run was in progress; it touched no file of P16.)
++Plan frozen at `664e7c6bdb05` and committed (18ef622) before the run; CPU float64, 16 processes, 23 minutes. Both gates pass (oracle minus entropy −0.0006 bits; an uninformative action −5 × 10⁻¹⁰ bits). Every EIG agrees between two seeds within 0.01 bits (criterion 0.03). Numbers are [computed] from `output.txt`; they are conditional on the priors and future errors fixed in the plan, which are scenarios. (`results.json` names commit 466a6f6 as the code commit: P22's plan was committed while this run was in progress; it touched no file of P21.)
+ 
+ ## 1. Today's posterior (data: the Monte Carlo mass, the cross-section pole mass of PDG 2024, |sin θ|, T)
+ 
+@@ -11,7 +11,7 @@ Plan frozen at `664e7c6bdb05` and committed (18ef622) before the run; CPU float6
+ | H3 gravity, ξ ~ 10⁸ | 0.25 | 0.387 | +2.58 bits |
+ | H1 (five members, 0.05 each) | 0.25 | 0.077 to 0.079 each, 0.389 together | +2.56 to +2.61 bits |
+ 
+-Entropy of the label today: 2.64 bits. Every hypothesis that supplies D earns the same 2.6 bits: **on today's data the residents and gravity cannot be told apart**. That is the rank-one statement of the brief, now in numbers. The 2.6 bits are below the 6.7 of P7's row A by P17's measure because this study carries E1's full budget on the critical mass (0.48 GeV, including 0.3 GeV non-perturbative) and the 0.5 GeV interpretation term on the Monte Carlo mass.
++Entropy of the label today: 2.64 bits. Every hypothesis that supplies D earns the same 2.6 bits: **on today's data the residents and gravity cannot be told apart**. That is the rank-one statement of the brief, now in numbers. The 2.6 bits are below the 6.7 of P7's row A by P22's measure because this study carries E1's full budget on the critical mass (0.48 GeV, including 0.3 GeV non-perturbative) and the 0.5 GeV interpretation term on the Monte Carlo mass.
+ 
+ ## 2. The witness matrix (today-weighted median, 16 to 84 %)
+ 
+@@ -43,8 +43,8 @@ With the mass of a class T resident log-uniform up to the instability scale, its
+ 
+ ## 4. Decision (plan, section 7)
+ 
+-- **The affordable step with the most information is A**, reading the cross-section pole mass in full: it costs hours and gives 0.38 bits, within 0.01 bit of the best measurement of the coming years (r). It was done as P17.
+-- No single step, even the threshold scan, gives more than 0.6 bits about the label: the top mass separates "something supplies D" from "nothing does", and nothing in reach separates the suppliers except SMASH's r and axion. **The programme's own work after A must create new meters** (plan, section 7): the gauge meter (P13), gravitational-wave witnesses, and the test of whether a condition beyond λ = 0 exists at all (space A, P18).
++- **The affordable step with the most information is A**, reading the cross-section pole mass in full: it costs hours and gives 0.38 bits, within 0.01 bit of the best measurement of the coming years (r). It was done as P22.
++- No single step, even the threshold scan, gives more than 0.6 bits about the label: the top mass separates "something supplies D" from "nothing does", and nothing in reach separates the suppliers except SMASH's r and axion. **The programme's own work after A must create new meters** (plan, section 7): the gauge meter (P13), gravitational-wave witnesses, and the test of whether a condition beyond λ = 0 exists at all (space A, P23).
+ - The precision electroweak and Higgs-coupling programmes, as modelled here, are worth almost nothing for this question (≤ 0.03 bits), because a resident that fills D is most likely far above their reach.
+ 
+ ## 5. What this does not show
+diff --git a/studies/P16-witness-matrix/REVIEW.md b/studies/P16-witness-matrix/REVIEW.md
+index 93dcf26..a0ee8b6 100644
+--- a/studies/P16-witness-matrix/REVIEW.md
++++ b/studies/P16-witness-matrix/REVIEW.md
+@@ -1,4 +1,4 @@
+-# P16: review
++# P21: review
+ 
+ 1. **Most boring explanation.** The ranking follows from the structure, not from the Monte Carlo: only the top mass and SMASH's two signals depend on the hypothesis at typical masses, so only they carry bits. The numbers add the sizes.
+ 2. **Chosen after seeing data.** Nothing; the plan was frozen before the run. Choices made before it on known numbers: the log-uniform mass prior (a prior uniform in M would put most residents near the instability scale and make the witnesses even weaker; one uniform in log M from 1 TeV but capped at 10 TeV would make C and D informative), the 0.8 detection probability for the axion, the r range of SMASH.
+diff --git a/studies/P16-witness-matrix/study.toml b/studies/P16-witness-matrix/study.toml
+index d03deb9..f670370 100644
+--- a/studies/P16-witness-matrix/study.toml
++++ b/studies/P16-witness-matrix/study.toml
+@@ -1,10 +1,10 @@
+-id = "P16"
++id = "P21"
+ title = "Which next measurement or calculation separates the hypotheses about the gap most, per unit of cost?"
+ short = "witness matrix"
+ status = "closed"
+ question = "Given today's data, which next step (a reading, a calculation or a measurement) gives the most information about which hypothesis explains the gap between the critical and the measured top mass?"
+ plain = "Eight explanations of the top-mass gap are on a closed list: nothing missing, a biased read-out, gravity, and five kinds of new scalar particle. Each predicts something different for other measurements (the W mass, the Higgs couplings, an axion signal, gravitational waves from inflation) or nothing beyond the top mass. This study writes those predictions in one table and computes, in bits, how much each possible next step would tell us. It orders the work; it does not say which explanation is true."
+-next = "Closed. The order of work it sets is in programme/SEARCH-DESIGN.md: after the cross-section top mass (P17), calculations that create new meters (P13, space A in P18, gravitational waves)."
++next = "Closed. The order of work it sets is in programme/SEARCH-DESIGN.md: after the cross-section top mass (P22), calculations that create new meters (P13, space A in P23, gravitational waves)."
+ depends = ["P7", "P14", "P15"]
+ 
+ [plan]
+diff --git a/studies/P17-meter-c/README.md b/studies/P17-meter-c/README.md
+index b9cedcd..ea87c40 100644
+--- a/studies/P17-meter-c/README.md
++++ b/studies/P17-meter-c/README.md
+@@ -1,4 +1,4 @@
+-# P17: does the gap survive without the Monte Carlo mass?
++# P22: does the gap survive without the Monte Carlo mass?
+ 
+ ## Question
+ 
+@@ -19,3 +19,5 @@ P7's four gates (1307.3536) and a control: row A reproduces P7's D_obs.
+ ## What it will not decide
+ 
+ Whether λ(M_Pl) = 0; what fills D; the correlation between the two determinations through shared LHC data.
++
++**Renumbered 2026-12-09** (owner's decision of 2026-12-08 to renumber after the owner's P16 to P20): this study was P17 when its plan was frozen and run. The folder name and the frozen PLAN.md keep the old number; `results.json` and `programme/runs.jsonl` record it as it was. Everywhere else it is P22.
+diff --git a/studies/P17-meter-c/REPORT.md b/studies/P17-meter-c/REPORT.md
+index 6745b21..e247a54 100644
+--- a/studies/P17-meter-c/REPORT.md
++++ b/studies/P17-meter-c/REPORT.md
+@@ -1,4 +1,4 @@
+-# P17 report: the gap without the Monte Carlo mass
++# P22 report: the gap without the Monte Carlo mass
+ 
+ Plan frozen at `1d3595f321b7` and committed (466a6f6) before the run; CPU float64, P7's instrument and seed. All five gates pass (P7's four, unchanged values; row A reproduces P7's D_obs exactly). Every row converged (800 against 1600 steps). Numbers are [computed] from `output.txt`; the top masses are [cited, L3] from `literature/2603.28865.md`.
+ 
+@@ -21,7 +21,7 @@ The four-loop term in y_t lowers every D by 0.0012, as in P7.
+ 
+ ## 3. Reading
+ 
+-- **No row reaches 10 bits.** The highest, AC, gives 9.8 bits, under the bar and under an assumption (independence of A and C) that overstates it: both rest on the same LHC tt̄ events. These bits also omit E1's non-perturbative 0.3 GeV and treat λ(M_Pl) = 0 as exact; P16, which carries the full budget, gives about 2.6 bits for the same kind of data. No claim is made (decision 0016).
++- **No row reaches 10 bits.** The highest, AC, gives 9.8 bits, under the bar and under an assumption (independence of A and C) that overstates it: both rest on the same LHC tt̄ events. These bits also omit E1's non-perturbative 0.3 GeV and treat λ(M_Pl) = 0 as exact; P21, which carries the full budget, gives about 2.6 bits for the same kind of data. No claim is made (decision 0016).
+ - **α_s is now the lever.** With the world average (0.1180) row C reads z = 4.0; with the α_s that the same paper fits at NNLO (0.1204) it reads z = 2.2 and 1.3 bits. Taking a top mass from a fit and α_s from elsewhere mixes inputs; the paper's α_s for its headline setting is not given. An α_s of 0.1204 is 2.7σ above the world average.
+ - The spread of the paper's own settings (0.86 GeV for one distribution) is three times its quoted error; with it (C″) the reading falls back to z = 2.9.
+ 
+diff --git a/studies/P17-meter-c/REVIEW.md b/studies/P17-meter-c/REVIEW.md
+index 1ba67d6..45adbc8 100644
+--- a/studies/P17-meter-c/REVIEW.md
++++ b/studies/P17-meter-c/REVIEW.md
+@@ -1,4 +1,4 @@
+-# P17: review
++# P22: review
+ 
+ 1. **Most boring explanation.** The cross-section pole mass and the Monte Carlo mass agree (172.81 and 172.60), so the gap is the same gap seen twice; the critical mass (E1, 170.97) is what both disagree with. If the cross-section theory is short by its toponium step, C′ (172.31) is the value and z = 2.9.
+ 2. **Chosen after seeing data.** Nothing changed after the run. Before it, on known numbers: the headline value as primary (the paper's choice), the 0.43 GeV spread of C″ (half the m_tt̄ row's range), the α_s variant.
+diff --git a/studies/P17-meter-c/study.toml b/studies/P17-meter-c/study.toml
+index 24c54a9..bcecc02 100644
+--- a/studies/P17-meter-c/study.toml
++++ b/studies/P17-meter-c/study.toml
+@@ -1,10 +1,10 @@
+-id = "P17"
++id = "P22"
+ title = "Does the gap survive when the top mass is read from cross sections, without the Monte Carlo mass?"
+ short = "meter C"
+ status = "closed"
+ question = "Does the meter D stay positive when the top pole mass is taken from a global fit of differential cross sections that uses no direct mass measurement (arXiv 2603.28865)?"
+ plain = "Until now the gap rested on one way of measuring the top mass, the one that leans on computer simulations of collisions. A 2026 analysis reads the top mass from how often top pairs are produced at each energy, without those direct measurements, and finds it slightly heavier. On the meter the gap grows: about four standard errors instead of three and a half. So the gap is not a quirk of the simulations. It does depend on the strength of the strong force used in the running: with the value that same analysis prefers, the gap shrinks to about two standard errors."
+-next = "Closed. Next: the joint m_t and alpha_s of 2603.28865 if it is published; a combination of A and C that models their shared events; P18 (is there any condition beyond lambda = 0)."
++next = "Closed. Next: the joint m_t and alpha_s of 2603.28865 if it is published; a combination of A and C that models their shared events; P23 (is there any condition beyond lambda = 0)."
+ depends = ["P7"]
+ 
+ [plan]
+diff --git a/studies/P18-point-conditions/README.md b/studies/P18-point-conditions/README.md
+index 5a9cada..0e46b00 100644
+--- a/studies/P18-point-conditions/README.md
++++ b/studies/P18-point-conditions/README.md
+@@ -1,4 +1,4 @@
+-# P18: is there a condition near the Planck scale other than λ = 0?
++# P23: is there a condition near the Planck scale other than λ = 0?
+ 
+ ## Question
+ 
+@@ -19,3 +19,5 @@ The Standard Model engine (three loops) on a grid of hidden top masses; 44,480 r
+ ## What it will not decide
+ 
+ Relations among masses and mixings (space B); relations with three or more terms; whether a relation has a mechanism.
++
++**Renumbered 2026-12-09** (owner's decision of 2026-12-08 to renumber after the owner's P16 to P20): this study was P18 when its plan was frozen and run. The folder name and the frozen PLAN.md keep the old number; `results.json` and `programme/runs.jsonl` record it as it was. Everywhere else it is P23.
+diff --git a/studies/P18-point-conditions/REPORT.md b/studies/P18-point-conditions/REPORT.md
+index 46d2898..342ee7d 100644
+--- a/studies/P18-point-conditions/REPORT.md
++++ b/studies/P18-point-conditions/REPORT.md
+@@ -1,4 +1,4 @@
+-# P18 report: no second condition can be read from a two-term grammar
++# P23 report: no second condition can be read from a two-term grammar
+ 
+ Plan frozen at `050ef51d4219` and committed (14dd613) before the run; CPU float64, 16 processes for the search. All three gates pass: λ = 0 is found invariant; its root at 1.22 × 10¹⁹ GeV is 170.972 GeV against E1's 170.97 ± 0.03; the 1000 fake universes reproduce the coverage exactly. Converged: doubling the steps moved no prediction by more than 0.0005 GeV. Numbers are [computed] from `output.txt`; every invariant prediction is in `predictions.csv` (6715 rows).
+ 
+diff --git a/studies/P18-point-conditions/REVIEW.md b/studies/P18-point-conditions/REVIEW.md
+index ca981cb..a52e015 100644
+--- a/studies/P18-point-conditions/REVIEW.md
++++ b/studies/P18-point-conditions/REVIEW.md
+@@ -1,4 +1,4 @@
+-# P18: review
++# P23: review
+ 
+ 1. **Most boring explanation.** λ is near zero in the window and the grammar has many small coefficients; every relation "λ equals minus a small positive number" holds at some top mass. That is exactly what the coverage shows.
+ 2. **Chosen after seeing data.** Nothing changed after the run. Choices made before it: the grammar (from `../big-unknown/PLAN.md`), the tolerance w = 0.27 GeV, the range 160 to 185 GeV. A smaller w would lower the coverage; the plan fixed w at the measured error so that a hit means "consistent with the measurement".
+diff --git a/studies/P18-point-conditions/study.toml b/studies/P18-point-conditions/study.toml
+index 270f350..29d34c2 100644
+--- a/studies/P18-point-conditions/study.toml
++++ b/studies/P18-point-conditions/study.toml
+@@ -1,11 +1,11 @@
+-id = "P18"
++id = "P23"
+ title = "Is there a condition among the couplings near the Planck scale other than lambda = 0, one that predicts the top mass?"
+ short = "point conditions"
+ status = "closed"
+ question = "Does a two-term relation among the five Standard Model couplings, from a fixed grammar, hold across 1e17 to 1.22e19 GeV for one top mass, and is that the measured top mass more often than the grammar's coverage allows by chance?"
+ plain = "We tried every short formula linking the strengths of the forces near the highest energy, 44,480 of them, with the top-quark mass hidden. Hundreds of formulas land on the measured top mass, and they look like discoveries. But together they predict every top mass from 160 to 185 GeV: a random top mass would have been hit just as often. So a hit means nothing, and the only condition that stands is the original one, that the Higgs self-coupling vanishes. Searching longer formulas would only make this worse."
+ next = "Closed. Space A at two terms is closed and three terms are not run (coverage 1.0). A relation search can count only with a principle that picks the relation in advance, or with a top mass known to about 0.05 GeV."
+-depends = ["P7", "P16"]
++depends = ["P7", "P21"]
+ 
+ [plan]
+ sha256 = "050ef51d4219dce528366c3c6f99e7dd92f43a64cc32d3018c59f28a373d0790"
+-- 
+2.55.0.windows.5
+

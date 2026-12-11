@@ -1,0 +1,44 @@
+From 67f51f89eb63c340f3f8c76b432dc6abe64b25e5 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pawe=C5=82=20Pot=C4=99pa?= <pawel.potepa@hotmail.com>
+Date: Wed, 9 Dec 2026 14:01:25 +0100
+Subject: [PATCH] qcd.py: cite Marquard et al.'s equation by its source label;
+ pole_mass docstring describes the exact four-loop term and its difference
+ from E14
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/dessert/critical.py | 4 +++-
+ src/dessert/qcd.py      | 2 +-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/src/dessert/critical.py b/src/dessert/critical.py
+index 907e3e8..d1bd22c 100644
+--- a/src/dessert/critical.py
++++ b/src/dessert/critical.py
+@@ -36,7 +36,9 @@ def dyt4(M, a3):
+ def pole_mass(Mh, a3, MW, dlam=0.0, dyt=0.0, four=False, lo=165.0, hi=180.0, it=40, device="auto"):
+     """The pole mass at which lambda(M_Pl) = 0, by bisection (a larger M_t lowers lambda(M_Pl)). Vectorised.
+ 
+-    four=True adds the four-loop QCD term to the y_t matching (the chain of SEED iteration 164)."""
++    four=True adds the four-loop QCD term dyt4 to the y_t matching: since 2026-12-09 the exact term at mu = M_t
++    (Marquard et al., -859.96 (alpha_s/pi)^4 times the tree value); SEED iteration 164 and row E14 used the
++    earlier expansion around the MS-bar mass, 0.024 GeV lower in the critical mass."""
+     Mh, a3, MW, dlam, dyt = np.broadcast_arrays(*(np.atleast_1d(np.asarray(v, dtype=float)) for v in (Mh, a3, MW, dlam, dyt)))
+     lo = np.full(Mh.shape, lo); hi = np.full(Mh.shape, hi)
+     for _ in range(it):
+diff --git a/src/dessert/qcd.py b/src/dessert/qcd.py
+index 1647fe4..9377d4c 100644
+--- a/src/dessert/qcd.py
++++ b/src/dessert/qcd.py
+@@ -4,7 +4,7 @@ Ported from SEED, experiments/2026-12-07-iter164/short_distance.py (see PROVENAN
+ - alpha6: alpha_s at mu from alpha_s^(5)(M_Z), four-loop beta function with n_f = 5, taken as continuous at mu
+   (the two-loop decoupling term, (11/72)(alpha_s/pi)^2, moves alpha_s by about 2e-5 and is neglected).
+ - to_msbar: solves M = m (1 + sum_k c_k a^k), a = alpha_s^(6)(m), with the coefficients of Marquard, Smirnov,
+-  Smirnov and Steinhauser, arXiv 1502.01030, eq. 14.
++  Smirnov and Steinhauser, arXiv 1502.01030, the equation labelled eq::mt (source lines 459 to 471).
+ """
+ from __future__ import annotations
+ 
+-- 
+2.55.0.windows.5
+

@@ -1,0 +1,366 @@
+From 466a6f6452dd1bf842f095639c94d50ae74869c6 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pawe=C5=82=20Pot=C4=99pa?= <pawel.potepa@hotmail.com>
+Date: Tue, 8 Dec 2026 23:08:17 +0100
+Subject: [PATCH 02/13] P17: freeze the plan (the meter with the cross-section
+ pole mass of 2603.28865, read at L3), before any run
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ OWNER.md                       |   8 +++
+ STATUS.md                      |   8 +++
+ literature/2603.28865.md       |  32 ++++++++++
+ literature/INDEX.md            |   1 +
+ studies/P17-meter-c/PLAN.md    |  40 +++++++++++++
+ studies/P17-meter-c/README.md  |  21 +++++++
+ studies/P17-meter-c/run.py     | 104 +++++++++++++++++++++++++++++++++
+ studies/P17-meter-c/study.toml |  48 +++++++++++++++
+ 8 files changed, 262 insertions(+)
+ create mode 100644 literature/2603.28865.md
+ create mode 100644 studies/P17-meter-c/PLAN.md
+ create mode 100644 studies/P17-meter-c/README.md
+ create mode 100644 studies/P17-meter-c/run.py
+ create mode 100644 studies/P17-meter-c/study.toml
+
+diff --git a/OWNER.md b/OWNER.md
+index 6e9ed8e..feebdf7 100644
+--- a/OWNER.md
++++ b/OWNER.md
+@@ -131,3 +131,11 @@ P14 left one live suspect: a new boson that appears early enough. The published
+ Eight explanations of the top-mass gap are on a closed list: nothing missing, a biased read-out, gravity, and five kinds of new scalar particle. Each predicts something different for other measurements (the W mass, the Higgs couplings, an axion signal, gravitational waves from inflation) or nothing beyond the top mass. This study writes those predictions in one table and computes, in bits, how much each possible next step would tell us. It orders the work; it does not say which explanation is true.
+ 
+ **Next step:** Run, then write the report and SEARCH-DESIGN.md from it.
++
++## P17: Does the gap survive when the top mass is read from cross sections, without the Monte Carlo mass?
++
++**State:** planned (the plan is frozen; nothing run).
++
++Until now the gap rested on one way of measuring the top mass, the one that leans on computer simulations of collisions. A 2026 analysis reads the top mass from how often top pairs are produced at each energy, without using those direct measurements. This study puts that mass on the meter: if the gap stays, it is not a quirk of how the top mass was defined in the simulations.
++
++**Next step:** Run, then write the report.
+diff --git a/STATUS.md b/STATUS.md
+index d983aa3..35d9f61 100644
+--- a/STATUS.md
++++ b/STATUS.md
+@@ -22,6 +22,7 @@ Every study, its state and its gates. Source of truth: `studies/*/study.toml`. R
+ | P14 | [Which decoder hides the 1.6 GeV between the critical and the measured top mass?](studies/P14-decoders/README.md) | **run** | P7, P13 | 1 of 1 | 2026-12-08 |
+ | P15 | [Which scalar particles can supply the push the top mass points to, suddenly or gradually, and what would betray each of them?](studies/P15-residents/README.md) | **run** | P2, P3, P4, P14 | 4 of 4 | 2026-12-08 |
+ | P16 | [Which next measurement or calculation separates the hypotheses about the gap most, per unit of cost?](studies/P16-witness-matrix/README.md) | **planned** | P7, P14, P15 | 0 of 2 | 2026-12-08 |
++| P17 | [Does the gap survive when the top mass is read from cross sections, without the Monte Carlo mass?](studies/P17-meter-c/README.md) | **planned** | P7 | 0 of 5 | 2026-12-08 |
+ 
+ States: **idea**: a question, not yet read; **reading**: the literature is being read; **planned**: the plan is frozen; nothing run; **validated**: the instrument passed its gates; **run**: run; report and review to write; **closed**: done.
+ 
+@@ -45,6 +46,7 @@ flowchart LR
+   P14["P14 decoders<br/>run"]:::run
+   P15["P15 residents<br/>run"]:::run
+   P16["P16 witness matrix<br/>planned"]:::planned
++  P17["P17 meter C<br/>planned"]:::planned
+   P2 --> P3
+   P3 --> P4
+   P3 --> P5
+@@ -73,6 +75,7 @@ flowchart LR
+   P7 --> P16
+   P14 --> P16
+   P15 --> P16
++  P7 --> P17
+   classDef idea fill:#ffffff,color:#1f2328,stroke:#8c959f,stroke-dasharray:4 3
+   classDef reading fill:#fff3c4,color:#1f2328,stroke:#b58900
+   classDef planned fill:#ffe0c2,color:#1f2328,stroke:#d9480f
+@@ -122,3 +125,8 @@ A gate is a printed number that the instrument must reproduce before anything is
+ | P15 | this integrator minus dessert.extended, jump of 0.01 at 1e8 GeV (lambda at M_Pl) | SEED: definition | 0 | 1e-6 | passed |
+ | P16 | EIG of an oracle minus the entropy of today's posterior (bits) | SEED: definition | 0 | 0.02 | open |
+ | P16 | EIG of an action with error 1e6 (bits) | SEED: definition | 0 | 0.02 | open |
++| P17 | lambda(M_Pl) at the reference point of 1307.3536 | 1307.3536 | -0.0143 | 0.0001 | open |
++| P17 | d lambda(M_Pl) / d M_t per GeV (eq. 61) | 1307.3536 | -0.0066 | 0.0007 | open |
++| P17 | lambda(M_Pl) change for alpha_s + 0.0007 (eq. 61) | 1307.3536 | 0.0018 | 0.0002 | open |
++| P17 | d lambda(M_Pl) / d M_h per GeV (eq. 61) | 1307.3536 | 0.0029 | 0.0003 | open |
++| P17 | row A minus P7's D_obs (same seed, same code path) | SEED: definition | 0 | 1e-6 | open |
+diff --git a/literature/2603.28865.md b/literature/2603.28865.md
+new file mode 100644
+index 0000000..462a233
+--- /dev/null
++++ b/literature/2603.28865.md
+@@ -0,0 +1,32 @@
+++++
++id = "2603.28865"
++title = "A Determination of the Top Mass from a Global PDF Analysis"
++authors = "Richard D. Ball, Jaco ter Hoeve, Roy Stegeman"
++year = 2026
++level = "L3"
++read_on = "2026-12-08"
++reader = "agent, arXiv HTML of v3, whole body, tables 3.1 and 4.1 to 4.6 and appendix A (bibliography tail not read)"
++url = "https://arxiv.org/abs/2603.28865"
++used_in = ["P16", "P17"]
++title_checked = true
+++++
++
++# arXiv 2603.28865: A Determination of the Top Mass from a Global PDF Analysis
++
++How much was read: the full text of version 3 in HTML (dated 21 July 2026 in the header, 24 August 2026 in the title block). Quotes are verbatim and short; longer passages are summarised. The brief of the programme called this "NNPDF 2026, 172.80 ± 0.26, abstract only"; the paper is by three authors using the public NNPDF framework, not by the collaboration, and the value is 172.81.
++
++## Content used
++
++- Headline (abstract): "We find mt=172.81±0.26 GeV at approximate N3LO QCD including NLO QED, EW and toponium corrections." The scheme is the pole mass, "in the on-shell scheme" (section 3.2).
++- At NNLO with missing-higher-order uncertainties (sections 4.2, 5): "mt=172.31±0.25 GeV at NNLO with MHOUs" (ATLAS + CMS, m_tt̄ distribution).
++- Table 4.4 (68 % CL, GeV), the m_tt̄ row across settings: NNLO 172.31 ± 0.25; aN3LO 171.99 ± 0.24; aN3LO ⊗ NLO QED 171.95 ± 0.25; + EW 172.23 ± 0.24; + EW + toponium **172.81 ± 0.26**; + FLAG α_s 172.83 ± 0.27. Other observables give higher values (p_T^t 173.77 ± 0.64, y_t 173.61 ± 0.86, y_tt̄ 175.60 ± 0.84 in the last-but-one column).
++- The hard cross section is NNLO in every column; "aN3LO" refers to the evolution of the parton densities (section 3.2). The toponium correction carries "a fully correlated 50% uncertainty to the toponium k-factor" (section 3.3).
++- Inputs: differential tt̄ cross sections of ATLAS (8 and 13 TeV) and CMS (13 TeV) only; total cross sections are left out ("since these are not independent"). **No direct (template) top-mass measurement is an input**; they appear only in the comparison (section 4.4). The prior on m_t is centred at 172.5 GeV with a width of 2.5 GeV.
++- α_s is fitted at the same time; in the NNLO m_tt̄ fit α_s(m_Z) = 0.12041 ± 0.00068 with ρ(m_t, α_s) = −0.072 (table 4.1). The α_s of the headline setting is not given.
++- The uncertainty ±0.26 is one total; no breakdown into experiment, PDF, α_s and scale is given.
++- Comparison (section 4.4): "very consistent with the direct measurements"; MSHT's combined "mt=173.0±0.6 GeV" is "fully compatible"; the value is "around 4σ higher than the one from ABMPtt", reason "unclear".
++- Vacuum stability is named only as motivation in the introduction; the Planck scale is not discussed.
++
++## What this means for the meter
++
++The value is a pole mass from cross sections, independent of the Monte Carlo template mass. Its spread across theory settings (171.95 to 172.81 GeV for one distribution, a range of 0.86 GeV) is about three times its quoted error, and the largest single step (+0.58 GeV) is the toponium correction. Study P17 uses the headline value and the NNLO value as two rows.
+diff --git a/literature/INDEX.md b/literature/INDEX.md
+index 8e7a431..3aff315 100644
+--- a/literature/INDEX.md
++++ b/literature/INDEX.md
+@@ -50,6 +50,7 @@ One note per paper. The level says how the paper was read; a gate may rest only
+ | [2503.14738](2503.14738.md) | DESI Collaboration, 2025 | DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints | L1 | P5 |
+ | [2504.00672](2504.00672.md) | ATLAS and CMS, 2025 | Highlights of the HL-LHC physics projections by ATLAS and CMS | L2 | P1 |
+ | [2505.02408](2505.02408.md) | Escudero and Hambye, 2025 | The Simplest Dark Matter Model at the Edge of Perturbativity | L3 | P4 |
++| [2603.28865](2603.28865.md) | Richard D. Ball, Jaco ter Hoeve, Roy Stegeman, 2026 | A Determination of the Top Mass from a Global PDF Analysis | L3 | P16, P17 |
+ | [2607.09861](2607.09861.md) | not read (title and one section seen in a search result), 2026 | The Higgs boson through the lens of electroweak precision data | L2 | P15 |
+ | [pdg-2026-neutrino](pdg-2026-neutrino.md) | Particle Data Group (F. Takahashi et al.), 2026 | Review of Particle Physics 2026: lepton summary table (neutrino mixing) and review 14 | L3 | P5 |
+ | [pdg-2026-top-alphas](pdg-2026-top-alphas.md) | Particle Data Group (F. Takahashi et al.), 2026 | Review of Particle Physics 2026: t-quark mass listing and the QCD review (alpha_s) | L3 | P7 |
+diff --git a/studies/P17-meter-c/PLAN.md b/studies/P17-meter-c/PLAN.md
+new file mode 100644
+index 0000000..2d89794
+--- /dev/null
++++ b/studies/P17-meter-c/PLAN.md
+@@ -0,0 +1,40 @@
++# P17 plan: the meter read with a pole mass that does not use the Monte Carlo mass
++
++Written 2026-12-08, before any run of this study, after reading arXiv 2603.28865 in full (note `literature/2603.28865.md`, L3). Programme BIG UNKNOWN, item 3.A (decision 0016). The instrument and its gates are those of P7, unchanged.
++
++## 1. Why
++
++P7 found D = +0.0105 ± 0.0030 (3.5σ) from the Monte Carlo mass taken as the pole mass, and said that the reading "rests entirely on how the top mass is defined". 2603.28865 determines the pole mass from differential tt̄ cross sections with no direct mass measurement as input. It is the first precise reading of the meter that does not pass through the Monte Carlo mass.
++
++## 2. Rows
++
++| row | top pole mass | source |
++|---|---|---|
++| C | 172.81 ± 0.26 GeV | 2603.28865, abstract and table 4.4 (aN3LO evolution, NLO QED, EW, toponium) |
++| C′ | 172.31 ± 0.25 GeV | the same paper at NNLO with missing-higher-order uncertainties (sections 4.2, 5) |
++| C″ | 172.81 ± 0.46 GeV | row C with the spread of the paper's own settings added: half the range 171.95 to 172.81 GeV of table 4.4 (m_tt̄ row), 0.43 GeV, in quadrature; **a choice**, stated before the run |
++| A | 172.60 ± 0.27 GeV | P7 row A, repeated with the same seed as a control |
++| AC | inverse-variance mean of A and C, 172.70 ± 0.19 GeV (arithmetic) | treats the two as independent: C has no direct mass as input; the shared data (LHC tt̄ events) are not modelled |
++
++Common inputs, matching, running, draws (20,000, seed 7), theory errors and the four-loop variant: exactly as P7 (`studies/P7-meter/PLAN.md`, sections 1 and 2). α_s(M_Z) = 0.1180 ± 0.0009 (PDG 2026), not the value fitted in 2603.28865 (0.1204 in its NNLO fit; not given for row C); reported as a variant: row C with α_s = 0.1204 ± 0.0007.
++
++## 3. Statistic
++
++D = −λ_SM(M_Pl), its σ_D and z, for each row (P7, section 1). In addition, for each row, the Bayes factor in bits of "D flat in [0, 0.03]" (the programme's prior for a populated desert) against "D = 0" (an empty desert with FOUNDATION), with a Gaussian likelihood of width σ_D:
++
++bits = log₂ [ (1/0.03) ∫₀^0.03 N(D_obs; D, σ_D) dD / N(D_obs; 0, σ_D) ].
++
++## 4. Gates
++
++The four gates of P7 (1307.3536, eq. 61 and the reference point), same targets and tolerances. A fifth: row A reproduces P7's D_obs = +0.010471 to 10⁻⁶ (same seed, same code path; source: SEED: definition).
++
++## 5. Decision rule
++
++- If z(C) ≥ 2 and z(C″) ≥ 2: the gap does not depend on the Monte Carlo mass; hypothesis H2 (a biased Monte Carlo read-out) loses its main support, and the meter is read as a property of the pole mass.
++- If z(C′) < 2 while z(C) ≥ 2: the gap depends on the theory settings of the cross-section fit (mainly the toponium correction); the read-out question moves from the Monte Carlo mass to the cross-section theory.
++- If z(C) < 2: the gap is a property of the Monte Carlo mass; H2 is strengthened.
++- Whatever the outcome, no claim of 10 bits or more is made without the owner (decision 0016).
++
++## 6. What this does not decide
++
++It assumes λ(M_Pl) = 0. It does not model the correlation between rows A and C through shared events, nor the α_s that 2603.28865 fits together with m_t.
+diff --git a/studies/P17-meter-c/README.md b/studies/P17-meter-c/README.md
+new file mode 100644
+index 0000000..b9cedcd
+--- /dev/null
++++ b/studies/P17-meter-c/README.md
+@@ -0,0 +1,21 @@
++# P17: does the gap survive without the Monte Carlo mass?
++
++## Question
++
++Does the meter D stay positive when the top pole mass is taken from a global fit of differential cross sections that uses no direct mass measurement (arXiv 2603.28865)?
++
++## Why it matters
++
++P7 read D = +0.0105 ± 0.0030 from the Monte Carlo mass and said the reading rests on how the top mass is defined. The hypothesis "the gap is only the read-out" (H2 of the programme, decision 0016) lives on that dependence. A pole mass that does not pass through the Monte Carlo mass tests it.
++
++## Instrument
++
++P7's, unchanged (same gates, draws and seed). Plan in [PLAN.md](PLAN.md); run with `python run.py`.
++
++## Gates
++
++P7's four gates (1307.3536) and a control: row A reproduces P7's D_obs.
++
++## What it will not decide
++
++Whether λ(M_Pl) = 0; what fills D; the correlation between the two determinations through shared LHC data.
+diff --git a/studies/P17-meter-c/run.py b/studies/P17-meter-c/run.py
+new file mode 100644
+index 0000000..555b51a
+--- /dev/null
++++ b/studies/P17-meter-c/run.py
+@@ -0,0 +1,104 @@
++"""Study P17: the meter with the pole mass of 2603.28865 (PLAN.md, frozen). Run: python studies/P17-meter-c/run.py"""
++from __future__ import annotations
++
++import math
++import sys
++from pathlib import Path
++
++import numpy as np
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
++
++from dessert import critical, engine, matching, study  # noqa: E402
++
++D, META = study.open_run(__file__)
++N, SEED, B = 20000, 7, 0.0019
++AS, SAS = 0.1180, 0.0009
++MH, SMH = 125.20, 0.11
++MW, SMW = 80.3692, 0.0133
++REF = (173.34, 125.15, 0.1184, 80.384)
++P7_D_A = 0.010471080754019134  # studies/P7-meter/results.json, row A
++
++
++def lam(Mt, Mh, a3, MW_, dlam=0.0, dyt=0.0, steps=800, four=False):
++    Mt = np.atleast_1d(np.asarray(Mt, dtype=float))
++    extra = critical.dyt4(Mt, np.broadcast_to(np.asarray(a3, dtype=float), Mt.shape)) if four else 0.0
++    X = matching.start(Mt, Mh, a3, MW_, dlam, dyt + extra)
++    return engine.run(X, Mt, steps=steps, device="cpu")["x"][:, 4]
++
++
++g = [study.Gate(x["name"], x["target"], x["tolerance"]) for x in META["gate"]]
++g[0].check(lam(*REF)[0])
++g[1].check((lam(REF[0] + 1, *REF[1:])[0] - lam(REF[0] - 1, *REF[1:])[0]) / 2)
++g[2].check((lam(REF[0], REF[1], REF[2] + 0.0007, REF[3])[0] - lam(REF[0], REF[1], REF[2] - 0.0007, REF[3])[0]) / 2)
++g[3].check((lam(REF[0], REF[1] + 1, REF[2], REF[3])[0] - lam(REF[0], REF[1] - 1, REF[2], REF[3])[0]) / 2)
++
++rng = np.random.default_rng(SEED)
++z = {k: rng.standard_normal(N) for k in ("mt", "as", "mh", "mw", "dl", "dy")}
++common = dict(Mh=MH + SMH * z["mh"], a3=AS + SAS * z["as"], MW_=MW + SMW * z["mw"], dlam=matching.DLAM_TH * z["dl"],
++              dyt=matching.DYT_TH * z["dy"])
++
++sA, sC = 0.27, 0.26
++mAC = (172.60 / sA ** 2 + 172.81 / sC ** 2) / (1 / sA ** 2 + 1 / sC ** 2)
++sAC = 1 / math.sqrt(1 / sA ** 2 + 1 / sC ** 2)
++rows = {"A": (172.60, 0.27), "C": (172.81, 0.26), "C'": (172.31, 0.25), "C''": (172.81, math.hypot(0.26, 0.43)),
++        "AC": (mAC, sAC)}
++
++
++def bits(d, s):
++    """log2 of [flat D in (0, 0.03)] / [D = 0] for a Gaussian measurement d +- s."""
++    num = 0.5 * (math.erf((0.03 - d) / (s * math.sqrt(2))) - math.erf((0 - d) / (s * math.sqrt(2)))) / 0.03
++    den = math.exp(-0.5 * (d / s) ** 2) / (s * math.sqrt(2 * math.pi))
++    return math.log2(num / den)
++
++
++lines, out, converged = [], {}, True
++
++
++def say(s=""):
++    print(s)
++    lines.append(s)
++
++
++say("P17: the meter with the pole mass of 2603.28865; CPU float64, 800 steps (convergence against 1600)")
++for k, (m, s) in rows.items():
++    cen = -lam(m, MH, AS, MW)[0]
++    cen2 = -lam(m, MH, AS, MW, steps=1600)[0]
++    d = -lam(m + s * z["mt"], **common)
++    sd = float(np.std(d))
++    ok = abs(cen - cen2) < 0.01 * sd
++    converged &= ok
++    cen4 = -lam(m, MH, AS, MW, four=True)[0]
++    out[k] = {"top_pole_GeV": m, "sigma_top_GeV": s, "D_obs": cen, "sigma_D": sd, "z": cen / sd, "in_budgets": cen / B,
++              "bits_populated_vs_empty": bits(cen, sd), "four_loop_D_obs": cen4, "converged": bool(ok)}
++    say(f"   row {k:4s}: M_t {m:.3f} +- {s:.3f}  D_obs {cen:+.5f} +- {sd:.5f}  z {cen / sd:+.2f}  ({cen / B:+.1f} B)  "
++        f"bits {bits(cen, sd):+.2f}  [four-loop y_t: {cen4:+.5f}]" + ("" if ok else "  NOT CONVERGED"))
++g[4].check(out["A"]["D_obs"] - P7_D_A)
++
++# variant: row C with the alpha_s that 2603.28865 fits (NNLO m_tt fit), 0.1204 +- 0.0007
++kw = dict(common, a3=0.1204 + 0.0007 * z["as"])
++cv = -lam(172.81, MH, 0.1204, MW)[0]
++sv = float(np.std(-lam(172.81 + 0.26 * z["mt"], **kw)))
++out["C_alpha_s_0.1204"] = {"D_obs": cv, "sigma_D": sv, "z": cv / sv, "bits_populated_vs_empty": bits(cv, sv)}
++say(f"   variant C with alpha_s 0.1204 +- 0.0007: D_obs {cv:+.5f} +- {sv:.5f}  z {cv / sv:+.2f}  bits {bits(cv, sv):+.2f}")
++say()
++for gg in g:
++    say(gg.line())
++
++zc, zc2, zc1 = out["C"]["z"], out["C''"]["z"], out["C'"]["z"]
++if zc >= 2 and zc2 >= 2:
++    verdict = "z(C) >= 2 and z(C'') >= 2: the gap does not depend on the Monte Carlo mass; H2 loses its main support"
++elif zc >= 2 and zc1 < 2:
++    verdict = "z(C) >= 2 but z(C') < 2: the gap depends on the cross-section theory settings"
++elif zc < 2:
++    verdict = "z(C) < 2: the gap is a property of the Monte Carlo mass; H2 strengthened"
++else:
++    verdict = "z(C) >= 2, z(C'') < 2, z(C') >= 2: the gap survives every setting but not the added spread"
++if zc >= 2 and zc2 >= 2 and zc1 < 2:
++    verdict += "; also: z(C') < 2"
++say()
++say("decision rule: " + verdict)
++passed = all(x.passed for x in g)
++say(f"all gates passed: {passed}; converged: {converged}; may be read: {passed and converged}")
++(D / "output.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
++study.record(D, META, g, {"rows": out, "verdict": verdict}, "cpu float64 (numpy)", passed and converged)
+diff --git a/studies/P17-meter-c/study.toml b/studies/P17-meter-c/study.toml
+new file mode 100644
+index 0000000..a5a42e2
+--- /dev/null
++++ b/studies/P17-meter-c/study.toml
+@@ -0,0 +1,48 @@
++id = "P17"
++title = "Does the gap survive when the top mass is read from cross sections, without the Monte Carlo mass?"
++short = "meter C"
++status = "planned"
++question = "Does the meter D stay positive when the top pole mass is taken from a global fit of differential cross sections that uses no direct mass measurement (arXiv 2603.28865)?"
++plain = "Until now the gap rested on one way of measuring the top mass, the one that leans on computer simulations of collisions. A 2026 analysis reads the top mass from how often top pairs are produced at each energy, without using those direct measurements. This study puts that mass on the meter: if the gap stays, it is not a quirk of how the top mass was defined in the simulations."
++next = "Run, then write the report."
++depends = ["P7"]
++
++[plan]
++sha256 = "1d3595f321b7b329d3902cae0e24c262525531c72ef703c853cd7f6e9a93f2e8"
++frozen = "2026-12-08"
++history = []
++
++[[gate]]
++name = "lambda(M_Pl) at the reference point of 1307.3536"
++source = "1307.3536"
++target = "-0.0143"
++tolerance = "0.0001"
++status = "open"
++
++[[gate]]
++name = "d lambda(M_Pl) / d M_t per GeV (eq. 61)"
++source = "1307.3536"
++target = "-0.0066"
++tolerance = "0.0007"
++status = "open"
++
++[[gate]]
++name = "lambda(M_Pl) change for alpha_s + 0.0007 (eq. 61)"
++source = "1307.3536"
++target = "0.0018"
++tolerance = "0.0002"
++status = "open"
++
++[[gate]]
++name = "d lambda(M_Pl) / d M_h per GeV (eq. 61)"
++source = "1307.3536"
++target = "0.0029"
++tolerance = "0.0003"
++status = "open"
++
++[[gate]]
++name = "row A minus P7's D_obs (same seed, same code path)"
++source = "SEED: definition"
++target = "0"
++tolerance = "1e-6"
++status = "open"
+-- 
+2.55.0.windows.5
+

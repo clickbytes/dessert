@@ -1,0 +1,101 @@
+From af3029bc09fc50f2c543bc9ec48ce74d522b66aa Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pawe=C5=82=20Pot=C4=99pa?= <pawel.potepa@hotmail.com>
+Date: Wed, 9 Dec 2026 13:28:42 +0100
+Subject: [PATCH 2/3] notes/n-bound: script (P5's machinery, vectorised grid
+ search) and its output
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ notes/n-bound/output.txt | 11 ++++++++
+ notes/n-bound/run.py     | 61 ++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 72 insertions(+)
+ create mode 100644 notes/n-bound/output.txt
+ create mode 100644 notes/n-bound/run.py
+
+diff --git a/notes/n-bound/output.txt b/notes/n-bound/output.txt
+new file mode 100644
+index 0000000..198746f
+--- /dev/null
++++ b/notes/n-bound/output.txt
+@@ -0,0 +1,11 @@
++m_nu (eV) | log10 M_N,max one N | three N | D at bound (3N) | m_nu*M_max(3N) (eV GeV)
++0.0010 | 15.607 | 15.305 | -0.00190 | 2.017e+12
++0.0020 | 15.281 | 14.978 | -0.00190 | 1.901e+12
++0.0050 | 14.853 | 14.549 | -0.00190 | 1.769e+12
++0.0100 | 14.531 | 14.226 | -0.00190 | 1.682e+12
++0.0200 | 14.210 | 13.904 | -0.00190 | 1.603e+12
++0.0502 | 13.787 | 13.478 | -0.00190 | 1.510e+12
++0.1000 | 13.471 | 13.160 | -0.00190 | 1.446e+12
++check against P5 (13.787, 13.478): 13.787, 13.478; ok: True
++lowest bound in range: 10^13.160 GeV; floor (pointer) 10^8.70 to 10^9.30; margin 3.86 decades above the top of the floor; below floor anywhere: False
++convergence of D at the 0.1 eV three-N bound (2000 vs 4000 steps): 6.72e-14
+diff --git a/notes/n-bound/run.py b/notes/n-bound/run.py
+new file mode 100644
+index 0000000..6b4667a
+--- /dev/null
++++ b/notes/n-bound/run.py
+@@ -0,0 +1,61 @@
++"""Note n-bound: the meter's bound on M_N against the light mass it carries (PLAN.md). P5's machinery, unchanged."""
++from __future__ import annotations
++
++import math
++import sys
++from pathlib import Path
++
++import numpy as np
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
++
++from dessert import engine, extended, matching  # noqa: E402
++
++IN = (172.60, 125.20, 0.1180, 80.3692)  # P5 / P7 row A
++B = 0.0019
++X0 = matching.start(*IN)
++LSM = float(extended.run(X0, IN[0], engine.MPL, steps=2000)["x"][0, 4])
++MNU_P5 = math.sqrt(2.445e-3 + 7.60e-5)  # P5's m_nu
++FLOOR = (5e8, 2e9)  # thermal leptogenesis [memory, to check]
++
++
++def Dof(lm, mnu, ngen, steps=2000):
++    """As P5's run.py: lambda(M_Pl) with the heavy neutrinos minus without; lm may be an array (one row each)."""
++    lm = np.atleast_1d(np.asarray(lm, dtype=float))
++    M = 10.0 ** lm
++    x0 = np.repeat(np.atleast_2d(X0), len(lm), axis=0)
++    with np.errstate(all="ignore"):
++        d = extended.run(x0, IN[0], engine.MPL, steps=steps, M_N=M, yn2=extended.yn2_from_mnu(mnu, M),
++                         ngen=ngen)["x"][:, 4] - LSM
++    return d if len(d) > 1 else float(d[0])
++
++
++def bound(mnu, ngen, lo=8.0, hi=18.5):
++    """First crossing of |D| = B: a grid of 0.05 in log10 M_N, then two refinements (P5 bisected one point at a time)."""
++    for step in (0.05, 0.001, 0.00002):
++        g = np.arange(lo, hi + step / 2, step)
++        d = Dof(g, mnu, ngen)
++        bad = ~np.isfinite(d) | (np.abs(d) > B)
++        assert not bad[0] and bad.any(), (mnu, ngen, lo, hi)
++        i = int(np.argmax(bad))
++        lo, hi = g[i - 1], g[i]
++    return (lo + hi) / 2
++
++
++lines = []
++grid = [0.001, 0.002, 0.005, 0.01, 0.02, MNU_P5, 0.1]
++lines.append("m_nu (eV) | log10 M_N,max one N | three N | D at bound (3N) | m_nu*M_max(3N) (eV GeV)")
++res = {}
++for m in grid:
++    b1, b3 = bound(m, 1), bound(m, 3)
++    res[m] = (b1, b3)
++    lines.append(f"{m:.4f} | {b1:.3f} | {b3:.3f} | {Dof(b3, m, 3):+.5f} | {m * 10 ** b3:.3e}")
++c1, c3 = res[MNU_P5]
++lines.append(f"check against P5 (13.787, 13.478): {c1:.3f}, {c3:.3f}; ok: {abs(c1 - 13.787) < 0.005 and abs(c3 - 13.478) < 0.005}")
++lo_b = min(min(v) for v in res.values())
++lines.append(f"lowest bound in range: 10^{lo_b:.3f} GeV; floor (pointer) 10^{math.log10(FLOOR[0]):.2f} to 10^{math.log10(FLOOR[1]):.2f}; "
++             f"margin {lo_b - math.log10(FLOOR[1]):.2f} decades above the top of the floor; below floor anywhere: {lo_b < math.log10(FLOOR[1])}")
++conv = abs(Dof(res[0.1][1], 0.1, 3, steps=4000) - Dof(res[0.1][1], 0.1, 3))
++lines.append(f"convergence of D at the 0.1 eV three-N bound (2000 vs 4000 steps): {conv:.2e}")
++print("\n".join(lines))
++(Path(__file__).parent / "output.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+-- 
+2.55.0.windows.5
+

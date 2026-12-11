@@ -1,0 +1,56 @@
+From cdf368e97c188d0332999c364cd583253eb03491 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pawe=C5=82=20Pot=C4=99pa?= <pawel.potepa@hotmail.com>
+Date: Wed, 9 Dec 2026 13:07:35 +0100
+Subject: [PATCH] literature/1307.3536.md: the instability scales of section
+ 4.3, eq. 67
+
+Add Buttazzo et al.'s three definitions of the instability scale (Lambda_V,
+top of the barrier of V_eff, eq. 67 with its M_h, M_t, alpha_s dependence;
+Lambda_lambda ~ 2 Lambda_V where MS-bar lambda = 0; Lambda_I ~ 13 Lambda_V
+where lambda_eff = 0 in Landau gauge), checked against the arXiv PDF v4.
+Note that dessert's Lambda_I (engine.py mu_cross) is their Lambda_lambda.
+Title checked against arXiv; level stays L3.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ literature/1307.3536.md | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/literature/1307.3536.md b/literature/1307.3536.md
+index 8c613f5..ae2446b 100644
+--- a/literature/1307.3536.md
++++ b/literature/1307.3536.md
+@@ -5,15 +5,15 @@ authors = "Buttazzo, Degrassi, Giardino, Giudice, Sala, Salvio and Strumia"
+ year = 2013
+ level = "L3"
+ read_on = "2026-12-07"
+-reader = "agent, from the arXiv HTML (SEED iteration 165)"
++reader = "agent, from the arXiv HTML (SEED iteration 165); section 4.3, eq. 67, checked against the arXiv PDF v4 (22 Sep 2014) on 2026-12-09"
+ url = "https://arxiv.org/abs/1307.3536"
+ used_in = ["P2", "P7"]
+-title_checked = false
++title_checked = true
+ +++
+ 
+ # Buttazzo, Degrassi, Giardino, Giudice, Sala, Salvio and Strumia 2013: Investigating the near-criticality of the Higgs boson
+ 
+-arXiv 1307.3536. How much was read: **full (in SEED iterations 134, 146 and 164, from the ar5iv HTML)**. The title above was written from memory and is to be checked when the note is next raised a level.
++arXiv 1307.3536. How much was read: **full (in SEED iterations 134, 146 and 164, from the ar5iv HTML)**. The title was checked against the arXiv listing (abstract page and API) on 2026-12-09 and matches.
+ 
+ ## Content used
+ 
+@@ -23,8 +23,10 @@ arXiv 1307.3536. How much was read: **full (in SEED iterations 134, 146 and 164,
+ - Eq. 61: λ(M_Pl) = −0.0143 − 0.0066 (M_t/GeV − 173.34) + 0.0018 (α_3(M_Z) − 0.1184)/0.0007 + 0.0029 (M_h/GeV − 125.15), no error printed (as transcribed in SEED iterations 141 and 146, `upstream/seed/docs/iterations/iter-146.md`; used for gates of P7)
+ - Section 6.3, vacuum lifetime: bounce action S(Λ_B) = 8π² / (3 |λ(Λ_B)|) (eq. 81); decay probability dP = dt dV Λ_B⁴ e^(−S(Λ_B)) (eq. 80); Λ_B is where Λ_B⁴ e^(−S) is largest, "roughly" where λ is smallest, β_λ(Λ_B) = 0; for Λ_B > M_Pl, set λ(Λ_B) = λ(M_Pl)
+ - Eq. 83: the probability that the vacuum has decayed in the past light cone, P0 = 0.15 (Λ_B⁴ / H0⁴) e^(−S(Λ_B)); H0 ≈ 67.4 km/s/Mpc (eq. 82 and the text under it). Gravity corrections δS_G = 256 π³ Λ_B² / (45 |λ| M_Pl²) matter only near M_Pl
++- Section 4.3 (PDF v4, p. 20), the instability scales. Λ_V is defined "in a gauge-independent and scheme-independent way as Λ_V ≡ (max_h V_eff(h))^(1/4)", the value of the effective potential (eq. 63) at the top of its barrier. Eq. 67: log10(Λ_V/GeV) = 9.5 + 0.7 (M_h/GeV − 125.15) − 1.0 (M_t/GeV − 173.34) + 0.3 (α_3(M_Z) − 0.1184)/0.0007, no error printed. "The alternative definition of the instability scale, as the scale Λ_λ at which the running coupling λ vanishes, is scheme-dependent. In the MS-bar scheme we find Λ_λ ≈ 2Λ_V." "The alternative definition of the instability scale, as the scale Λ_I at which λ_eff vanishes, is gauge dependent. In the Landau gauge we find Λ_I ≈ 13Λ_V around the observed values of the SM parameters." At the reference point Λ_V = 10^9.5 GeV, so Λ_λ ≈ 10^9.8 and Λ_I ≈ 10^10.6 GeV; the conclusions quote Λ_I = 10^10 to 10^12 GeV "see eq. (67)"
++- Names: what dessert calls Λ_I (`mu_cross` in `src/dessert/engine.py`, "first scale where lambda turns negative" in MS-bar λ) is Buttazzo et al.'s Λ_λ, not their Λ_I (λ_eff = 0, Landau gauge), so the same symbol names two quantities a factor of about 6.5 (0.81 decades) apart
+ - The 0.3 GeV is the Lambda_QCD term between the measured and the pole mass
+ 
+ ## Not checked
+ 
+-- Equation numbers and quotes are an agent's reading; none was compared with the PDF (that would make the note L4).
++- Equation numbers and quotes are an agent's reading. Only section 4.3 and eq. 67 were compared with the PDF (2026-12-09); the rest was not, and the note stays L3 (L4 is the owner's own reading, FRAMEWORK.md section 4).
+-- 
+2.55.0.windows.5
+

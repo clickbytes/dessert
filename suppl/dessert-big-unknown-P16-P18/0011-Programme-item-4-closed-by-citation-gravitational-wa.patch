@@ -1,0 +1,130 @@
+From 4c55eab3c2afd64bd8d74cacd0535b4cfbb7d990 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pawe=C5=82=20Pot=C4=99pa?= <pawel.potepa@hotmail.com>
+Date: Wed, 9 Dec 2026 00:55:52 +0100
+Subject: [PATCH 11/13] Programme item 4 closed by citation: gravitational
+ waves from axion strings at f_A ~ 1e11 GeV are about 1e-12 too weak
+ (1910.04781 at L3, 1912.02569 at L2); knowledge K5.11
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ literature/1910.04781.md   | 24 ++++++++++++++++++++++++
+ literature/1912.02569.md   | 21 +++++++++++++++++++++
+ literature/2211.07505.md   |  2 +-
+ literature/INDEX.md        |  2 ++
+ programme/KNOWLEDGE.md     |  1 +
+ programme/SEARCH-DESIGN.md |  2 +-
+ 6 files changed, 50 insertions(+), 2 deletions(-)
+ create mode 100644 literature/1910.04781.md
+ create mode 100644 literature/1912.02569.md
+
+diff --git a/literature/1910.04781.md b/literature/1910.04781.md
+new file mode 100644
+index 0000000..23130c9
+--- /dev/null
++++ b/literature/1910.04781.md
+@@ -0,0 +1,24 @@
+++++
++id = "1910.04781"
++title = "Stochastic Gravitational Wave Background from Global Cosmic Strings"
++authors = "Chia-Feng Chang, Yanou Cui"
++year = 2020
++level = "L3"
++read_on = "2026-12-09"
++reader = "agent, arXiv HTML of v2, sections I to IV verbatim"
++url = "https://arxiv.org/abs/1910.04781"
++used_in = ["programme"]
++title_checked = true
+++++
++
++# Chang and Cui 2020: gravitational waves from global strings
++
++Phys. Dark Univ. 29 (2020) 100604. Read: the whole HTML text of v2 (sections I to IV); the figures' values are not in the text.
++
++## Content used
++
++- Tension, eq. 1: μ = 2πη² ln(L/δ), the logarithm N ~ ln(η ξ⁻¹ t).
++- Scaling (section II.3): "ΩGW^global ∝ η⁴ vs. ΩGW^NG ∝ η".
++- Detectability (section II.2): "rendering detectable GW signals from global strings with η ≳ 10¹⁴ GeV".
++- Scope: "this work focuses on global strings associated with massless, radiation-like Goldstones"; the QCD axion case is "more complex" and left to later work.
++- No statement on gravitational waves from the Peccei-Quinn transition itself.
+diff --git a/literature/1912.02569.md b/literature/1912.02569.md
+new file mode 100644
+index 0000000..dbc9669
+--- /dev/null
++++ b/literature/1912.02569.md
+@@ -0,0 +1,21 @@
+++++
++id = "1912.02569"
++title = "Beyond the Standard Models with Cosmic Strings"
++authors = "Yann Gouttenoire, Géraldine Servant, Peera Simakachorn"
++year = 2020
++level = "L2"
++read_on = "2026-12-09"
++reader = "agent, arXiv HTML of v2, sections 2 and 3 (start) verbatim; appendix F not read"
++url = "https://arxiv.org/abs/1912.02569"
++used_in = ["programme"]
++title_checked = true
+++++
++
++# Gouttenoire, Servant and Simakachorn 2020: cosmic strings beyond the Standard Model
++
++JCAP 07 (2020) 032. Read: sections 2 and the start of 3 verbatim; appendix F (global strings) not read, so L2.
++
++## Content used
++
++- Section 2.3: "A well-motivated example of global string is the axion string coming from the breaking of a U(1) Peccei-Quinn symmetry"; the signal of global strings is "detectable for large values of the string scale, η≳10¹⁴ GeV"; their ref. [25] "shows the detectability of the GW from the axionic network of QCD axion Dark Matter (DM)" with a non-standard (early matter-dominated) era added.
++- Eq. 1: μ ≈ 2πη² n ln(m_φ/H) for global strings.
+diff --git a/literature/2211.07505.md b/literature/2211.07505.md
+index 71b03d1..0291a55 100644
+--- a/literature/2211.07505.md
++++ b/literature/2211.07505.md
+@@ -5,7 +5,7 @@ authors = "ATLAS Collaboration"
+ year = 2023
+ level = "L3"
+ read_on = "2026-12-09"
+-reader = "agent, abstract as returned by a web search"
++reader = "assistant, arXiv PDF text extracted locally: abstract, introduction, conclusion (2026-12-09)"
+ url = "https://arxiv.org/abs/2211.07505"
+ used_in = ["P15"]
+ title_checked = true
+diff --git a/literature/INDEX.md b/literature/INDEX.md
+index ba71053..52e15e2 100644
+--- a/literature/INDEX.md
++++ b/literature/INDEX.md
+@@ -41,6 +41,8 @@ One note per paper. The level says how the paper was read; a gate may rest only
+ | [1803.04027](1803.04027.md) | Astrid Eichhorn, Aaron Held, 2018 | Mass difference for charged quarks from asymptotically safe quantum gravity | L3 | P13 |
+ | [1806.11281](1806.11281.md) | Athron et al., 2018 | Impact of vacuum stability, perturbativity and XENON1T on global fits of Z2 and Z3 scalar singlet dark matter | L3 | P4 |
+ | [1808.10465](1808.10465.md) | GAMBIT, 2018 | Global analyses of Higgs portal singlet dark matter models using GAMBIT | L2 | P1 |
++| [1910.04781](1910.04781.md) | Chia-Feng Chang, Yanou Cui, 2020 | Stochastic Gravitational Wave Background from Global Cosmic Strings | L3 | programme |
++| [1912.02569](1912.02569.md) | Yann Gouttenoire, Géraldine Servant, Peera Simakachorn, 2020 | Beyond the Standard Models with Cosmic Strings | L2 | programme |
+ | [2008.01096](2008.01096.md) | Ema, Mukaida and van de Vis, 2020 | Renormalization Group Equations of Higgs-R^2 Inflation | L2 | P11 |
+ | [2112.01487](2112.01487.md) | SHiP, 2021 | The SHiP experiment at the proposed CERN SPS Beam Dump Facility | L1 | P5 |
+ | [2211.07505](2211.07505.md) | ATLAS Collaboration, 2023 | Search for doubly charged Higgs boson production in multi-lepton final states using 139 fb^-1 of proton-proton collisions at sqrt(s) = 13 TeV with the ATLAS detector | L3 | P15 |
+diff --git a/programme/KNOWLEDGE.md b/programme/KNOWLEDGE.md
+index d2c9ce4..d40cb24 100644
+--- a/programme/KNOWLEDGE.md
++++ b/programme/KNOWLEDGE.md
+@@ -85,6 +85,7 @@ Status: **established** (computed with gates passed, or read at L3 or better), *
+ | K5.5 | SMASH axion 50 to 200 µeV; r ≳ 0.004 | E12 | SEED `docs/predictions.md` row E12 | partial (abstract-level, soft window) |
+ | K5.6 | P12: GAMBIT's singlet effect to 1.5 %; scale of the minimum 2.6 × off (gate failed) | | P12 report | established (with failed gate) |
+ | K5.7 | P13: under asymptotic safety (1803.04027, critical trajectory) the gauge couplings at M_Pl fix M_t = 182.25 ± 0.56 GeV, 15σ above the measurement; charged residents shift it by 0.3 to 4.3 GeV, the singlet by 0 | the meter exists but its model misses by more than any resident moves it | P13 | open (needs a computed gravitational sector) |
++| K5.11 | gravitational waves from the axion-string network: Ω_GW ∝ η⁴, detectable for η ≳ 10¹⁴ GeV (1910.04781, 1912.02569); SMASH's f_A of 3 × 10¹⁰ to 1.2 × 10¹¹ GeV (1610.01639) lies three orders below, about 10⁻¹² in amplitude (arithmetic from the η⁴ scaling); detectable only with a non-standard early era (1912.02569, ref. 25, not read) | no gravitational-wave witness for H1 above 10 TeV in standard cosmology | 1910.04781, 1912.02569 | closed by citation |
+ | K5.10 | the two triplets enter C_ϕD with opposite signs: −2κ_Ξ²/M⁴ (real Ξ) and +4κ_Ξ₁*κ_Ξ₁/M⁴ (complex Ξ₁) (1711.10391, appendix D.4.1, TeX source) | the sign of T is a witness that separates Ξ from Ξ₁, which P16 lumped together | 1711.10391 | open (a T-sign witness for a future EIG run) |
+ | K5.9 | α_s as the lever of the gap: P17 row C gives D = 0.01183 at α_s 0.1180 and 0.00560 at 0.1204; linear extrapolation puts D = 0 at α_s ≈ 0.1226 (arithmetic, not run), 5σ above the PDG 2025 average 0.1180 ± 0.0009 (`pdg-2026-top-alphas`, eq. 9.25) and 6σ above FLAG 2024's 0.1183 ± 0.0007 (eq. 9.23) | α_s cannot close the gap within today's averages; NNPDF's own 0.1204 halves it | P17, pdg-2026-top-alphas | closed by arithmetic |
+ | K5.8 | two-term relations among the five couplings near M_Pl, top mass hidden: 822 distinct invariant predictions cover 160 to 185 GeV completely; 475 hits at 172.60, none informative | coverage 1.0; best −4.6 bits after trials | P18 | killed (as evidence for a second condition) |
+diff --git a/programme/SEARCH-DESIGN.md b/programme/SEARCH-DESIGN.md
+index af03c4a..78c84d1 100644
+--- a/programme/SEARCH-DESIGN.md
++++ b/programme/SEARCH-DESIGN.md
+@@ -24,7 +24,7 @@ The design is the frozen plan of study P16 ([`studies/P16-witness-matrix/PLAN.md
+ | 1 | read the cross-section pole mass (2603.28865) | the affordable step with the most bits (0.38, hours) | done: P17, z = 3.96, the gap does not depend on the Monte Carlo mass |
+ | 2 | space A: is there any condition beyond λ = 0? | P16 §4: the next work must create meters; a second condition would be a meter of its own | done: P18, coverage 1.0, 475 hits all uninformative (best −4.6 bits after trials); three terms not run |
+ | 3 | P13: a target for the gauge meter | the only computed witness for H1-L, triplets and coloured scalars | done: P13, asymptotic safety gives 182.25 GeV (15σ above the measurement); charged residents move it 0.3 to 4.3 GeV, none closes the gap |
+-| 4 | gravitational-wave witnesses (a Peccei–Quinn transition near 10¹⁰ GeV, axion strings) | the only possible witness for H1 above 10 TeV other than SMASH's | open |
++| 4 | gravitational-wave witnesses (a Peccei–Quinn transition near 10¹⁰ GeV, axion strings) | the only possible witness for H1 above 10 TeV other than SMASH's | closed by citation (K5.11): axion strings at f_A ~ 10¹¹ GeV are about 10⁻¹² too weak (detectable from η ≳ 10¹⁴ GeV); the PQ transition itself has no gravitational-wave statement in the sources read |
+ | 5 | α_s: the joint m_t–α_s posterior | P17: α_s now moves the meter more than the top mass | waits for a publication |
+ | — | external, years: r to ± 0.001, haloscopes 50 to 200 µeV, further cross-section pole masses | 0.27 to 0.39 bits each | outside the programme |
+ | — | external, decades: a threshold scan (with α_s) | the largest single step, 0.57 bits | outside the programme |
+-- 
+2.55.0.windows.5
+

@@ -1,0 +1,50 @@
+From de5c416f172154baec2f947ce4e6a37ff21ed444 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pawe=C5=82=20Pot=C4=99pa?= <pawel.potepa@hotmail.com>
+Date: Wed, 9 Dec 2026 13:37:11 +0100
+Subject: [PATCH 1/2] notes/yt-4loop: plan and prediction (four-loop QCD y_t
+ and the instability scale)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ notes/yt-4loop/PLAN.md | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 notes/yt-4loop/PLAN.md
+
+diff --git a/notes/yt-4loop/PLAN.md b/notes/yt-4loop/PLAN.md
+new file mode 100644
+index 0000000..5ceb04d
+--- /dev/null
++++ b/notes/yt-4loop/PLAN.md
+@@ -0,0 +1,29 @@
++# Note: the instability scale with four-loop QCD in the y_t matching (plan, 2026-12-09)
++
++Not a study: a note of the lab run of 2026-12-09 (round 5, node I). It changes no study, no gate and no formula of
++`src/dessert/sm.py`; it calls the engine as it is.
++
++## Question
++The engine sets y_t(M_t) with Buttazzo et al. (arXiv 1307.3536) eq. 57, three-loop QCD (`src/dessert/matching.py`,
++`yt`), with the theory error `DYT_TH = 0.00050`. Buttazzo et al. print that their fit value 0.93690 "would shift to
++0.93446 if the estimated 4-loop QCD correction were added" (tex line 1196; read in the lab's round 4), i.e.
++Δy_t = −0.00244. How much does this move (1) Λ, the first zero of λ (`engine.run(...)["mu_cross"]`), at the lab's row A
++(M_t 172.60, M_h 125.20, α_s 0.1180, M_W 80.3692; study P10) and at SMASH's inputs (172.38, 125.09, 0.1185, 80.385),
++and (2) the critical top mass (`critical.pole_mass`, λ(M_Pl) = 0, which already has a `four=True` option using
++`critical.dyt4`)?
++
++## Method (fixed before running)
++- Λ at three loops (dyt = 0) and with dyt = −0.00244 (Buttazzo's constant), and with dyt = `critical.dyt4(M_t, α_s)`
++  (the engine's own four-loop term, Marquard et al. coefficient), at both input sets. CPU float64, `engine.run`.
++- Critical top mass at row A's M_h, α_s, M_W: `pole_mass(four=False)`, `pole_mass(four=True)`, and with dyt = −0.00244.
++- Compare the shift with `DYT_TH` and with P10's spread of log10 Λ over its error draws (16/50/84 % = 10.02/10.61/11.36,
++  `studies/P10-pq-seesaw/output.txt`).
++
++## Prediction (written before any computation)
++- Row A: log10 Λ 10.61 (three loops, P10) moves up by +0.9 to +1.1 decades, to about 11.6. Reason: −0.00244 in y_t is
++  worth −0.44 GeV of M_t (slope 0.00556 per GeV in eq. 57), and log10 Λ falls by about 2.5 decades per GeV here.
++- SMASH's inputs: 11.17 → about 12.07 (round 4's number with the round-2 integrator; the engine should agree within 0.05).
++- The engine's own `dyt4` gives a four-loop term between −0.0022 and −0.0026, so the same picture within 0.15 decades.
++- Critical top mass: up by Δy/0.00556 ≈ +0.40 to +0.48 GeV, both by `four=True` and by the constant −0.00244.
++- The shift is about five times `DYT_TH` and about 1.4 to 1.6 of P10's one-sigma spread in log10 Λ (≈ 0.67 decade):
++  the window that rests on Λ (P10's top of the m_ρ window) moves by more than its stated error.
+-- 
+2.55.0.windows.5
+

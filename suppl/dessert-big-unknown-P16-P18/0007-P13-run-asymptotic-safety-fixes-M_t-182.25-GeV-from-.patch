@@ -1,0 +1,854 @@
+From f4bc15937873b6d7760cc2b6f8de8d2df3734498 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pawe=C5=82=20Pot=C4=99pa?= <pawel.potepa@hotmail.com>
+Date: Wed, 9 Dec 2026 00:41:57 +0100
+Subject: [PATCH 07/13] P13 run (asymptotic safety fixes M_t = 182.25 GeV from
+ the gauge couplings, 15 sigma above the measurement; charged residents shift
+ it 0.3 to 4.3 GeV, none closes the gap); closed
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ OWNER.md                             |   6 +-
+ STATUS.md                            |   8 +-
+ programme/KNOWLEDGE.md               |   2 +-
+ programme/SEARCH-DESIGN.md           |   2 +-
+ programme/runs.jsonl                 |   1 +
+ studies/P13-gauge-meter/REPORT.md    |  41 ++
+ studies/P13-gauge-meter/REVIEW.md    |   8 +
+ studies/P13-gauge-meter/output.txt   |  24 ++
+ studies/P13-gauge-meter/results.json | 610 +++++++++++++++++++++++++++
+ studies/P13-gauge-meter/study.toml   |  10 +-
+ 10 files changed, 698 insertions(+), 14 deletions(-)
+ create mode 100644 studies/P13-gauge-meter/REPORT.md
+ create mode 100644 studies/P13-gauge-meter/REVIEW.md
+ create mode 100644 studies/P13-gauge-meter/output.txt
+ create mode 100644 studies/P13-gauge-meter/results.json
+
+diff --git a/OWNER.md b/OWNER.md
+index 1081026..9f48c6b 100644
+--- a/OWNER.md
++++ b/OWNER.md
+@@ -102,11 +102,11 @@ Our calculator was checked against a second published singlet calculation, by th
+ 
+ ## P13: Is the running of the gauge couplings a second meter of the desert?
+ 
+-**State:** planned (the plan is frozen; nothing run).
++**State:** closed (done).
+ 
+-The top-quark mass is today the only meter of what lives in the desert, and it says how much but not where. A particle in the desert that feels the strong or electromagnetic force would also change how those forces grow or weaken with energy, and so the strength of electricity and the proton's mass at low energy. This study asks whether that change is big enough to be measured, which would give a second, independent reading of the same unknown.
++If gravity behaves in a particular way above the Planck energy (asymptotic safety), the strengths of the electric and nuclear forces there fix the top-quark mass. With today's measured forces that gives 182 GeV, against the measured 172.6: this simple version of the idea misses by about ten GeV. Every particle in the desert that carries electric charge or colour moves that 182 by a fraction of a GeV to a few GeV, so the method can see them, but none of them closes a ten-GeV gap. A real second meter needs a calculation of the gravity part, not a fit.
+ 
+-**Next step:** Run the frozen plan: the top mass of asymptotically safe gravity (1803.04027) from the gauge couplings at M_Pl, and how much each charged resident moves it.
++**Next step:** Closed. The gauge meter exists under asymptotic safety and sees every charged resident (shifts 0.3 to 4.3 GeV), but the simple model misses the top by 9.6 GeV (15 sigma), more than any resident moves it. It becomes useful only with a computed gravitational sector (f_g, f_y, degrees-of-freedom counting).
+ 
+ ## P14: Which decoder hides the 1.6 GeV between the critical and the measured top mass?
+ 
+diff --git a/STATUS.md b/STATUS.md
+index 1a7a7f5..1b42148 100644
+--- a/STATUS.md
++++ b/STATUS.md
+@@ -18,7 +18,7 @@ Every study, its state and its gates. Source of truth: `studies/*/study.toml`. R
+ | P10 | [Can a Peccei-Quinn field with right-handed neutrinos (SMASH) meet the conditions of the project at once?](studies/P10-pq-seesaw/README.md) | **closed** | P2, P3 | 2 of 2 | 2026-12-07 |
+ | P11 | [Ledger version 2: what does the scalaron of R^2 inflation transfer?](studies/P11-ledger-v2/README.md) | **closed** | P1 | — | 2026-12-07 |
+ | P12 | [Does the instrument reproduce GAMBIT's singlet once the conventions agree?](studies/P12-gambit-check/README.md) | **closed** | P2 | 2 of 3 | 2026-12-08 |
+-| P13 | [Is the running of the gauge couplings a second meter of the desert?](studies/P13-gauge-meter/README.md) | **planned** | P2, P3 | 0 of 2 | 2026-12-09 |
++| P13 | [Is the running of the gauge couplings a second meter of the desert?](studies/P13-gauge-meter/README.md) | **closed** | P2, P3 | 2 of 2 | 2026-12-09 |
+ | P14 | [Which decoder hides the 1.6 GeV between the critical and the measured top mass?](studies/P14-decoders/README.md) | **closed** | P7, P13 | 1 of 1 | 2026-12-08 |
+ | P15 | [Which scalar particles can supply the push the top mass points to, suddenly or gradually, and what would betray each of them?](studies/P15-residents/README.md) | **closed** | P2, P3, P4, P14 | 4 of 4 | 2026-12-08 |
+ | P16 | [Which next measurement or calculation separates the hypotheses about the gap most, per unit of cost?](studies/P16-witness-matrix/README.md) | **closed** | P7, P14, P15 | 2 of 2 | 2026-12-08 |
+@@ -43,7 +43,7 @@ flowchart LR
+   P10["P10 PQ + neutrinos<br/>closed"]:::closed
+   P11["P11 ledger-v2<br/>closed"]:::closed
+   P12["P12 gambit-check<br/>closed"]:::closed
+-  P13["P13 gauge-meter<br/>planned"]:::planned
++  P13["P13 gauge-meter<br/>closed"]:::closed
+   P14["P14 decoders<br/>closed"]:::closed
+   P15["P15 residents<br/>closed"]:::closed
+   P16["P16 witness matrix<br/>closed"]:::closed
+@@ -122,8 +122,8 @@ A gate is a printed number that the instrument must reproduce before anything is
+ | P12 | GAMBIT-0: M_t (GeV) at which the SM's smallest lambda is -0.037631/2 (calibration) | 1705.07931 | 173.34 | 6.84 | passed |
+ | P12 | GAMBIT-lambda: smallest lambda at lam_hS 0.5, m_S 1.3 TeV, against 0.0522133/2 | 1705.07931 | 0.02610665 | 0.005 | passed |
+ | P12 | GAMBIT-mu: log10 of the scale (GeV) of that minimum | 1705.07931 | 9.146 | 0.3 | failed |
+-| P13 | g_Y(173 GeV) from the fixed point, f_g = 9.7e-3, one loop | 1803.04027 | 0.358 | 0.002 | open |
+-| P13 | y_t(173 GeV) on the critical trajectory, f_g = 9.7e-3, f_y = 1.188e-4, one loop | 1803.04027 | 0.965 | 0.005 | open |
++| P13 | g_Y(173 GeV) from the fixed point, f_g = 9.7e-3, one loop | 1803.04027 | 0.358 | 0.002 | passed |
++| P13 | y_t(173 GeV) on the critical trajectory, f_g = 9.7e-3, f_y = 1.188e-4, one loop | 1803.04027 | 0.965 | 0.005 | passed |
+ | P14 | lambda(M_Pl) at the measured point (M_t 172.57, M_h 125.20, alpha_s 0.1180) | SEED:iteration-134 | -0.0106 | 0.0001 | passed |
+ | P15 | lambda(M_Pl) at the reference point of 1307.3536 through this integrator, residents off | 1307.3536 | -0.0143 | 0.0001 | passed |
+ | P15 | KR-b point through this integrator with N = 1 | 1407.6015 | -0.0029 | 0.0005 | passed |
+diff --git a/programme/KNOWLEDGE.md b/programme/KNOWLEDGE.md
+index 482810c..9423038 100644
+--- a/programme/KNOWLEDGE.md
++++ b/programme/KNOWLEDGE.md
+@@ -84,7 +84,7 @@ Status: **established** (computed with gates passed, or read at L3 or better), *
+ | K5.4 | 22 observables in 32 numbers have rank 14; 18 directions felt by none | | SEED `docs/seed-function.md` line 37 | established (SEED) |
+ | K5.5 | SMASH axion 50 to 200 µeV; r ≳ 0.004 | E12 | SEED `docs/predictions.md` row E12 | partial (abstract-level, soft window) |
+ | K5.6 | P12: GAMBIT's singlet effect to 1.5 %; scale of the minimum 2.6 × off (gate failed) | | P12 report | established (with failed gate) |
+-| K5.7 | P13: the gauge running as a second meter | no target condition yet | `studies/P13-gauge-meter` | open |
++| K5.7 | P13: under asymptotic safety (1803.04027, critical trajectory) the gauge couplings at M_Pl fix M_t = 182.25 ± 0.56 GeV, 15σ above the measurement; charged residents shift it by 0.3 to 4.3 GeV, the singlet by 0 | the meter exists but its model misses by more than any resident moves it | P13 | open (needs a computed gravitational sector) |
+ | K5.8 | two-term relations among the five couplings near M_Pl, top mass hidden: 822 distinct invariant predictions cover 160 to 185 GeV completely; 475 hits at 172.60, none informative | coverage 1.0; best −4.6 bits after trials | P18 | killed (as evidence for a second condition) |
+ 
+ ## K6. Rows of the brief not in reach
+diff --git a/programme/SEARCH-DESIGN.md b/programme/SEARCH-DESIGN.md
+index 698787e..af03c4a 100644
+--- a/programme/SEARCH-DESIGN.md
++++ b/programme/SEARCH-DESIGN.md
+@@ -23,7 +23,7 @@ The design is the frozen plan of study P16 ([`studies/P16-witness-matrix/PLAN.md
+ |---|---|---|---|
+ | 1 | read the cross-section pole mass (2603.28865) | the affordable step with the most bits (0.38, hours) | done: P17, z = 3.96, the gap does not depend on the Monte Carlo mass |
+ | 2 | space A: is there any condition beyond λ = 0? | P16 §4: the next work must create meters; a second condition would be a meter of its own | done: P18, coverage 1.0, 475 hits all uninformative (best −4.6 bits after trials); three terms not run |
+-| 3 | P13: a target for the gauge meter | the only computed witness for H1-L, triplets and coloured scalars | open (needs a target condition) |
++| 3 | P13: a target for the gauge meter | the only computed witness for H1-L, triplets and coloured scalars | done: P13, asymptotic safety gives 182.25 GeV (15σ above the measurement); charged residents move it 0.3 to 4.3 GeV, none closes the gap |
+ | 4 | gravitational-wave witnesses (a Peccei–Quinn transition near 10¹⁰ GeV, axion strings) | the only possible witness for H1 above 10 TeV other than SMASH's | open |
+ | 5 | α_s: the joint m_t–α_s posterior | P17: α_s now moves the meter more than the top mass | waits for a publication |
+ | — | external, years: r to ± 0.001, haloscopes 50 to 200 µeV, further cross-section pole masses | 0.27 to 0.39 bits each | outside the programme |
+diff --git a/programme/runs.jsonl b/programme/runs.jsonl
+index e18f9b5..c3f4334 100644
+--- a/programme/runs.jsonl
++++ b/programme/runs.jsonl
+@@ -1,3 +1,4 @@
+ {"study": "P16", "folder": "studies/P16-witness-matrix", "date": "2026-12-08", "plan_sha256": "664e7c6bdb05cc0770992c21fe4c5a680e6f1a7d506aed6d870370e2afc2d940", "code_commit": "466a6f6452dd1bf842f095639c94d50ae74869c6", "device": "cpu float64 (numpy), 16 processes", "gates": "2 of 2", "read": true}
+ {"study": "P17", "folder": "studies/P17-meter-c", "date": "2026-12-08", "plan_sha256": "1d3595f321b7b329d3902cae0e24c262525531c72ef703c853cd7f6e9a93f2e8", "code_commit": "466a6f6452dd1bf842f095639c94d50ae74869c6", "device": "cpu float64 (numpy)", "gates": "5 of 5", "read": true}
+ {"study": "P18", "folder": "studies/P18-point-conditions", "date": "2026-12-08", "plan_sha256": "050ef51d4219dce528366c3c6f99e7dd92f43a64cc32d3018c59f28a373d0790", "code_commit": "14dd6137caacc20230b0ec1de7a6d40d2da33717", "device": "cpu float64 (numpy), 16 processes", "gates": "3 of 3", "read": true}
++{"study": "P13", "folder": "studies/P13-gauge-meter", "date": "2026-12-09", "plan_sha256": "ea1fd06b00c5078fcb6a0aad0bf673cbee7b3a8a4e37de3c66b85c13fe0a4ac3", "code_commit": "195b1eaabaedf1536eb13ab7f80760ee2198a3db", "device": "cpu float64 (numpy)", "gates": "2 of 2", "read": true}
+diff --git a/studies/P13-gauge-meter/REPORT.md b/studies/P13-gauge-meter/REPORT.md
+new file mode 100644
+index 0000000..0803f4c
+--- /dev/null
++++ b/studies/P13-gauge-meter/REPORT.md
+@@ -0,0 +1,41 @@
++# P13 report: asymptotic safety puts the top at 182 GeV; the residents move it by at most a few GeV
++
++Plan frozen at `ea1fd06b00c5` and committed (195b1ea) before the run; CPU float64. Both gates pass: the paper's one-loop set-up gives g_Y(173 GeV) = 0.3580 (target 0.358) and y_t(173 GeV) = 0.9644 (target 0.965) on the critical trajectory. Converged: doubling every step count moved M_t^AS by less than 0.001 GeV. Numbers are [computed] from `output.txt`.
++
++## 1. Result
++
++| quantity | value |
++|---|---|
++| **M_t^AS** (gauge couplings at 10¹⁹ GeV from the three-loop instrument; critical trajectory above) | **182.25 GeV** |
++| error from inputs (500 draws) / from the bottom Yukawa (s from 0 to 4 s₀) | 0.56 / 0.01 GeV |
++| transition at 1.22 × 10¹⁹ / 2.435 × 10¹⁸ GeV | 182.39 / 181.27 GeV |
++| against row A (172.60 ± 0.27) | +9.6 GeV, **15.4 σ_tot** |
++| FOUNDATION (λ(M_Pl) = 0) | 170.97 GeV |
++
++The 182 GeV agrees with the paper's own two-loop retrodiction ("M_t=182 GeV", 1803.04027), reached here by a different route (three loops below M_Pl, couplings from data), which is a cross-check of the method rather than a new number.
++
++Residents (shift of M_t^AS in GeV at M = 10³ / 10⁶ / 10¹⁰ GeV):
++
++| resident | Δb (b₁, b₂, b₃) | shifts | sees it |
++|---|---|---|---|
++| Ξ₁ (1,3)₁ | 3/5, 2/3, 0 | +0.64 / −0.03 / −0.81 | yes |
++| 𝒮₁ (1,1)₁ | 1/5, 0, 0 | −0.31 / −0.41 / −0.55 | yes |
++| Ξ (1,3)₀ | 0, 1/3, 0 | +0.67 / +0.52 / +0.36 | yes |
++| SMASH quark (3,1)₋₁/₃ | 4/15, 0, 2/3 | +4.32 / +2.47 / +1.06 | yes |
++| singlet 𝒮 (control) | 0 | 0 / 0 / 0 | no |
++
++## 2. Decision (plan, section 5)
++
++- **The meter sees every charged resident** (|ΔM_t^AS| > 0.5 GeV) and is blind to the singlet, as it must be. This is the "second meter" the idea asked for: it responds to colour and hypercharge, where the top-mass meter of P7 responds to the Higgs portal.
++- **But the meter itself misses by 9.6 GeV (15σ).** Residents that lower M_t^AS are favoured: 𝒮₁ at any mass, Ξ₁ at high mass; the largest lowering found is 0.8 GeV. No single resident of the ledger closes the gap, so **no closing mass exists and nothing is proposed for sealing**. The coloured SMASH quark moves it the wrong way (up to +4.3 GeV).
++- Under the hypothesis as tested (one-loop transplanckian flow with constant f_g, f_y and a sharp transition at M_Pl), the measured top mass is excluded at 15σ, with or without one resident. To close it one needs about a dozen hypercharged states of the 𝒮₁ kind, or a different gravitational sector (f_g, f_y scale-dependent, a smooth transition, two-loop terms above M_Pl), which this study does not compute.
++
++## 3. Reading
++
++- The two meters now point in opposite directions. FOUNDATION (λ = 0) wants the top 1.6 GeV lighter than measured; asymptotic safety in this simple form wants it 9.6 GeV heavier. The measured value lies between them.
++- The size is the lesson: the systematic of the gravitational model (the paper's own one- versus two-loop: 178 versus 182 GeV; the regulator dependence "up to 60%" in 1707.01107) is several GeV, larger than every resident's shift except the coloured quark's. As a meter of residents this one is far less precise than the λ-meter until the gravitational sector is computed, not fitted.
++- What it excludes: the simple asymptotic-safety set-up of 1803.04027 with the Standard Model plus one ledger resident. What would have to be true for it to work: a gravitational sector whose flow lowers y_t(M_Pl) by about 7 % (0.434 → about 0.40; estimate from y_t ∝ M_t, not run).
++
++## 4. What this does not show
++
++That asymptotic safety is wrong (only this one-loop form with constant f's); anything about residents without colour or hypercharge; the residents' own couplings.
+diff --git a/studies/P13-gauge-meter/REVIEW.md b/studies/P13-gauge-meter/REVIEW.md
+new file mode 100644
+index 0000000..1f557eb
+--- /dev/null
++++ b/studies/P13-gauge-meter/REVIEW.md
+@@ -0,0 +1,8 @@
++# P13: review
++
++1. **Most boring explanation.** The 182 GeV is the paper's own two-loop number; the study reproduces a known mismatch of the simple model and adds the residents' shifts.
++2. **Chosen after seeing data.** A scratch check before the plan showed that y_t(M_Pl) = y_t* gives 0.75, not 0.965; the plan was written after that, to follow the paper's critical trajectory. The main number and the residents were not seen before the freeze (the code test used a transition at 10¹⁵ GeV, outside the plan).
++3. **Closest published work.** 1803.04027 (182 GeV at two loops); 1707.01107 (171 GeV with gauge couplings at zero, and 182 to 185 GeV with right-handed neutrinos and an axion in the gravitational counting); later work on new matter in asymptotic safety, not read. What is added: the shift per ledger resident, measured with the repository's instrument.
++4. **Input that changes the conclusion.** Not within the errors of the inputs (0.56 GeV against a 9.6 GeV gap); only the gravitational model (f_g, f_y, transition) can.
++5. **Opposite result, possible?** Yes: had M_t^AS come out within a few GeV of the measurement, a resident's shift would have been a prediction.
++6. **Not shown.** The residents' effect on f_g, f_y through the gravitational sector itself (the 1707.01107 counting of degrees of freedom), which shifts M_t by several GeV on its own.
+diff --git a/studies/P13-gauge-meter/output.txt b/studies/P13-gauge-meter/output.txt
+new file mode 100644
+index 0000000..214d07b
+--- /dev/null
++++ b/studies/P13-gauge-meter/output.txt
+@@ -0,0 +1,24 @@
++P13: the top mass of asymptotically safe gravity (1803.04027, critical trajectory) as a second meter; CPU float64
++   PASS  g_Y(173 GeV) from the fixed point, f_g = 9.7e-3, one loop: 0.358026 (target 0.358 +- 0.002)
++   PASS  y_t(173 GeV) on the critical trajectory, f_g = 9.7e-3, f_y = 1.188e-4, one loop: 0.964397 (target 0.965 +- 0.005)
++   reported: y_t(M_tr) critical 0.4344, y_b(M_tr) 0.00625, y_b(173 GeV) 0.0177; s0 = y_b*^2 = 1.335e-05
++
++M_t^AS (central inputs, M_tr 1e19 GeV, s = s0): 182.247 GeV; doubled steps 182.247; converged True
++   s = 0: 182.243 GeV
++   s = 4s0: 182.261 GeV
++   transition at 1.22e+19 GeV: 182.385 GeV
++   transition at 2.435e+18 GeV: 181.271 GeV
++   inputs (500 draws): sigma 0.564 GeV; s systematic 0.014 GeV
++   against row A (172.6 +- 0.27): +9.647 GeV = +15.43 sigma_tot
++   against row C (172.81 +- 0.26): +9.437 GeV = +15.20 sigma_tot
++   FOUNDATION (lambda(M_Pl) = 0, P6): 170.972 GeV
++
++residents: shift of M_t^AS (one-loop Delta b above M and above M_tr)
++   Xi1 (1,3)_1              M 1e+03: +0.64; M 1e+06: -0.03; M 1e+10: -0.81  seen: True
++   S1 (1,1)_1               M 1e+03: -0.31; M 1e+06: -0.41; M 1e+10: -0.55  seen: True
++   Xi (1,3)_0               M 1e+03: +0.67; M 1e+06: +0.52; M 1e+10: +0.36  seen: True
++   SMASH quark (3,1)_-1/3   M 1e+03: +4.32; M 1e+06: +2.47; M 1e+10: +1.06  seen: True
++   singlet S (control)      M 1e+03: +0.00; M 1e+06: +0.00; M 1e+10: +0.00  seen: False
++
++decision rule: M_t^AS is 15.4 sigma_tot from row A; residents that lower M_t^AS are favoured under asymptotic safety; a closing mass would be a candidate prediction (owner first)
++all gates passed: True; converged: True; may be read: True
+diff --git a/studies/P13-gauge-meter/results.json b/studies/P13-gauge-meter/results.json
+new file mode 100644
+index 0000000..1faef6e
+--- /dev/null
++++ b/studies/P13-gauge-meter/results.json
+@@ -0,0 +1,610 @@
++{
++  "study": "P13",
++  "plan_sha256": "ea1fd06b00c5078fcb6a0aad0bf673cbee7b3a8a4e37de3c66b85c13fe0a4ac3",
++  "date": "2026-12-09",
++  "code_commit": "195b1eaabaedf1536eb13ab7f80760ee2198a3db",
++  "device": "cpu float64 (numpy)",
++  "gates": [
++    {
++      "name": "g_Y(173 GeV) from the fixed point, f_g = 9.7e-3, one loop",
++      "target": 0.358,
++      "tolerance": 0.002,
++      "value": 0.35802590042239696,
++      "passed": true
++    },
++    {
++      "name": "y_t(173 GeV) on the critical trajectory, f_g = 9.7e-3, f_y = 1.188e-4, one loop",
++      "target": 0.965,
++      "tolerance": 0.005,
++      "value": 0.9643972468054532,
++      "passed": true
++    }
++  ],
++  "all_gates_passed": true,
++  "read": true,
++  "numbers": {
++    "s0": 1.3352050181634735e-05,
++    "transition_1.22e+19": 182.38493530450978,
++    "transition_2.435e+18": 181.2710958413399,
++    "Mt_AS": 182.2473592572869,
++    "Mt_AS_doubled": 182.24735925715328,
++    "s_variants": {
++      "0": 182.24268044166445,
++      "4s0": 182.26138859688245
++    },
++    "sigma_inputs": 0.5635576707844939,
++    "sigma_s": 0.014029339595566626,
++    "pull_A": 15.4344103087056,
++    "pull_C": 15.201903576787698,
++    "residents": {
++      "Xi1 (1,3)_1": {
++        "delta_b": [
++          0.6,
++          0.6666666666666666,
++          0.0
++        ],
++        "shift_GeV": {
++          "1e+03": 0.6356809391265301,
++          "1e+06": -0.03437377371650996,
++          "1e+10": -0.8088767537121271
++        },
++        "seen": true
++      },
++      "S1 (1,1)_1": {
++        "delta_b": [
++          0.2,
++          0.0,
++          0.0
++        ],
++        "shift_GeV": {
++          "1e+03": -0.3066660261757477,
++          "1e+06": -0.4133595537336987,
++          "1e+10": -0.5496965156132205
++        },
++        "seen": true
++      },
++      "Xi (1,3)_0": {
++        "delta_b": [
++          0.0,
++          0.3333333333333333,
++          0.0
++        ],
++        "shift_GeV": {
++          "1e+03": 0.6698887907693347,
++          "1e+06": 0.5184840999867788,
++          "1e+10": 0.35982003080715685
++        },
++        "seen": true
++      },
++      "SMASH quark (3,1)_-1/3": {
++        "delta_b": [
++          0.26666666666666666,
++          0.0,
++          0.6666666666666666
++        ],
++        "shift_GeV": {
++          "1e+03": 4.318940744170106,
++          "1e+06": 2.472006726104553,
++          "1e+10": 1.0550614098369806
++        },
++        "seen": true
++      },
++      "singlet S (control)": {
++        "delta_b": [
++          0.0,
++          0.0,
++          0.0
++        ],
++        "shift_GeV": {
++          "1e+03": 0.0,
++          "1e+06": 0.0,
++          "1e+10": 0.0
++        },
++        "seen": false
++      }
++    },
++    "draws_Mt_AS": [
++      183.02691509570923,
++      182.5760914351082,
++      182.17601587247185,
++      182.28735387679077,
++      183.19375900340592,
++      183.83927637080197,
++      182.35362542067398,
++      181.9880783043417,
++      181.3835096635313,
++      183.9056421807919,
++      181.57892220413675,
++      182.80196425210474,
++      182.46468192998287,
++      183.01492152745473,
++      181.67381817289012,
++      181.37136188858838,
++      182.46780136594194,
++      182.5657994470403,
++      182.98165740263929,
++      181.31356642496954,
++      181.9616398782838,
++      182.1709059403675,
++      181.46453107820477,
++      182.23084293549942,
++      182.6311316412479,
++      182.36316569902885,
++      181.33615681668746,
++      182.42398444467474,
++      182.7797989896173,
++      182.70227716012923,
++      182.64263634813352,
++      181.3799455642712,
++      182.4497300114052,
++      182.4424092915061,
++      182.01908016849242,
++      182.2115141866224,
++      181.78175337388245,
++      182.99565731077388,
++      181.9008237514726,
++      181.69708555503576,
++      182.27693862796613,
++      182.29331167161993,
++      182.64682628717134,
++      181.59312121487812,
++      181.80273651048705,
++      182.51965561716173,
++      183.59962990524153,
++      182.668828117709,
++      181.58248116154294,
++      182.24348260219062,
++      181.7263207236145,
++      181.26874394292938,
++      181.7835888525528,
++      181.85130503438145,
++      182.4498163689864,
++      182.89551423695605,
++      183.0227220643507,
++      182.702081246183,
++      182.04821924758804,
++      182.30997554911494,
++      182.27731356880284,
++      183.02263472505413,
++      181.7436936918658,
++      182.09703324104856,
++      183.15198897211968,
++      182.64964918899688,
++      181.9754933380905,
++      182.4798344221424,
++      182.25409760281653,
++      182.1994142949986,
++      182.73587173136337,
++      182.3967836542633,
++      182.3294647376306,
++      182.04974879112004,
++      181.19212434938638,
++      181.97842909193636,
++      182.8057209183606,
++      182.30553309730743,
++      181.9087215485966,
++      182.14468381768353,
++      181.78357526926064,
++      182.38044462564832,
++      183.56651664364685,
++      183.13919531659383,
++      183.1189118197303,
++      182.84450454623752,
++      182.13797619238,
++      181.44639407831997,
++      182.2317344304112,
++      181.8545503404093,
++      182.74937384471056,
++      182.41362827601378,
++      181.88583093669146,
++      182.622360806214,
++      183.89581282928555,
++      181.6862285019139,
++      182.89608746213312,
++      182.76552855419413,
++      182.1840685917931,
++      181.99075355410395,
++      182.19163360416348,
++      182.430153860915,
++      182.63440548903526,
++      182.5474873934729,
++      182.55506426339457,
++      181.79411359471487,
++      182.36924740465912,
++      181.86578122858256,
++      181.77088888816414,
++      182.87609635985515,
++      181.93117801717045,
++      181.7719581140247,
++      182.28758031413992,
++      181.18217439511827,
++      182.22760095328832,
++      182.47351692406002,
++      181.95344562392776,
++      182.5286068816375,
++      183.42186528586547,
++      183.01126515789326,
++      182.92355409074324,
++      182.6654481502016,
++      182.06468767754902,
++      182.082389582289,
++      181.99197947565742,
++      182.3511554184937,
++      182.3400362707114,
++      181.7369627085989,
++      183.1374281004948,
++      181.68938380856937,
++      182.30752629190007,
++      182.90314817949823,
++      182.14515287867542,
++      181.8401590971172,
++      182.25967852776608,
++      183.46153755902864,
++      182.77480208160108,
++      182.12978539335165,
++      182.5848482259615,
++      182.21654872054438,
++      181.308329456136,
++      182.421683660618,
++      182.80342227257484,
++      182.98129672608192,
++      182.2516682389847,
++      181.43272826899775,
++      182.93643716684866,
++      182.0662252465111,
++      182.56008071321403,
++      182.91450213293427,
++      182.50993522569811,
++      182.3458865233598,
++      181.79118579605972,
++      182.00915686095442,
++      182.20529108826096,
++      182.07552265647575,
++      182.48732871098125,
++      181.17769248809282,
++      181.7596325134624,
++      182.36985049605354,
++      181.88700933042364,
++      181.88857150331216,
++      181.51221945462586,
++      182.59285979997452,
++      183.17462750912014,
++      181.5155957322447,
++      182.73056333567692,
++      181.2638818730224,
++      182.32136508393202,
++      180.9932532131198,
++      182.57066188888984,
++      182.3335453767201,
++      182.2730063219542,
++      182.94162563759846,
++      182.439623599689,
++      182.30245814955114,
++      181.80769642853133,
++      182.34310748412813,
++      181.84620192450674,
++      181.91392413702354,
++      183.04715164800484,
++      182.74613748442653,
++      182.53764311699305,
++      182.65044758368018,
++      181.52035735597096,
++      182.37837535902906,
++      181.2666443880261,
++      181.96868161767253,
++      182.38185696901684,
++      182.26486789428026,
++      182.54513656790144,
++      182.0688330188053,
++      182.38014185623078,
++      182.3885202706517,
++      183.03074246022422,
++      183.12424717236206,
++      181.36159906776166,
++      182.22146690064932,
++      182.89853593093056,
++      181.97988818088243,
++      182.36874067830507,
++      181.87250149540003,
++      181.49428861262462,
++      182.30488261086788,
++      181.89720997691134,
++      182.14578023481258,
++      181.36215600249295,
++      181.58992863550847,
++      182.0321221142213,
++      181.91599561493072,
++      182.49993032750936,
++      181.61672866507843,
++      182.75951005556888,
++      182.58864353654093,
++      182.4083523296491,
++      182.59757013195656,
++      182.23641414211176,
++      181.91479643191312,
++      182.19110372406396,
++      181.4725270895646,
++      182.16810889749848,
++      182.71234123019667,
++      181.39583204239065,
++      182.77252826604172,
++      181.8653696303314,
++      182.13659416457514,
++      182.10460157939312,
++      182.44767646766724,
++      182.96946470783482,
++      182.02937326974043,
++      183.154582590385,
++      182.10396996359736,
++      182.45152328466483,
++      182.55911726588212,
++      181.80227924169697,
++      181.38013265711223,
++      182.10771711727818,
++      182.751656582757,
++      182.6762705244402,
++      182.05873819652751,
++      183.18895041139425,
++      182.05157143019932,
++      181.81351228603043,
++      182.7911385622653,
++      182.7475292403561,
++      181.78178518263513,
++      182.66982096765287,
++      181.4770908144265,
++      182.16981126383268,
++      183.51982751611123,
++      182.87545305704424,
++      182.65727183093733,
++      182.54131372596888,
++      181.923990445073,
++      182.4002782140676,
++      182.62937678851233,
++      181.60847976465934,
++      182.2469239879058,
++      182.59489131964034,
++      182.36878735532292,
++      182.4337406075208,
++      182.00175973790974,
++      181.53717632970753,
++      182.16916807795315,
++      181.21838143921033,
++      181.8484894586487,
++      182.9806692530139,
++      183.10920743230122,
++      182.6204488686395,
++      180.80000041895184,
++      182.97326351114958,
++      182.57309203418143,
++      182.27123516348604,
++      182.72769211637566,
++      182.59509921511278,
++      181.57793485316608,
++      181.5830640557601,
++      182.82289047391322,
++      181.01591396728062,
++      182.51167920593346,
++      182.50945201578983,
++      182.50754837201387,
++      183.30045068846093,
++      183.0952129033941,
++      183.1385153885141,
++      182.7617397934558,
++      182.4464372631316,
++      182.7130177513968,
++      182.32974903008278,
++      181.81251564407043,
++      182.32196887514834,
++      181.33823819333517,
++      181.88113074824625,
++      183.39588555983775,
++      182.59461752878673,
++      182.20533305793825,
++      181.87067947532526,
++      181.17184553416595,
++      181.96414759141197,
++      181.7363901830634,
++      182.30673512389572,
++      182.30463284402887,
++      182.18707513126557,
++      181.225071542592,
++      183.27117042893852,
++      182.6091162743211,
++      182.27345500840556,
++      182.18491273535648,
++      182.56231935436952,
++      182.84850827454554,
++      182.66611889498074,
++      181.48983300864717,
++      181.46185697685323,
++      181.01393662626955,
++      182.28885712614937,
++      182.60709404312195,
++      182.85554928914024,
++      182.33017550205892,
++      182.67324856736852,
++      181.80880957522848,
++      182.64269287550093,
++      182.22038179282447,
++      181.82471731684618,
++      181.2973699458374,
++      182.74902500942457,
++      180.99524045741563,
++      182.5844228469725,
++      181.86819675532772,
++      182.45565941121833,
++      181.88106811930396,
++      182.52019833034328,
++      182.24634547897148,
++      181.50857564032952,
++      181.88297135474093,
++      181.34215653398715,
++      182.37940919192843,
++      182.93932624805515,
++      182.5052809734676,
++      182.19059458308723,
++      183.03845835634226,
++      181.56182203678665,
++      182.68047775099924,
++      182.48767432687353,
++      182.0315887940719,
++      182.41257468917672,
++      181.4630608409719,
++      182.20525614976012,
++      182.34004319949193,
++      181.48118704508101,
++      182.04178027641515,
++      182.55978126735073,
++      182.7012125133346,
++      181.72397424517305,
++      182.78843296798848,
++      181.94934618603054,
++      182.35122699116823,
++      181.8128234041014,
++      182.50153084655366,
++      181.87777583434683,
++      182.4254138906437,
++      182.41725153461374,
++      182.794898395332,
++      181.70138819200167,
++      182.74827953723906,
++      182.30619843706307,
++      183.08550696974507,
++      181.9454488364452,
++      182.041080566027,
++      182.21161123843973,
++      182.00230427583713,
++      181.99292876304324,
++      181.65228447049586,
++      181.15506945978763,
++      181.5030752394393,
++      181.9069650338529,
++      182.4068401609445,
++      182.0621698488618,
++      181.69621441490781,
++      181.98713730015706,
++      182.29819258071586,
++      183.81835005791694,
++      182.8015111541973,
++      182.30680561898959,
++      181.47492519348742,
++      182.1756152075514,
++      181.95489069071775,
++      182.63660546498758,
++      183.51583737868916,
++      182.13987288382873,
++      180.9942849705812,
++      181.9838918492025,
++      181.3667835506825,
++      182.71190592477282,
++      183.1602439655112,
++      182.51557199518263,
++      181.13892422559064,
++      182.003974715007,
++      182.89886353046,
++      181.73611427614838,
++      182.01412552246765,
++      182.27823967864256,
++      182.55584878001764,
++      182.38044339751437,
++      182.3835780028494,
++      182.26287357744954,
++      182.01260348934633,
++      182.20680729449415,
++      182.21430107522804,
++      181.6742583481487,
++      182.27513415885326,
++      182.34976289169484,
++      182.5720520622844,
++      182.48188498839173,
++      181.65486314219697,
++      181.51872575815614,
++      182.33988257727034,
++      182.2132174870114,
++      182.2823569843154,
++      181.97120575133002,
++      181.56550703453254,
++      182.32753181045433,
++      182.1498873749484,
++      182.74669854467345,
++      182.82729823231588,
++      183.0396398187822,
++      182.8977631880256,
++      181.56096599818315,
++      180.95865479875505,
++      181.91088204063618,
++      181.50150768963758,
++      181.3365268480755,
++      182.51335053115133,
++      181.1843455295695,
++      182.8163368693669,
++      182.88605348464029,
++      183.80829141821303,
++      183.03193747079516,
++      183.50487056791567,
++      181.8619842147646,
++      181.89505555034873,
++      182.87234559746867,
++      181.58818999698858,
++      182.95154918367422,
++      182.1052345221744,
++      181.13877622608672,
++      183.18096421136514,
++      181.5474419388577,
++      183.74983436392716,
++      181.31878523870702,
++      181.7436985589754,
++      182.29114373726094,
++      182.29775241339604,
++      181.25822606444189,
++      182.4221902433242,
++      182.2860586514916,
++      182.48745106098212,
++      181.37253173197095,
++      182.0100948745843,
++      182.36054800768585,
++      182.64646912812566,
++      182.40100092323954,
++      182.14288995700673,
++      181.9890121745423,
++      183.09535836442143,
++      181.76719418409905,
++      182.519696888743,
++      181.19400276166346,
++      183.28174713656966,
++      182.40456217490961,
++      181.25069491946712,
++      182.57874714686338,
++      183.02605533180167,
++      182.71108104448896,
++      182.27565054936088,
++      182.71759321727075,
++      181.82591864649822,
++      182.0639581445523,
++      182.1241137936213,
++      182.25364653503954,
++      181.6317291026987,
++      183.03180849074758,
++      182.2028644285527,
++      181.56956824035413,
++      182.1096852326314,
++      182.35901894792707,
++      182.36766860549142,
++      182.85369784963828,
++      182.1177221736847,
++      181.759071189319,
++      182.56554012244442,
++      182.96688788155532,
++      181.77187490344892,
++      181.34891936047748,
++      181.8185069993956,
++      182.32751717267976,
++      181.6943918858547,
++      182.29386127930982,
++      181.6707273299025,
++      182.68959003495226,
++      181.64676992514748
++    ],
++    "verdict": "M_t^AS is 15.4 sigma_tot from row A; residents that lower M_t^AS are favoured under asymptotic safety; a closing mass would be a candidate prediction (owner first)"
++  }
++}
+diff --git a/studies/P13-gauge-meter/study.toml b/studies/P13-gauge-meter/study.toml
+index 0b27073..820a866 100644
+--- a/studies/P13-gauge-meter/study.toml
++++ b/studies/P13-gauge-meter/study.toml
+@@ -1,10 +1,10 @@
+ id = "P13"
+ title = "Is the running of the gauge couplings a second meter of the desert?"
+ short = "gauge-meter"
+-status = "planned"
++status = "closed"
+ question = "For each resident of the ledger, how much does it shift alpha_s, alpha and the ratio of the electron to the proton mass, and is any shift large enough to be read against measurement as a second meter next to the top mass?"
+-plain = "The top-quark mass is today the only meter of what lives in the desert, and it says how much but not where. A particle in the desert that feels the strong or electromagnetic force would also change how those forces grow or weaken with energy, and so the strength of electricity and the proton's mass at low energy. This study asks whether that change is big enough to be measured, which would give a second, independent reading of the same unknown."
+-next = "Run the frozen plan: the top mass of asymptotically safe gravity (1803.04027) from the gauge couplings at M_Pl, and how much each charged resident moves it."
++plain = "If gravity behaves in a particular way above the Planck energy (asymptotic safety), the strengths of the electric and nuclear forces there fix the top-quark mass. With today's measured forces that gives 182 GeV, against the measured 172.6: this simple version of the idea misses by about ten GeV. Every particle in the desert that carries electric charge or colour moves that 182 by a fraction of a GeV to a few GeV, so the method can see them, but none of them closes a ten-GeV gap. A real second meter needs a calculation of the gravity part, not a fit."
++next = "Closed. The gauge meter exists under asymptotic safety and sees every charged resident (shifts 0.3 to 4.3 GeV), but the simple model misses the top by 9.6 GeV (15 sigma), more than any resident moves it. It becomes useful only with a computed gravitational sector (f_g, f_y, degrees-of-freedom counting)."
+ depends = ["P2", "P3"]
+ 
+ [plan]
+@@ -17,11 +17,11 @@ name = "g_Y(173 GeV) from the fixed point, f_g = 9.7e-3, one loop"
+ source = "1803.04027"
+ target = "0.358"
+ tolerance = "0.002"
+-status = "open"
++status = "passed"
+ 
+ [[gate]]
+ name = "y_t(173 GeV) on the critical trajectory, f_g = 9.7e-3, f_y = 1.188e-4, one loop"
+ source = "1803.04027"
+ target = "0.965"
+ tolerance = "0.005"
+-status = "open"
++status = "passed"
+-- 
+2.55.0.windows.5
+

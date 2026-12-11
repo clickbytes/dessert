@@ -1,0 +1,26 @@
+From a66575973d07d9aabe7008bb8fb1d272b52e12cc Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pawe=C5=82=20Pot=C4=99pa?= <pawel.potepa@hotmail.com>
+Date: Wed, 9 Dec 2026 00:46:36 +0100
+Subject: [PATCH 09/13] Knowledge K5.9: alpha_s would have to be about 0.1226
+ to close the gap, 5 sigma above the PDG 2025 average (arithmetic from P17)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ programme/KNOWLEDGE.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/programme/KNOWLEDGE.md b/programme/KNOWLEDGE.md
+index 9423038..17514f4 100644
+--- a/programme/KNOWLEDGE.md
++++ b/programme/KNOWLEDGE.md
+@@ -85,6 +85,7 @@ Status: **established** (computed with gates passed, or read at L3 or better), *
+ | K5.5 | SMASH axion 50 to 200 µeV; r ≳ 0.004 | E12 | SEED `docs/predictions.md` row E12 | partial (abstract-level, soft window) |
+ | K5.6 | P12: GAMBIT's singlet effect to 1.5 %; scale of the minimum 2.6 × off (gate failed) | | P12 report | established (with failed gate) |
+ | K5.7 | P13: under asymptotic safety (1803.04027, critical trajectory) the gauge couplings at M_Pl fix M_t = 182.25 ± 0.56 GeV, 15σ above the measurement; charged residents shift it by 0.3 to 4.3 GeV, the singlet by 0 | the meter exists but its model misses by more than any resident moves it | P13 | open (needs a computed gravitational sector) |
++| K5.9 | α_s as the lever of the gap: P17 row C gives D = 0.01183 at α_s 0.1180 and 0.00560 at 0.1204; linear extrapolation puts D = 0 at α_s ≈ 0.1226 (arithmetic, not run), 5σ above the PDG 2025 average 0.1180 ± 0.0009 (`pdg-2026-top-alphas`, eq. 9.25) and 6σ above FLAG 2024's 0.1183 ± 0.0007 (eq. 9.23) | α_s cannot close the gap within today's averages; NNPDF's own 0.1204 halves it | P17, pdg-2026-top-alphas | closed by arithmetic |
+ | K5.8 | two-term relations among the five couplings near M_Pl, top mass hidden: 822 distinct invariant predictions cover 160 to 185 GeV completely; 475 hits at 172.60, none informative | coverage 1.0; best −4.6 bits after trials | P18 | killed (as evidence for a second condition) |
+ 
+ ## K6. Rows of the brief not in reach
+-- 
+2.55.0.windows.5
+

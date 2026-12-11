@@ -1,0 +1,39 @@
+From a0565f9753eebfe6fcedbcabb1a93d14771727e1 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pawe=C5=82=20Pot=C4=99pa?= <pawel.potepa@hotmail.com>
+Date: Wed, 9 Dec 2026 13:55:22 +0100
+Subject: [PATCH 1/2] notes/dyt4-exact: prediction of the critical-mass change
+ before the exact four-loop dyt4
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ notes/dyt4-exact/PREDICTION.md | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+ create mode 100644 notes/dyt4-exact/PREDICTION.md
+
+diff --git a/notes/dyt4-exact/PREDICTION.md b/notes/dyt4-exact/PREDICTION.md
+new file mode 100644
+index 0000000..02f9a46
+--- /dev/null
++++ b/notes/dyt4-exact/PREDICTION.md
+@@ -0,0 +1,18 @@
++# Prediction: the exact four-loop term in critical.dyt4 (2026-12-09, written before the change is run)
++
++Change to be made: `critical.dyt4(M, a3)` becomes y_tree x z_m^(4) x (alpha_s(M)/pi)^4, with
++z_m^(4)(n_l = 5, mu = M) = -859.96 (Marquard, Smirnov, Smirnov and Steinhauser, arXiv 1502.01030, eq. `eq::zm4`,
++tex 397-404) and y_tree = sqrt(2) M / V, V = 246.21971 GeV (Buttazzo et al., arXiv 1307.3536, tex 547).
++The current form expands around m_t(m_t) and multiplies by y_t (eq. 57) instead of y_tree.
++
++Expected (pointers from the lab's round 6, `D:\work\run\smash-yt\r6\r6_output.txt`, not yet results here):
++- dyt4 at M_t 172.5, alpha_s(M_Z) 0.1180: -0.001036 now, -0.00118 +- 0.00003 after.
++- The extra Delta y_t is about -0.00014. Round 5's slope of the critical mass (+0.423 GeV for -0.00244,
++  +0.179 GeV for -0.00104) is about 170 GeV per unit of y_t, so the critical pole mass with `four=True`
++  at M_h 125.20, alpha_s 0.1180, M_W 80.3692 rises from 171.151 GeV to **171.175 +- 0.005 GeV** (+0.024).
++- The four-loop MS-bar critical mass (`critical.msbar_mass`) rises from 161.435 to about 161.457 GeV.
++- The three-loop critical mass (170.972 GeV) and Lambda (`mu_cross`) do not change: neither uses dyt4.
++- Consequence for the checks: `tests/test_engine.py::test_critical_masses_of_seed_iteration_164` pins M4 to
++  171.151 and the MS-bar value to 161.435 (the centre of sealed row E14) within 0.002 GeV; it will fail.
++  That failure is to be reported, not fixed. `python tools/dessert.py check` should stay clean (no sealed file
++  is edited).
+-- 
+2.55.0.windows.5
+

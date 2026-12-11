@@ -1,0 +1,444 @@
+From 195b1eaabaedf1536eb13ab7f80760ee2198a3db Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pawe=C5=82=20Pot=C4=99pa?= <pawel.potepa@hotmail.com>
+Date: Wed, 9 Dec 2026 00:15:55 +0100
+Subject: [PATCH 06/13] P13: freeze the plan (the top mass of asymptotically
+ safe gravity as a second meter; 1803.04027 and 1707.01107 read at L3), before
+ any run
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ OWNER.md                           |   4 +-
+ STATUS.md                          |   6 +-
+ literature/1707.01107.md           |  23 ++++
+ literature/1803.04027.md           |  31 +++++
+ literature/INDEX.md                |   2 +
+ studies/P13-gauge-meter/PLAN.md    |  40 ++++++
+ studies/P13-gauge-meter/run.py     | 201 +++++++++++++++++++++++++++++
+ studies/P13-gauge-meter/study.toml |  22 +++-
+ 8 files changed, 321 insertions(+), 8 deletions(-)
+ create mode 100644 literature/1707.01107.md
+ create mode 100644 literature/1803.04027.md
+ create mode 100644 studies/P13-gauge-meter/PLAN.md
+ create mode 100644 studies/P13-gauge-meter/run.py
+
+diff --git a/OWNER.md b/OWNER.md
+index 647568a..1081026 100644
+--- a/OWNER.md
++++ b/OWNER.md
+@@ -102,11 +102,11 @@ Our calculator was checked against a second published singlet calculation, by th
+ 
+ ## P13: Is the running of the gauge couplings a second meter of the desert?
+ 
+-**State:** idea (a question, not yet read).
++**State:** planned (the plan is frozen; nothing run).
+ 
+ The top-quark mass is today the only meter of what lives in the desert, and it says how much but not where. A particle in the desert that feels the strong or electromagnetic force would also change how those forces grow or weaken with energy, and so the strength of electricity and the proton's mass at low energy. This study asks whether that change is big enough to be measured, which would give a second, independent reading of the same unknown.
+ 
+-**Next step:** Read first: the running of alpha_s and alpha above a heavy coloured or charged threshold (one and two loops), and the SMASH vector-like quark. Then decide whether a plan is worth freezing or the study closes by citation.
++**Next step:** Run the frozen plan: the top mass of asymptotically safe gravity (1803.04027) from the gauge couplings at M_Pl, and how much each charged resident moves it.
+ 
+ ## P14: Which decoder hides the 1.6 GeV between the critical and the measured top mass?
+ 
+diff --git a/STATUS.md b/STATUS.md
+index aec38ef..1a7a7f5 100644
+--- a/STATUS.md
++++ b/STATUS.md
+@@ -18,7 +18,7 @@ Every study, its state and its gates. Source of truth: `studies/*/study.toml`. R
+ | P10 | [Can a Peccei-Quinn field with right-handed neutrinos (SMASH) meet the conditions of the project at once?](studies/P10-pq-seesaw/README.md) | **closed** | P2, P3 | 2 of 2 | 2026-12-07 |
+ | P11 | [Ledger version 2: what does the scalaron of R^2 inflation transfer?](studies/P11-ledger-v2/README.md) | **closed** | P1 | — | 2026-12-07 |
+ | P12 | [Does the instrument reproduce GAMBIT's singlet once the conventions agree?](studies/P12-gambit-check/README.md) | **closed** | P2 | 2 of 3 | 2026-12-08 |
+-| P13 | [Is the running of the gauge couplings a second meter of the desert?](studies/P13-gauge-meter/README.md) | **idea** | P2, P3 | — | — |
++| P13 | [Is the running of the gauge couplings a second meter of the desert?](studies/P13-gauge-meter/README.md) | **planned** | P2, P3 | 0 of 2 | 2026-12-09 |
+ | P14 | [Which decoder hides the 1.6 GeV between the critical and the measured top mass?](studies/P14-decoders/README.md) | **closed** | P7, P13 | 1 of 1 | 2026-12-08 |
+ | P15 | [Which scalar particles can supply the push the top mass points to, suddenly or gradually, and what would betray each of them?](studies/P15-residents/README.md) | **closed** | P2, P3, P4, P14 | 4 of 4 | 2026-12-08 |
+ | P16 | [Which next measurement or calculation separates the hypotheses about the gap most, per unit of cost?](studies/P16-witness-matrix/README.md) | **closed** | P7, P14, P15 | 2 of 2 | 2026-12-08 |
+@@ -43,7 +43,7 @@ flowchart LR
+   P10["P10 PQ + neutrinos<br/>closed"]:::closed
+   P11["P11 ledger-v2<br/>closed"]:::closed
+   P12["P12 gambit-check<br/>closed"]:::closed
+-  P13["P13 gauge-meter<br/>idea"]:::idea
++  P13["P13 gauge-meter<br/>planned"]:::planned
+   P14["P14 decoders<br/>closed"]:::closed
+   P15["P15 residents<br/>closed"]:::closed
+   P16["P16 witness matrix<br/>closed"]:::closed
+@@ -122,6 +122,8 @@ A gate is a printed number that the instrument must reproduce before anything is
+ | P12 | GAMBIT-0: M_t (GeV) at which the SM's smallest lambda is -0.037631/2 (calibration) | 1705.07931 | 173.34 | 6.84 | passed |
+ | P12 | GAMBIT-lambda: smallest lambda at lam_hS 0.5, m_S 1.3 TeV, against 0.0522133/2 | 1705.07931 | 0.02610665 | 0.005 | passed |
+ | P12 | GAMBIT-mu: log10 of the scale (GeV) of that minimum | 1705.07931 | 9.146 | 0.3 | failed |
++| P13 | g_Y(173 GeV) from the fixed point, f_g = 9.7e-3, one loop | 1803.04027 | 0.358 | 0.002 | open |
++| P13 | y_t(173 GeV) on the critical trajectory, f_g = 9.7e-3, f_y = 1.188e-4, one loop | 1803.04027 | 0.965 | 0.005 | open |
+ | P14 | lambda(M_Pl) at the measured point (M_t 172.57, M_h 125.20, alpha_s 0.1180) | SEED:iteration-134 | -0.0106 | 0.0001 | passed |
+ | P15 | lambda(M_Pl) at the reference point of 1307.3536 through this integrator, residents off | 1307.3536 | -0.0143 | 0.0001 | passed |
+ | P15 | KR-b point through this integrator with N = 1 | 1407.6015 | -0.0029 | 0.0005 | passed |
+diff --git a/literature/1707.01107.md b/literature/1707.01107.md
+new file mode 100644
+index 0000000..a34c39c
+--- /dev/null
++++ b/literature/1707.01107.md
+@@ -0,0 +1,23 @@
+++++
++id = "1707.01107"
++title = "Top mass from asymptotic safety"
++authors = "Astrid Eichhorn, Aaron Held"
++year = 2017
++level = "L3"
++read_on = "2026-12-09"
++reader = "agent, arXiv HTML of v3 (15 Dec 2017), whole text"
++url = "https://arxiv.org/abs/1707.01107"
++used_in = ["P13"]
++title_checked = true
+++++
++
++# Eichhorn and Held 2017: top mass from asymptotic safety
++
++"Matches version accepted in Phys. Lett. B" (DOI 10.1016/j.physletb.2017.12.040). How much was read: the whole HTML text of v3.
++
++## Content used
++
++- One-loop Standard Model running plus gravity: β_{y_t} = (1/32π²)(9y_t³ + 3y_b²y_t + y_t(−16g₃² − 9/2 g₂² − 17/10 g₁²)) + G_N y_t f_y(Λ) (eq. 1); β_{g_i} = b_i g_i³/(16π²) − G_N g_i f_g(Λ) (eq. 5), b = 41/10, −19/6, −7.
++- Fixed point (eqs. 9, 11): G_N* = 3.29, Λ* = −4.51; y_t* = 0.36, λ₄* = 0.01, **g_i* = 0** (all gauge couplings at the free fixed point).
++- Prediction: running M_t = 161 GeV, "M_t,pole=171", M_h = 132 GeV (v3 comment: "counting of degrees of freedom in Eq.(7) changed"). No error given; the regulator moves the gravitational fixed point "up to 60%". With right-handed neutrinos and an axion in the gravitational counting, "a running top mass of M_t=182(185) GeV".
++- No hypercharge prediction in this paper (that is 1803.04027).
+diff --git a/literature/1803.04027.md b/literature/1803.04027.md
+new file mode 100644
+index 0000000..72a6288
+--- /dev/null
++++ b/literature/1803.04027.md
+@@ -0,0 +1,31 @@
+++++
++id = "1803.04027"
++title = "Mass difference for charged quarks from asymptotically safe quantum gravity"
++authors = "Astrid Eichhorn, Aaron Held"
++year = 2018
++level = "L3"
++read_on = "2026-12-09"
++reader = "agent, arXiv HTML of v2 (identical with the published version), whole text"
++url = "https://arxiv.org/abs/1803.04027"
++used_in = ["P13"]
++title_checked = true
+++++
++
++# Eichhorn and Held 2018: mass difference for charged quarks from asymptotic safety
++
++Phys. Rev. Lett. 121, 151302 (2018). How much was read: the whole HTML text of v2. Quotes are verbatim and short.
++
++## Content used
++
++- Eq. 1: k∂_k g_i = b_{0,i} g_i³/(16π²) − f_g g_i, with b_{0,3} = −7, b_{0,2} = −19/6, b_{0,Y} = [19 + 36(Y_b² + 2Y_Q² + Y_t²)]/6 (41/6 with Standard Model charges; arithmetic). g_Y = g′ (not SU(5) normalised).
++- Eq. 2: β_{g_Y} = 0 at g_{Y*}² = 16π² f_g / b_{0,Y}.
++- Eq. 3: β_{y_t(b)} = y_{t(b)}/(16π²) (3/2 y_{b(t)}² + 9/2 y_{t(b)}² − 9/4 g₂² − 8 g₃²) − f_y y_{t(b)} − 3 y_{t(b)}/(16π²) (Y_Q² + Y_{t(b)}²) g_Y².
++- Eq. 4: y_{t/b*}² = (8/3)π² [f_y + 3 f_g (2Y_Q² + 3Y_{t/b}² − Y_{b/t}²)/(2 b_{0,Y})].
++- **Eq. 5, with Standard Model charges: y_{t*}² − y_{b*}² = ⅓ g_{Y*}²**. Both f_g and f_y drop out of this relation (arithmetic: from eqs. 2 and 4 the difference is (Y_t² − Y_b²) g_{Y*}², and Y_t² − Y_b² = 1/3).
++- f_g and f_y are "two free parameters"; with f_g = 9.7 × 10⁻³ and f_y = 1.188 × 10⁻⁴ (Fig. 1): "g(k_IR)=0.358, y_t(k_IR)=0.965, and y_b(k_IR)=0.018 at k_IR=173 GeV", one loop; "a top pole mass … of M_t=178 GeV". With two-loop Standard Model terms: f_g = 9.8 × 10⁻³, f_y = 1.1266 × 10⁻⁴, "a top pole-mass of M_t=182 GeV".
++- Transition: "a sharp transition to f_g=0=f_y for k≤M_Planck", M_Planck = 10¹⁹ GeV; "Varying the scale significantly away from 10¹⁹ GeV results in a mismatch of M_b/M_t".
++- "A quantitatively precise calculation of f_y,f_g is subject to future studies."
++
++## Not found
++
++Error bars on M_t, M_b, g_Y; any treatment of new particles (right-handed neutrinos, axion, scalars).
+diff --git a/literature/INDEX.md b/literature/INDEX.md
+index 76d8c10..d90ecc0 100644
+--- a/literature/INDEX.md
++++ b/literature/INDEX.md
+@@ -36,7 +36,9 @@ One note per paper. The level says how the paper was read; a gate may rest only
+ | [1608.05414](1608.05414.md) | Ballesteros, Redondo, Ringwald and Tamarit, 2016 | Unifying inflation with the axion, dark matter, baryogenesis and the seesaw mechanism | L3 | P10 |
+ | [1610.01639](1610.01639.md) | Ballesteros, Redondo, Ringwald and Tamarit, 2016 | Standard Model-Axion-Seesaw-Higgs Portal Inflation. Five problems of particle physics and cosmology solved in one stroke | L3 | P10 |
+ | [1705.07931](1705.07931.md) | GAMBIT, 2017 | Status of the scalar singlet dark matter model | L3 | P2, P4 |
++| [1707.01107](1707.01107.md) | Astrid Eichhorn, Aaron Held, 2017 | Top mass from asymptotic safety | L3 | P13 |
+ | [1711.10391](1711.10391.md) | de Blas, Criado, Pérez-Victoria and Santiago, 2018 | Effective description of general extensions of the Standard Model: the complete tree-level dictionary | L2 | P15 |
++| [1803.04027](1803.04027.md) | Astrid Eichhorn, Aaron Held, 2018 | Mass difference for charged quarks from asymptotically safe quantum gravity | L3 | P13 |
+ | [1806.11281](1806.11281.md) | Athron et al., 2018 | Impact of vacuum stability, perturbativity and XENON1T on global fits of Z2 and Z3 scalar singlet dark matter | L3 | P4 |
+ | [1808.10465](1808.10465.md) | GAMBIT, 2018 | Global analyses of Higgs portal singlet dark matter models using GAMBIT | L2 | P1 |
+ | [2008.01096](2008.01096.md) | Ema, Mukaida and van de Vis, 2020 | Renormalization Group Equations of Higgs-R^2 Inflation | L2 | P11 |
+diff --git a/studies/P13-gauge-meter/PLAN.md b/studies/P13-gauge-meter/PLAN.md
+new file mode 100644
+index 0000000..0410014
+--- /dev/null
++++ b/studies/P13-gauge-meter/PLAN.md
+@@ -0,0 +1,40 @@
++# P13 plan: a target for the gauge meter, the top mass of asymptotic safety
++
++Written 2026-12-09, before any run of this study, after reading 1803.04027 and 1707.01107 in full (notes in `literature/`, L3). Programme BIG UNKNOWN, item 3.D (decision 0016).
++
++## 1. Why the question of the idea had to change
++
++The idea (README) asked how much a resident shifts α_s(M_Z), α(0) and m_e/m_p. Those are measured inputs: a resident above M_Z changes the running **above** its mass, so it changes the couplings near the Planck scale, not the low-energy values. A gauge meter therefore needs a condition at the top, as the top-mass meter has λ = 0. The reading found one with a mechanism: asymptotically safe gravity above M_Pl (1803.04027). There the hypercharge coupling sits at a fixed point, g_Y*² = 16π² f_g / b_{0,Y}, and the Yukawas follow a critical trajectory that starts at their fixed point (eq. 4) in the far ultraviolet and is pulled down to M_Pl by the growing g₂ and g₃; "the Yukawa couplings are fixed uniquely at M_Planck". So y_t(M_Pl) is a function of g_Y, g₂, g₃ at M_Pl and of f_y, and f_y is fixed by the bottom Yukawa being small. That gives a top mass from the gauge couplings: a second meter. Every resident with hypercharge or colour moves g_Y, g₂, g₃ at M_Pl and the coefficients b_i above it, and so moves that top mass.
++
++A check before this plan (scratch, not a result): putting y_t(M_Pl) = y_t* directly gives y_t(173 GeV) ≈ 0.75, against the paper's 0.965; following the critical trajectory as the paper describes gives 0.9644. The plan uses the critical trajectory.
++
++## 2. Instrument
++
++- **Above M_Pl** (one loop, the paper's eqs. 1 and 3 with f_g, f_y constant; transition sharp at M_tr = 10¹⁹ GeV): g₂, g₃ are run up from their values at M_tr over 1000 e-folds (they fall towards zero, the free fixed point); g_Y is held at g_Y*; then the whole system is run down from there to M_tr, starting y_t, y_b at their eq.-4 values. The result y_t^crit(M_tr) is the target. Steps: 5000 each way, checked against 10000.
++- **Below M_Pl** the repository's three-loop instrument (`engine`, `matching`, row A inputs of P7): it gives g₁, g₂, g₃, y_t at M_tr as functions of M_t.
++- **f_g** = b_{0,Y} g_Y(M_tr)² / (16π²), so that the measured g_Y at M_tr is the fixed point (g_Y = √(3/5) g₁). **f_y** from y_b*² = s: f_y = 3s/(8π²) − 3 f_g (2Y_Q² + 3Y_b² − Y_t²)/(2 b_{0,Y}), with s₀ the value of y_b*² in the paper's own set-up (f_g = 9.7 × 10⁻³, f_y = 1.188 × 10⁻⁴) and s varied over 0 to 4 s₀ as a systematic.
++- **M_t^AS**: the top pole mass at which y_t from the three-loop instrument at M_tr equals y_t^crit(M_tr), by secant iterations to 0.001 GeV.
++
++## 3. Gates (the paper's one-loop set-up, source 1803.04027)
++
++| # | gate | target | tolerance |
++|---|---|---|---|
++| 1 | g_Y(173 GeV) from g_Y* with f_g = 9.7 × 10⁻³, one-loop Standard Model below 10¹⁹ GeV | 0.358 | 0.002 |
++| 2 | y_t(173 GeV) on the critical trajectory with f_g = 9.7 × 10⁻³, f_y = 1.188 × 10⁻⁴, one loop throughout; g₂, g₃ at 10¹⁹ GeV from row A run up at one loop | 0.965 | 0.005 |
++
++## 4. Statistic and variants
++
++- M_t^AS at central inputs; its error from 500 draws of (M_h, α_s, M_W, δy_t) of P7 (seed 13); s at 0, s₀, 4 s₀; M_tr at 10¹⁹, 1.22 × 10¹⁹ and 2.435 × 10¹⁸ GeV.
++- Beside it: FOUNDATION's 170.97 and rows A (172.60 ± 0.27), C (172.81 ± 0.26). The paper's own one-loop chain (178 GeV in its text) is not recomputed.
++- **Residents** (one-loop Δb above their mass M, at M = 10³, 10⁶, 10¹⁰ GeV; Δb = (Δb₁, Δb₂, Δb₃), b₁ in SU(5) normalisation): Ξ₁ (1,3)₁ complex scalar (3/5, 2/3, 0); 𝒮₁ (1,1)₁ (1/5, 0, 0); Ξ (1,3)₀ real scalar (0, 1/3, 0); SMASH quark (3,1)₋₁/₃ Dirac (4/15, 0, 2/3); singlet 𝒮 (0, 0, 0) as control. Their effect enters three ways: 1/g_i² at M_tr shifted by −Δb_i ln(M_tr/M)/(8π²); y_t(M_tr) from the three-loop instrument shifted by the difference of two one-loop runs of y_t (with and without the resident) from M to M_tr; the b_i above M_tr raised by Δb_i (b_{0,Y} by (5/3)Δb₁). Reported: ΔM_t^AS. The resident's own Yukawa or quartic couplings are not included.
++
++## 5. What each outcome will mean (fixed now)
++
++- **The meter sees a resident** if |ΔM_t^AS| > 0.5 GeV at some tried mass; it is blind to it otherwise.
++- If |M_t^AS − 172.60| < 2σ_tot (σ_tot: draws, the spread over s, and 0.27 in quadrature): asymptotic safety agrees with the measured top mass in the Standard Model, and it disagrees with FOUNDATION's 170.97 unless a resident moves one of them.
++- If M_t^AS is off by more than 2σ_tot: the residents whose ΔM_t^AS has the sign that closes the gap are favoured under asymptotic safety, and the mass at which one closes it is a candidate prediction, to be sealed only with the owner.
++- Every reading is conditional on asymptotic safety with constant f_g, f_y and a sharp transition, which is a hypothesis, not a measurement.
++
++## 6. Not decided here
++
++Whether asymptotic safety is right; computed values of f_g, f_y; two-loop terms above M_Pl; the residents' own couplings.
+diff --git a/studies/P13-gauge-meter/run.py b/studies/P13-gauge-meter/run.py
+new file mode 100644
+index 0000000..b02ab82
+--- /dev/null
++++ b/studies/P13-gauge-meter/run.py
+@@ -0,0 +1,201 @@
++"""Study P13: the top mass of asymptotically safe gravity as a second meter (PLAN.md, frozen).
++
++Run: python studies/P13-gauge-meter/run.py
++"""
++from __future__ import annotations
++
++import math
++import sys
++from pathlib import Path
++
++import numpy as np
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
++
++from dessert import engine, matching, study  # noqa: E402
++
++K = 1 / (16 * math.pi ** 2)
++MTR = 1e19
++MH, SMH, AS, SAS, MW, SMW = 125.20, 0.11, 0.1180, 0.0009, 80.3692, 0.0133
++YQ, YT, YB = 1 / 6, 2 / 3, -1 / 3
++B0Y = (19 + 36 * (YB ** 2 + 2 * YQ ** 2 + YT ** 2)) / 6       # 41/6, g_Y = g'
++B2, B3 = -19 / 6, -7.0
++FG_P, FY_P = 9.7e-3, 1.188e-4                                  # the paper's set-up (Fig. 1)
++EFOLDS = 1000.0
++
++
++def beta(s, bY, b2, b3, fg, fy):
++    gY, g2, g3, yt, yb = s
++    gyuk = 9 / 4 * g2 ** 2 + 8 * g3 ** 2
++    return np.array([
++        bY * K * gY ** 3 - fg * gY, b2 * K * g2 ** 3 - fg * g2, b3 * K * g3 ** 3 - fg * g3,
++        yt * K * (1.5 * yb ** 2 + 4.5 * yt ** 2 - gyuk) - fy * yt - 3 * yt * K * (YQ ** 2 + YT ** 2) * gY ** 2,
++        yb * K * (1.5 * yt ** 2 + 4.5 * yb ** 2 - gyuk) - fy * yb - 3 * yb * K * (YQ ** 2 + YB ** 2) * gY ** 2])
++
++
++def rk4(s, t0, t1, n, hold_gY=None, **c):
++    s, h = np.array(s, dtype=float), (t1 - t0) / n
++    for _ in range(n):
++        k1 = beta(s, **c); k2 = beta(s + h / 2 * k1, **c); k3 = beta(s + h / 2 * k2, **c); k4 = beta(s + h * k3, **c)
++        s = s + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
++        if hold_gY is not None:
++            s[0] = s[0] * 0 + hold_gY
++    return s
++
++
++def fixed_point(fg, fy, bY):
++    gY2 = 16 * math.pi ** 2 * fg / bY
++    yt2 = 8 / 3 * math.pi ** 2 * (fy + 3 * fg * (2 * YQ ** 2 + 3 * YT ** 2 - YB ** 2) / (2 * bY))
++    yb2 = 8 / 3 * math.pi ** 2 * (fy + 3 * fg * (2 * YQ ** 2 + 3 * YB ** 2 - YT ** 2) / (2 * bY))
++    return gY2, yt2, yb2
++
++
++def fy_from_s(s, fg, bY):
++    return 3 * s / (8 * math.pi ** 2) - 3 * fg * (2 * YQ ** 2 + 3 * YB ** 2 - YT ** 2) / (2 * bY)
++
++
++def critical(gY, g2, g3, s, db=(0.0, 0.0, 0.0), n=5000):
++    """y_t(M_tr) on the critical trajectory; gY, g2, g3 at M_tr (arrays); s = y_b*^2."""
++    bY, b2, b3 = B0Y + 5 / 3 * db[0], B2 + db[1], B3 + db[2]
++    fg = bY * gY ** 2 / (16 * math.pi ** 2)
++    fy = fy_from_s(s, fg, bY)
++    _, yt2, yb2 = fixed_point(fg, fy, bY)
++    z = np.zeros_like(gY)
++    c = dict(bY=bY, b2=b2, b3=b3, fg=fg, fy=fy)
++    up = rk4([gY, g2, g3, z, z], 0.0, EFOLDS, n, hold_gY=gY, **c)
++    dn = rk4([gY, up[1], up[2], np.sqrt(yt2), np.sqrt(np.maximum(yb2, 0.0))], EFOLDS, 0.0, n, hold_gY=gY, **c)
++    return dn[3]
++
++
++def below(Mt, mtr, Mh, a3, MW_, dyt, steps=800):
++    Mt = np.atleast_1d(np.asarray(Mt, dtype=float))
++    x = engine.run(matching.start(Mt, Mh, a3, MW_, 0.0, dyt), Mt, mu1=mtr, steps=steps, device="cpu")["x"]
++    return x
++
++
++def resident_shift(Mt, M, mtr, db, Mh, a3, MW_, dyt):
++    """One-loop shifts at M_tr from a resident above M: d(1/g_i^2) and d ln y_t."""
++    xM = below(Mt, M, Mh, a3, MW_, dyt)
++    L = math.log(mtr / M)
++    t = np.linspace(0.0, L, 2001)
++    b = np.array([41 / 10, -19 / 6, -7.0])
++    dl = np.zeros(len(xM))
++    for i, cy in enumerate((17 / 20, 9 / 4, 8.0)):
++        inv0 = 1 / xM[:, i][:, None] - 2 * b[i] * K * t[None, :]
++        inv1 = inv0 - 2 * db[i] * K * t[None, :]
++        dl += -cy * K * np.trapezoid(1 / inv1 - 1 / inv0, t, axis=1)
++    dinv = -2 * np.array(db) * K * L
++    return dinv, dl
++
++
++def mt_as(mtr=MTR, s=None, Mh=MH, a3=AS, MW_=MW, dyt=0.0, db=(0.0, 0.0, 0.0), M=None, n=5000, steps=800):
++    s = S0 if s is None else s
++    nn = max(np.size(Mh), np.size(a3), np.size(MW_), np.size(dyt))
++
++    def F(Mt):
++        x = below(Mt, mtr, Mh, a3, MW_, dyt, steps)
++        g1sq, g2sq, g3sq, yt = x[:, 0], x[:, 1], x[:, 2], np.sqrt(x[:, 3])
++        if M is not None:
++            dinv, dl = resident_shift(Mt, M, mtr, db, Mh, a3, MW_, dyt)
++            g1sq, g2sq, g3sq = 1 / (1 / g1sq + dinv[0]), 1 / (1 / g2sq + dinv[1]), 1 / (1 / g3sq + dinv[2])
++            yt = yt * np.exp(dl)
++        return yt - critical(np.sqrt(0.6 * g1sq), np.sqrt(g2sq), np.sqrt(g3sq), s, db, n)
++
++    a, b = np.full(nn, 172.6), np.full(nn, 180.0)
++    fa, fb = F(a), F(b)
++    for _ in range(12):
++        c = b - fb * (b - a) / (fb - fa)
++        a, fa, b, fb = b, fb, c, F(c)
++        if np.max(np.abs(b - a)) < 0.001:
++            break
++    return b
++
++
++def main():
++    global S0
++    d, meta = study.open_run(__file__)
++    lines = []
++
++    def say(t=""):
++        print(t, flush=True)
++        lines.append(t)
++
++    g = [study.Gate(x["name"], x["target"], x["tolerance"]) for x in meta["gate"]]
++    # gates: the paper's one-loop set-up
++    gY2, yt2, yb2 = fixed_point(FG_P, FY_P, B0Y)
++    S0 = yb2
++    x0 = matching.start(172.60, MH, AS, MW)[0]
++    sm = dict(bY=B0Y, b2=B2, b3=B3, fg=0.0, fy=0.0)
++    up = rk4([0.0, math.sqrt(x0[1]), math.sqrt(x0[2]), 0.0, 0.0], math.log(172.60), math.log(MTR), 4000, **sm)
++    c = dict(bY=B0Y, b2=B2, b3=B3, fg=FG_P, fy=FY_P)
++    gYs = math.sqrt(gY2)
++    uv = rk4([gYs, up[1], up[2], 0.0, 0.0], 0.0, EFOLDS, 5000, hold_gY=gYs, **c)
++    dn = rk4([gYs, uv[1], uv[2], math.sqrt(yt2), math.sqrt(max(yb2, 0.0))], EFOLDS, 0.0, 5000, hold_gY=gYs, **c)
++    ir = rk4(dn, math.log(MTR), math.log(173.0), 4000, **sm)
++    g[0].check(ir[0])
++    g[1].check(ir[3])
++    say("P13: the top mass of asymptotically safe gravity (1803.04027, critical trajectory) as a second meter; CPU float64")
++    for gg in g:
++        say(gg.line())
++    say(f"   reported: y_t(M_tr) critical {dn[3]:.4f}, y_b(M_tr) {dn[4]:.5f}, y_b(173 GeV) {ir[4]:.4f}; s0 = y_b*^2 = {S0:.3e}")
++    say()
++
++    out = {"s0": S0}
++    cen = float(mt_as()[0])
++    cen2 = float(mt_as(n=10000, steps=1600)[0])
++    converged = abs(cen - cen2) < 0.02
++    say(f"M_t^AS (central inputs, M_tr 1e19 GeV, s = s0): {cen:.3f} GeV; doubled steps {cen2:.3f}; converged {converged}")
++    sv = {}
++    for k, s in (("0", 0.0), ("4s0", 4 * S0)):
++        sv[k] = float(mt_as(s=s)[0])
++        say(f"   s = {k}: {sv[k]:.3f} GeV")
++    ss = max(abs(v - cen) for v in sv.values())
++    for mu in (1.22e19, 2.435e18):
++        v = float(mt_as(mtr=mu)[0])
++        out[f"transition_{mu:.4g}"] = v
++        say(f"   transition at {mu:.4g} GeV: {v:.3f} GeV")
++    rng = np.random.default_rng(13)
++    nd = 500
++    dr = dict(Mh=MH + SMH * rng.standard_normal(nd), a3=AS + SAS * rng.standard_normal(nd),
++              MW_=MW + SMW * rng.standard_normal(nd), dyt=matching.DYT_TH * rng.standard_normal(nd))
++    draws = mt_as(**dr)
++    sp = float(np.std(draws))
++    say(f"   inputs (500 draws): sigma {sp:.3f} GeV; s systematic {ss:.3f} GeV")
++    out.update({"Mt_AS": cen, "Mt_AS_doubled": cen2, "s_variants": sv, "sigma_inputs": sp, "sigma_s": ss})
++    for lab, (m, e) in (("A", (172.60, 0.27)), ("C", (172.81, 0.26))):
++        st = math.sqrt(e ** 2 + sp ** 2 + ss ** 2)
++        out[f"pull_{lab}"] = (cen - m) / st
++        say(f"   against row {lab} ({m} +- {e}): {cen - m:+.3f} GeV = {(cen - m) / st:+.2f} sigma_tot")
++    say("   FOUNDATION (lambda(M_Pl) = 0, P6): 170.972 GeV")
++    say()
++
++    res = {"Xi1 (1,3)_1": (3 / 5, 2 / 3, 0.0), "S1 (1,1)_1": (1 / 5, 0.0, 0.0), "Xi (1,3)_0": (0.0, 1 / 3, 0.0),
++           "SMASH quark (3,1)_-1/3": (4 / 15, 0.0, 2 / 3), "singlet S (control)": (0.0, 0.0, 0.0)}
++    out["residents"] = {}
++    say("residents: shift of M_t^AS (one-loop Delta b above M and above M_tr)")
++    for name, db in res.items():
++        row = {f"{M:.0e}": float(mt_as(db=db, M=M)[0]) - cen for M in (1e3, 1e6, 1e10)}
++        seen = max(abs(v) for v in row.values()) > 0.5
++        out["residents"][name] = {"delta_b": db, "shift_GeV": row, "seen": seen}
++        say(f"   {name:24s} " + "; ".join(f"M {k}: {v:+.2f}" for k, v in row.items()) + f"  seen: {seen}")
++
++    pull = out["pull_A"]
++    if abs(pull) < 2:
++        verdict = "M_t^AS agrees with the measured top mass in the Standard Model; it disagrees with FOUNDATION's 170.97 unless a resident moves one of them"
++    else:
++        sign = "lower" if pull > 0 else "raise"
++        verdict = (f"M_t^AS is {abs(pull):.1f} sigma_tot from row A; residents that {sign} M_t^AS are favoured under asymptotic safety; "
++                   "a closing mass would be a candidate prediction (owner first)")
++    say()
++    say("decision rule: " + verdict)
++    passed = all(x.passed for x in g)
++    say(f"all gates passed: {passed}; converged: {converged}; may be read: {passed and converged}")
++    (d / "output.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
++    study.record(d, meta, g, {**out, "draws_Mt_AS": [float(v) for v in draws], "verdict": verdict},
++                 "cpu float64 (numpy)", passed and converged)
++
++
++S0 = None
++
++if __name__ == "__main__":
++    main()
+diff --git a/studies/P13-gauge-meter/study.toml b/studies/P13-gauge-meter/study.toml
+index 54d96c3..0b27073 100644
+--- a/studies/P13-gauge-meter/study.toml
++++ b/studies/P13-gauge-meter/study.toml
+@@ -1,13 +1,27 @@
+ id = "P13"
+ title = "Is the running of the gauge couplings a second meter of the desert?"
+ short = "gauge-meter"
+-status = "idea"
++status = "planned"
+ question = "For each resident of the ledger, how much does it shift alpha_s, alpha and the ratio of the electron to the proton mass, and is any shift large enough to be read against measurement as a second meter next to the top mass?"
+ plain = "The top-quark mass is today the only meter of what lives in the desert, and it says how much but not where. A particle in the desert that feels the strong or electromagnetic force would also change how those forces grow or weaken with energy, and so the strength of electricity and the proton's mass at low energy. This study asks whether that change is big enough to be measured, which would give a second, independent reading of the same unknown."
+-next = "Read first: the running of alpha_s and alpha above a heavy coloured or charged threshold (one and two loops), and the SMASH vector-like quark. Then decide whether a plan is worth freezing or the study closes by citation."
++next = "Run the frozen plan: the top mass of asymptotically safe gravity (1803.04027) from the gauge couplings at M_Pl, and how much each charged resident moves it."
+ depends = ["P2", "P3"]
+ 
+ [plan]
+-sha256 = ""
+-frozen = ""
++sha256 = "ea1fd06b00c5078fcb6a0aad0bf673cbee7b3a8a4e37de3c66b85c13fe0a4ac3"
++frozen = "2026-12-09"
+ history = []
++
++[[gate]]
++name = "g_Y(173 GeV) from the fixed point, f_g = 9.7e-3, one loop"
++source = "1803.04027"
++target = "0.358"
++tolerance = "0.002"
++status = "open"
++
++[[gate]]
++name = "y_t(173 GeV) on the critical trajectory, f_g = 9.7e-3, f_y = 1.188e-4, one loop"
++source = "1803.04027"
++target = "0.965"
++tolerance = "0.005"
++status = "open"
+-- 
+2.55.0.windows.5
+

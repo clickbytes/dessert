@@ -1,0 +1,136 @@
+From 49208cd5ad0f6ebd116257cc2177e1136c5278ca Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pawe=C5=82=20Pot=C4=99pa?= <pawel.potepa@hotmail.com>
+Date: Wed, 9 Dec 2026 13:41:49 +0100
+Subject: [PATCH 2/2] notes/yt-4loop: run, output and note (Lambda moves
+ +0.72/+0.90 decade with Buttazzo's 4-loop estimate, +0.28/+0.35 with the
+ engine's dyt4)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ notes/yt-4loop/NOTE.md    | 41 ++++++++++++++++++++++++++++++++++
+ notes/yt-4loop/output.txt | 11 ++++++++++
+ notes/yt-4loop/run.py     | 46 +++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 98 insertions(+)
+ create mode 100644 notes/yt-4loop/NOTE.md
+ create mode 100644 notes/yt-4loop/output.txt
+ create mode 100644 notes/yt-4loop/run.py
+
+diff --git a/notes/yt-4loop/NOTE.md b/notes/yt-4loop/NOTE.md
+new file mode 100644
+index 0000000..2119b3c
+--- /dev/null
++++ b/notes/yt-4loop/NOTE.md
+@@ -0,0 +1,41 @@
++# Note: the instability scale with four-loop QCD in the y_t matching (result, 2026-12-09)
++
++Plan and prediction: [`PLAN.md`](PLAN.md) (committed alone, before the run). Script: [`run.py`](run.py); every number
++below is in [`output.txt`](output.txt) [computed: engine as it is, CPU float64, 800 steps; 1600 steps agree to 1e-4].
++No study, gate or formula was changed.
++
++## Plain paragraph
++The engine fixes the top quark's coupling to the Higgs field with a published fit that includes the strong-force
++correction to three loops. The fourth loop is a small extra correction, but the scale where the Higgs coupling turns
++negative is very sensitive to the top coupling. How much it moves depends on which estimate of the fourth loop one uses:
++the older estimate printed by Buttazzo et al. moves the scale up by 0.7 to 0.9 of a decade; the four-loop coefficient
++already in the engine (used for the critical top mass) moves it by about 0.3 of a decade. Either is larger than the
++error the engine now assigns to the top coupling.
++
++## Results
++| inputs | y_t(M_t), 3-loop | log10 Λ, 3-loop | + Buttazzo's −0.00244 | + engine `dyt4` | ± DYT_TH (0.00050) |
++|---|---|---|---|---|---|
++| row A (172.60, 125.20, 0.1180, 80.3692) | 0.93303 | 10.607 | 11.323 (+0.716) | 10.890 (+0.284; dyt4 −0.00104) | +0.133 / −0.128 |
++| SMASH (172.38, 125.09, 0.1185, 80.385) | 0.93150 | 11.171 | 12.070 (+0.899) | 11.526 (+0.354; dyt4 −0.00105) | +0.163 / −0.155 |
++
++Critical pole mass (λ(M_Pl) = 0, `critical.pole_mass`, row A's M_h, α_s, M_W): 170.972 GeV three-loop;
++171.151 (+0.179) with `four=True`; 171.395 (+0.423) with the constant −0.00244.
++
++## Reading
++- Buttazzo et al.'s printed four-loop shift (−0.00244; 1307.3536 tex 1196, read in round 4 of the run) is 2.3 times the
++  engine's own four-loop term `critical.dyt4` (−0.00104 to −0.00105), which uses the coefficient in `qcd.C[3]` = 8.49
++  (cited in `qcd.py` to Marquard, Smirnov, Smirnov and Steinhauser 1502.01030, eq. 14, a computation that postdates
++  Buttazzo's estimate). The engine is therefore not consistent with itself: λ(M_Pl) and the critical mass can be taken
++  with four loops (`four=True`), Λ (`mu_cross`) only with three. The size of the four-loop term is an open question of
++  reading (which number is current), not of computing; the round-2 pointer coefficient 8.949 in α_s(M_t) gives about
++  −0.0012, the same size as `dyt4`.
++- Both estimates move Λ by more than `DYT_TH` does: Buttazzo's by 5.5 to 5.7 times, `dyt4` by 2.2 times the
++  ±1σ shift. Against P10's spread of log10 Λ over its error draws (0.67 decade, `studies/P10-pq-seesaw/output.txt`),
++  Buttazzo's shift is 1.1σ at row A, `dyt4`'s 0.4σ.
++- The window that rests on Λ (P10: top of the m_ρ window = Λ_I, 4.04e10 GeV) moves to 2.1e11 GeV (Buttazzo) or
++  7.8e10 GeV (`dyt4`). The SMASH offset of the lab (Fig. 5 10^12.6, text 10^12.81 against 11.17): `dyt4` closes 0.35
++  of the 1.43 to 1.64 decades, Buttazzo's estimate 0.90.
++
++## What it does not show
++It does not decide which four-loop number is right (that needs 1502.01030 and Buttazzo's source read at L3 for this
++point), and it does not change any study: P10's results stand as computed, with Λ at three loops.
+diff --git a/notes/yt-4loop/output.txt b/notes/yt-4loop/output.txt
+new file mode 100644
+index 0000000..17e99b9
+--- /dev/null
++++ b/notes/yt-4loop/output.txt
+@@ -0,0 +1,11 @@
++Buttazzo four-loop shift B4 = -0.00244; DYT_TH = 0.0005
++row A (P10) (172.6, 125.2, 0.118, 80.3692): y_t(3-loop) = 0.93303; engine dyt4 = -0.00104
++   log10 Lambda: 3-loop 10.607; +B4 11.323 (shift +0.716); +dyt4 10.890 (shift +0.284)
++   for scale: y_t -+ DYT_TH gives 10.740 / 10.479 (shift +0.133 / -0.128)
++   convergence: 3-loop at 1600 steps 10.6068 vs 800 10.6068
++SMASH (172.38, 125.09, 0.1185, 80.385): y_t(3-loop) = 0.93150; engine dyt4 = -0.00105
++   log10 Lambda: 3-loop 11.171; +B4 12.070 (shift +0.899); +dyt4 11.526 (shift +0.354)
++   for scale: y_t -+ DYT_TH gives 11.334 / 11.016 (shift +0.163 / -0.155)
++   convergence: 3-loop at 1600 steps 11.1710 vs 800 11.1710
++critical pole mass (lambda(M_Pl) = 0) at row A's M_h, alpha_s, M_W: 3-loop 170.972; four=True 171.151 (shift +0.179); dyt = B4 171.395 (shift +0.423) GeV
++P10 spread of log10 Lambda (16-84 %/2, studies/P10-pq-seesaw/output.txt): 0.67 decade
+diff --git a/notes/yt-4loop/run.py b/notes/yt-4loop/run.py
+new file mode 100644
+index 0000000..51b390d
+--- /dev/null
++++ b/notes/yt-4loop/run.py
+@@ -0,0 +1,46 @@
++"""Note yt-4loop: the instability scale and the critical top mass with four-loop QCD in y_t(M_t). See PLAN.md.
++Run: python notes/yt-4loop/run.py  (writes output.txt next to this file). Calls the engine as it is; changes nothing."""
++from __future__ import annotations
++
++import math
++import sys
++from pathlib import Path
++
++import numpy as np
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
++from dessert import critical, engine, matching  # noqa: E402
++
++B4 = 0.93446 - 0.93690   # Buttazzo et al. 1307.3536 tex 1196: the estimated four-loop QCD shift of y_t at their point
++ROWS = {"row A (P10)": (172.60, 125.20, 0.1180, 80.3692), "SMASH": (172.38, 125.09, 0.1185, 80.385)}
++out = []
++
++
++def say(s=""):
++    print(s); out.append(s)
++
++
++def lam_I(inp, dyt=0.0, steps=800):
++    r = engine.run(matching.start(*inp, dyt=dyt), inp[0], steps=steps, device="cpu")
++    return float(np.log10(r["mu_cross"][0]))
++
++
++say(f"Buttazzo four-loop shift B4 = {B4:+.5f}; DYT_TH = {matching.DYT_TH}")
++for name, inp in ROWS.items():
++    d4 = float(critical.dyt4(inp[0], inp[2]))
++    y3 = float(matching.yt(inp[0], inp[2]))
++    l3, lb, le = lam_I(inp), lam_I(inp, B4), lam_I(inp, d4)
++    lp, lm = lam_I(inp, +matching.DYT_TH), lam_I(inp, -matching.DYT_TH)
++    say(f"{name} {inp}: y_t(3-loop) = {y3:.5f}; engine dyt4 = {d4:+.5f}")
++    say(f"   log10 Lambda: 3-loop {l3:.3f}; +B4 {lb:.3f} (shift {lb-l3:+.3f}); +dyt4 {le:.3f} (shift {le-l3:+.3f})")
++    say(f"   for scale: y_t -+ DYT_TH gives {lm:.3f} / {lp:.3f} (shift {lm-l3:+.3f} / {lp-l3:+.3f})")
++    say(f"   convergence: 3-loop at 1600 steps {lam_I(inp, steps=1600):.4f} vs 800 {l3:.4f}")
++inp = ROWS["row A (P10)"]
++m3 = float(critical.pole_mass(inp[1], inp[2], inp[3], device="cpu")[0])
++m4 = float(critical.pole_mass(inp[1], inp[2], inp[3], four=True, device="cpu")[0])
++mb = float(critical.pole_mass(inp[1], inp[2], inp[3], dyt=B4, device="cpu")[0])
++say(f"critical pole mass (lambda(M_Pl) = 0) at row A's M_h, alpha_s, M_W: 3-loop {m3:.3f}; four=True {m4:.3f} "
++    f"(shift {m4-m3:+.3f}); dyt = B4 {mb:.3f} (shift {mb-m3:+.3f}) GeV")
++s = (11.36 - 10.02) / 2
++say(f"P10 spread of log10 Lambda (16-84 %/2, studies/P10-pq-seesaw/output.txt): {s:.2f} decade")
++(Path(__file__).parent / "output.txt").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
+-- 
+2.55.0.windows.5
+

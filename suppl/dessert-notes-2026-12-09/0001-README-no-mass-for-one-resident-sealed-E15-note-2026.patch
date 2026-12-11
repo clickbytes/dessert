@@ -1,0 +1,44 @@
+From b11d56e5acd93b6c3fc7777c8b9a98b6a042f3b5 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pawe=C5=82=20Pot=C4=99pa?= <pawel.potepa@hotmail.com>
+Date: Wed, 9 Dec 2026 12:28:51 +0100
+Subject: [PATCH] README: no mass for one resident;
+ sealed/E15-note-2026-12-09.md: what E15 tests
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ README.md                     | 2 +-
+ sealed/E15-note-2026-12-09.md | 9 +++++++++
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+ create mode 100644 sealed/E15-note-2026-12-09.md
+
+diff --git a/README.md b/README.md
+index 5600755..20e17ec 100644
+--- a/README.md
++++ b/README.md
+@@ -33,7 +33,7 @@ All twelve studies (P1 to P12) are closed (2026-12-08); the table in [`STATUS.md
+ - **The meter reads positive** (P7): if λ vanishes at the Planck scale, the desert must supply about +0.010.
+ - **The simplest filler is ruled out** (P4, P9): a dark-matter particle tied to the Higgs, at 702 GeV, would have been seen by detectors by a factor of about 21.
+ - **Who can fill it** (P3, P9, P10, P11): bosons can, fermions cannot (heavy right-handed neutrinos move the meter the wrong way). A singlet with a vacuum value fills it at a portal coupling of about 0.06 at any mass from 1 TeV to the Planck scale. SMASH (a Peccei-Quinn field, heavy neutrinos, the axion) fills it with a jump of 0.0112 to 0.0116 at any m_ρ from 10⁸ GeV up to the Standard Model's instability scale, 4.0 × 10¹⁰ GeV. The scalaron of R² inflation gives a gradual push above about 3 × 10¹³ GeV of a size nobody fixes. **The axion is therefore an admissible filler, not an indicated one**: the data do not choose between these.
+-- **The second condition adds nothing** (P9, P10): once F1 is met by a resident, β_λ(M_Pl) is +7.0 × 10⁻⁵ at every mass of the resident, seven standard errors above zero, against +16.7 × 10⁻⁵ in the Standard Model alone. The shift comes from λ going to zero, not from where the resident sits. So F2 does not fix the resident's parameters, the Peccei-Quinn scale and the axion mass stay free, and F1 and F2 together predict no mass. Whether F2 should be demanded at all is open.
++- **The second condition adds nothing** (P9, P10): once F1 is met by a resident, β_λ(M_Pl) is +7.0 × 10⁻⁵ at every mass of the resident, seven standard errors above zero, against +16.7 × 10⁻⁵ in the Standard Model alone. The shift comes from λ going to zero, not from where the resident sits. So F2 does not fix the resident's parameters, the Peccei-Quinn scale and the axion mass stay free, and F1 and F2 together predict no mass for one resident. (With a second resident, a seesaw neutrino, THEORY-OF-OBJECTIVITY L11 finds that they fix a coupling, and so a neutrino mass, but only if F2 is imposed at an end point of the scale, and F2 at an end point depends on the end scale; see `sealed/E15-note-2026-12-09.md` for the same caution on the neutrino row.) Whether F2 should be demanded at all is open.
+ - **Neutrinos** (P5): an empty desert needs a nearly massless lightest neutrino, which gives Σm = 0.059 eV (normal ordering) or 0.100 eV (inverted); sealed as E15.
+ - **The far end is not clean** (P6): if the Higgs drives inflation, the step in λ is four to fifteen times the whole budget.
+ - **Scoring** (P8): the sealed rows fall into two camps by what they need of the desert; the rule for scoring them was fixed before any measurement arrives.
+diff --git a/sealed/E15-note-2026-12-09.md b/sealed/E15-note-2026-12-09.md
+new file mode 100644
+index 0000000..c761b00
+--- /dev/null
++++ b/sealed/E15-note-2026-12-09.md
+@@ -0,0 +1,9 @@
++# A note under E15 (2026-12-09)
++
++This note names [E15](E15.md) and changes nothing in it. It is not sealed here: whether to seal it is the owner's decision (`python tools/dessert.py seal`).
++
++**What E15 tests.** Its premise is the νMSM's: the mass of the lightest active neutrino is below O(10⁻⁵) eV (Asaka, Blanchet and Shaposhnikov, hep-ph/0503065; Shaposhnikov, 0708.3550), cited at level L3 in [P5](../studies/P5-neutrinos/REPORT.md) §1. So Σm_ν = 0.0589 eV (normal ordering) follows from that premise and the oscillation data, and a measurement of it is a test of the νMSM and of the literally empty desert, with no heavy neutrinos. It is not an independent confirmation of the νMSM, because the premise is the νMSM.
++
++**What it does not test.** The desert may be empty by the meter, |D| < B, with a seesaw below about 10^13.5 GeV: P5 §2 shows that a seesaw below that mass is invisible to the meter (one neutrino above 10^13.79 GeV, three degenerate above 10^13.48 GeV move the meter by more than the budget). In that world the lightest neutrino can have any mass, and a Σm_ν above 0.07 eV refutes the νMSM and leaves "empty by the meter" standing.
++
++**Why the note.** An analysis outside the lab read E15 as an independent confirmation of the νMSM; this note records that it is conditional on the premise. SEED's pointer to E15 (`docs/predictions.md`) carries the same sentence since 2026-12-09.
+-- 
+2.55.0.windows.5
+

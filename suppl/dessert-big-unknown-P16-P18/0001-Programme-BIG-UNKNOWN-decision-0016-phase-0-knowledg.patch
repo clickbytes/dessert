@@ -1,0 +1,715 @@
+From 18ef622f1d08d449681d513d48541c22cb6b1522 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pawe=C5=82=20Pot=C4=99pa?= <pawel.potepa@hotmail.com>
+Date: Tue, 8 Dec 2026 22:53:20 +0100
+Subject: [PATCH 01/13] Programme BIG UNKNOWN: decision 0016, phase-0 knowledge
+ table, run registry; P16 plan frozen before any run
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ OWNER.md                                |   8 +
+ STATUS.md                               |   7 +
+ decisions/0016-programme-big-unknown.md |  17 ++
+ decisions/README.md                     |   1 +
+ programme/KNOWLEDGE.md                  | 102 +++++++++++
+ programme/README.md                     |  30 +++
+ programme/SEARCH-DESIGN.md              |  16 ++
+ programme/runs.jsonl                    |   0
+ src/dessert/study.py                    |  19 ++
+ studies/P16-witness-matrix/PLAN.md      |  93 ++++++++++
+ studies/P16-witness-matrix/README.md    |  21 +++
+ studies/P16-witness-matrix/run.py       | 234 ++++++++++++++++++++++++
+ studies/P16-witness-matrix/study.toml   |  27 +++
+ 13 files changed, 575 insertions(+)
+ create mode 100644 decisions/0016-programme-big-unknown.md
+ create mode 100644 programme/KNOWLEDGE.md
+ create mode 100644 programme/README.md
+ create mode 100644 programme/SEARCH-DESIGN.md
+ create mode 100644 programme/runs.jsonl
+ create mode 100644 studies/P16-witness-matrix/PLAN.md
+ create mode 100644 studies/P16-witness-matrix/README.md
+ create mode 100644 studies/P16-witness-matrix/run.py
+ create mode 100644 studies/P16-witness-matrix/study.toml
+
+diff --git a/OWNER.md b/OWNER.md
+index 68982ea..6e9ed8e 100644
+--- a/OWNER.md
++++ b/OWNER.md
+@@ -123,3 +123,11 @@ The Higgs curve would just touch zero if the top quark were about 1.8 GeV lighte
+ P14 left one live suspect: a new boson that appears early enough. The published catalogue of scalars that can talk to known particles has 19 entries. Three of them push the Higgs self-interaction up at once when they appear: a singlet and two triplets, one of which is the particle of a known mechanism for neutrino masses. Each can fill the gap at any mass from about a TeV up to 4 x 10^10 GeV, and each would show differently: the singlet in the Higgs couplings, the triplets in the W mass with opposite signs. Any other scalar can fill the gap gradually if its tie to the Higgs is of medium strength, the stronger the later it appears. Nothing computed here rules any of them out; the list is short, but it does not pick one.
+ 
+ **Next step:** Review to write. Raise 1711.10391 and the electroweak-fit note to L3 to remove the partial tag; read the direct-search limits for the three class T scalars; put the rows of section 5 into a third version of the ledger (a new study); give P13 its target so that the triplets and coloured scalars get a second meter.
++
++## P16: Which next measurement or calculation separates the hypotheses about the gap most, per unit of cost?
++
++**State:** planned (the plan is frozen; nothing run).
++
++Eight explanations of the top-mass gap are on a closed list: nothing missing, a biased read-out, gravity, and five kinds of new scalar particle. Each predicts something different for other measurements (the W mass, the Higgs couplings, an axion signal, gravitational waves from inflation) or nothing beyond the top mass. This study writes those predictions in one table and computes, in bits, how much each possible next step would tell us. It orders the work; it does not say which explanation is true.
++
++**Next step:** Run, then write the report and SEARCH-DESIGN.md from it.
+diff --git a/STATUS.md b/STATUS.md
+index 5a34e55..d983aa3 100644
+--- a/STATUS.md
++++ b/STATUS.md
+@@ -21,6 +21,7 @@ Every study, its state and its gates. Source of truth: `studies/*/study.toml`. R
+ | P13 | [Is the running of the gauge couplings a second meter of the desert?](studies/P13-gauge-meter/README.md) | **idea** | P2, P3 | — | — |
+ | P14 | [Which decoder hides the 1.6 GeV between the critical and the measured top mass?](studies/P14-decoders/README.md) | **run** | P7, P13 | 1 of 1 | 2026-12-08 |
+ | P15 | [Which scalar particles can supply the push the top mass points to, suddenly or gradually, and what would betray each of them?](studies/P15-residents/README.md) | **run** | P2, P3, P4, P14 | 4 of 4 | 2026-12-08 |
++| P16 | [Which next measurement or calculation separates the hypotheses about the gap most, per unit of cost?](studies/P16-witness-matrix/README.md) | **planned** | P7, P14, P15 | 0 of 2 | 2026-12-08 |
+ 
+ States: **idea**: a question, not yet read; **reading**: the literature is being read; **planned**: the plan is frozen; nothing run; **validated**: the instrument passed its gates; **run**: run; report and review to write; **closed**: done.
+ 
+@@ -43,6 +44,7 @@ flowchart LR
+   P13["P13 gauge-meter<br/>idea"]:::idea
+   P14["P14 decoders<br/>run"]:::run
+   P15["P15 residents<br/>run"]:::run
++  P16["P16 witness matrix<br/>planned"]:::planned
+   P2 --> P3
+   P3 --> P4
+   P3 --> P5
+@@ -68,6 +70,9 @@ flowchart LR
+   P3 --> P15
+   P4 --> P15
+   P14 --> P15
++  P7 --> P16
++  P14 --> P16
++  P15 --> P16
+   classDef idea fill:#ffffff,color:#1f2328,stroke:#8c959f,stroke-dasharray:4 3
+   classDef reading fill:#fff3c4,color:#1f2328,stroke:#b58900
+   classDef planned fill:#ffe0c2,color:#1f2328,stroke:#d9480f
+@@ -115,3 +120,5 @@ A gate is a printed number that the instrument must reproduce before anything is
+ | P15 | KR-b point through this integrator with N = 1 | 1407.6015 | -0.0029 | 0.0005 | passed |
+ | P15 | this integrator minus dessert.extended, Z2 singlet point (lambda at M_Pl) | SEED: definition | 0 | 1e-6 | passed |
+ | P15 | this integrator minus dessert.extended, jump of 0.01 at 1e8 GeV (lambda at M_Pl) | SEED: definition | 0 | 1e-6 | passed |
++| P16 | EIG of an oracle minus the entropy of today's posterior (bits) | SEED: definition | 0 | 0.02 | open |
++| P16 | EIG of an action with error 1e6 (bits) | SEED: definition | 0 | 0.02 | open |
+diff --git a/decisions/0016-programme-big-unknown.md b/decisions/0016-programme-big-unknown.md
+new file mode 100644
+index 0000000..c4af336
+--- /dev/null
++++ b/decisions/0016-programme-big-unknown.md
+@@ -0,0 +1,17 @@
++# 0016: the programme BIG UNKNOWN runs inside this repository
++
++Date: 2026-12-08. Asked for by the owner in conversation ("execute this plan, you may do everything, we work only in this project"); written up by the assistant. It takes effect when the owner merges the pull request that adds it.
++
++## Choice
++
++- The assignment BIG UNKNOWN (the brief `suppl/BIG-UNKNOWN-AGENT-PROMPT-2026-12-08 (2).md`) is carried out here, in DESSERT, and not in a new repository. Its working files live in [`programme/`](../programme/README.md): the knowledge table (phase 0), the search design (phase 1) and the roadmap.
++- Every computation is still a study (`studies/P16-…` onwards) with a frozen plan, gates and a report. The programme adds no new kind of object; it orders studies.
++- **Priors** (brief, section 7): equal across the classes of hypotheses; a resident's mass log-uniform from its witness bound to the instability scale; the meter D flat in [0, 0.03]. The owner set no other.
++- **Data**: every run appends one line to [`programme/runs.jsonl`](../programme/runs.jsonl) (written by `dessert.study.record`): study, date, plan hash, code commit, device, gates, whether it may be read. Raw outputs stay in the study folder. A run that failed a gate is recorded too.
++- **Compute**: CPU in float64 with as many processes as the machine has (16 threads). The GPU path is used only in float64 (`engine.run(precision=64)`, checked against the CPU by `tests/test_engine.py`); a float32 search needs its own plan and a float64 recheck of every candidate it keeps.
++- **Stops** (brief, section 9): the owner waived the stops after phases 0 and 1 for this session. The remaining stops stand: no push to a default branch, no claim of 10 bits or more, no change to a sealed file, and a plan is never changed after its results were seen.
++
++## Limits
++
++- The repository `../big-unknown` (titled "long-shot") already holds a frozen plan for space A (point conditions). It is read, not edited. Its plan is not reused as frozen: its positive control (λ = 0 must be a hit at the measured point within 2σ) cannot pass with today's inputs, because the measured point is 3.5σ from λ(M_Pl) = 0 (P7 row A). Study P18 states space A in a form whose control can pass (the top mass hidden and predicted).
++- Files the brief names but that are not in reach (`inverse-ceremony/`, `long-shot-PLAN-2026-12-08.md`, `H0-czy-mamy-wszystko-2026-12-08.md`) are not used; their rows in the knowledge table are marked "not checked".
+diff --git a/decisions/README.md b/decisions/README.md
+index b4b1239..d942f8d 100644
+--- a/decisions/README.md
++++ b/decisions/README.md
+@@ -19,3 +19,4 @@ Choices that are not physics: scope, names, method, the owner's rulings. One fil
+ | [0013](0013-closing-with-a-failed-gate.md) | a study may close with a failed gate when that failure is its finding; P12 closes this way |
+ | [0014](0014-study-p13-gauge-meter.md) | study P13: the running of the gauge couplings as a second meter of the desert |
+ | [0015](0015-studies-p14-p15.md) | studies P14 (which decoder hides the gap) and P15 (which scalars can fill the meter); the tangency form of the condition is used beside the end-point form |
++| [0016](0016-programme-big-unknown.md) | the programme BIG UNKNOWN runs inside this repository (`programme/`); equal priors across classes; every run logged in `programme/runs.jsonl` |
+diff --git a/programme/KNOWLEDGE.md b/programme/KNOWLEDGE.md
+new file mode 100644
+index 0000000..c7d8a80
+--- /dev/null
++++ b/programme/KNOWLEDGE.md
+@@ -0,0 +1,102 @@
++# What the programme knows (phase 0)
++
++Written 2026-12-08 from the files named in each row, read on that date. Every row was checked against its file unless the status says "not checked". The brief's section 4 was compared with the files; differences are listed at the end. Levels: **L1 to L4** are reading levels of a paper (FRAMEWORK section 4); **file** means a computed number read from a results file of a study whose gates passed; **SEED** means a row of the SEED repository (sibling checkout `../SEED`, commit `b0446f5`, or the pinned submodule `upstream/seed`).
++
++Status: **established** (computed with gates passed, or read at L3 or better), **partial** (rests on a note read at L1 or L2), **killed** (a hypothesis excluded by a stated criterion), **open**, **not checked** (the source is not in reach).
++
++## K1. The condition and the gap
++
++| id | claim | number | source | level | status |
++|---|---|---|---|---|---|
++| K1.1 | λ_SM(M_Pl) at the reference point of 1307.3536 | −0.014361 | `studies/P7-meter/results.json`, gate 1 | file | established |
++| K1.2 | the meter at P7 row A (M_t 172.60 ± 0.27 as pole) | D = +0.01047 ± 0.00302, z = 3.47, 5.5 B | `studies/P7-meter/results.json` | file | established (inputs at L2: partial) |
++| K1.3 | the same with 0.5 GeV for the top-mass interpretation (A′) | σ_D 0.00440, z = 2.38 | same | file | established |
++| K1.4 | the meter from the MS-bar mass of the cross section (B) | D = +0.0083 ± 0.0124, z = 0.67 | same | file | established |
++| K1.5 | four-loop y_t lowers D by 0.0012 | +0.00931 (row A) | same | file | established |
++| K1.6 | forecast: σ_M_t 0.1 GeV gives σ_D 0.0026 (4.1σ); with α_s to 0.0001, 0.0010 (10.1σ) | | same | file | established |
++| K1.7 | critical top pole mass, end point at 1.22 × 10¹⁹ GeV | 170.972 GeV (E1: 170.97 ± 0.48) | `studies/P6-inflation-planck/REPORT.md`; `sealed/E1.md` | file, SEED | established |
++| K1.8 | moving the end to the reduced Planck mass shifts it by | −0.026 GeV (0.09 B) | P6 report | file | established |
++| K1.9 | m_t(m_t) at the condition | 161.44 ± 0.29 GeV (E14, sealed) | SEED `docs/predictions.md` row E14 | SEED | established (a prediction) |
++| K1.10 | tangency top mass (min λ = 0), SEED map at 172.57 | 170.78 GeV; end point 170.81 | `studies/P14-decoders/REPORT.md` | file (run state) | established; instrument of SEED iteration 134, not to be mixed with K1.2 |
++| K1.11 | instability scale at row A | 4.04 × 10¹⁰ GeV; min λ −0.01078 at 3.5 × 10¹⁷ GeV | `studies/P15-residents/REPORT.md` | file | established |
++| K1.12 | the measured point is near-critical beyond chance | p = 0.00120 (uniform prior), 0.00025 (log-uniform) | SEED `experiments/2026-12-07-iter134/output-crit134.txt` lines 5 and 6 | SEED | established (SEED's run) |
++| K1.13 | asymptotic safety asks for M_h 128.5 ± 1.6 GeV at today's top mass | | SEED `docs/leads.md` row 43 (iteration 150) | SEED; source read from abstracts | partial |
++| K1.14 | M_h needed at the measured top for the condition | 128.67 (end point), 128.69 GeV (tangency) | P14 report, S3.2 | file | established; the same residual in M_h units, not a second witness |
++
++## K2. Read-out of the top mass (hypothesis H2)
++
++| id | claim | number | source | level | status |
++|---|---|---|---|---|---|
++| K2.1 | direct (Monte Carlo) mass, PDG 2026 listing | 172.60 ± 0.27 GeV | `literature/pdg-2026-top-alphas.md` | L3 | established as a number; its reading as a pole mass is the open question of H2 (P7 calls rows A, B partial) |
++| K2.2 | pole from cross sections; MS-bar from cross sections (PDG 2024) | 172.4 ± 0.7; 162.5 +2.1 −1.5 GeV | P14 report S1 | cited in P14 | partial |
++| K2.3 | pole-mass ambiguity | ≈ 0.11 GeV renormalon + ≈ 0.3 GeV higher orders | 1605.03609 via P14 S1 | not noted in `literature/` | partial |
++| K2.4 | the read-out can explain at most ≈ 0.5 GeV of the 1.8 GeV | | P14 S1 | file + cited | partial |
++| K2.5 | NNPDF 2026 global fit, pole mass | 172.80 ± 0.26 GeV | arXiv 2603.28865, abstract only (brief §2) | L1, no note | not checked → study P17 |
++
++## K3. Decoders (P14)
++
++| id | claim | number | source | status |
++|---|---|---|---|---|
++| K3.1 | gravity at the Planck end cannot close the gap: λ(k_tr) = 0 gives 170.78 to 170.95 GeV for any onset 10¹⁵ to 10¹⁹ GeV | | P14 S3.1 | killed as cause |
++| K3.2 | the measured top with gravity alone needs ξ ≈ 3 × 10⁸ (6 × 10⁷ reduced) | | P14 S3.1 | open (H3) |
++| K3.3 | one-loop effective potential shifts the tangency mass by +0.05 GeV | | P14 S4.1 | killed as cause |
++| K3.4 | tangency sharpens the meter against random deserts by × 1.6 only | 8.8 % → 5.6 % | P14 S2.1.2 | established |
++| K3.5 | the KSVZ quark of SMASH at 10¹⁰ GeV moves the tangency mass by +0.04 GeV; trace g₃(M_Pl) 0.4977 vs 0.4872 | | P14 S2.3.1 | established; witness needs P13 |
++
++## K4. Residents (P1 to P5, P9 to P11, P15)
++
++| id | claim | number | source | status |
++|---|---|---|---|---|
++| K4.1 | bosons push λ up, fermions down | | P3 report | established |
++| K4.2 | heavy neutrinos only move D negative; \|D\| > B above 10^13.79 (one) and 10^13.48 GeV (three) | | P5 report | established; seesaw cannot fill D |
++| K4.3 | Z₂ singlet near 1 TeV fills D with λ_hS ≈ 0.20–0.23 (λ_s 0.1) | | P3 G1 | established |
++| K4.4 | singlet with a vacuum value fills D with λ_hS ≈ 0.053–0.073 at any mass | | P3 G2 | established |
++| K4.5 | the stable singlet that is all of dark matter and fills D | excluded by ≥ 19 (direct detection) or overcloses above ~700 GeV | P4, P9 | killed |
++| K4.6 | class T catalogue: 𝒮 (1,1)₀, Ξ (1,3)₀, Ξ₁ (1,3)₁; 16 others class L | | 1711.10391 via P15 | partial (L2) |
++| K4.7 | tangency jumps at 1 TeV: 0.00799 / 0.00695 / 0.00546; at 3 × 10¹⁰ GeV: 0.01169 / 0.01139 / 0.01093 | | P15 output | established (computed) |
++| K4.8 | windows: 𝒮 from 191 GeV; Ξ from 1.54 TeV (0.95 weak); Ξ₁ from 1.45 TeV (0.73 weak); all to 4.04 × 10¹⁰ GeV | | P15 report | partial (bounds L2) |
++| K4.9 | witnesses: \|sin θ\| 0.031 at 1 TeV (𝒮); T +0.108 (Ξ), −0.042 (Ξ₁) at 1 TeV, falling as 1/M² | | P15 report | established (computed from the jump) |
++| K4.10 | Ξ₁ as the type II seesaw needs y < 5 × 10⁻⁴ | | P15 report | established |
++| K4.11 | class L: N λ_p² ≈ 0.07–0.08 at 1 TeV to 0.30–0.32 at 10¹⁰ GeV, perturbative everywhere | | P15 report | established (proxy) |
++| K4.12 | Landau pole: septuplet killed near 1 TeV, nonet below 10¹⁰ GeV; quintuplet passes | | P15 report | established (one loop) |
++| K4.13 | SMASH: F1 fixes δ(m_ρ) at 0.0112–0.0116; F2 cannot be met | | P10 report | established |
++| K4.14 | scalaron: no jump; gradual push above 3 × 10¹³ GeV | | P11 report | established (L2 source) |
++| K4.15 | Higgs-inflation jumps move D by 4 to 15 B, sign not fixed | | P6 report | partial |
++
++## K5. Scores and other meters
++
++| id | claim | number | source | status |
++|---|---|---|---|---|
++| K5.1 | sealed rows in bits: empty camp best case +7.22 (+12.07 with E10); populated camp today −13.48 (δ_CP) | | P8 report | established (arithmetic on sealed rule) |
++| K5.2 | empty desert neutrinos: Σm_ν 0.0589 eV (normal), m_ββ 1.5 to 3.7 meV | E15 | `sealed/E15.md` | established (sealed) |
++| K5.3 | the gauge couplings miss a common point by 77σ | | SEED `README.md` | established (SEED) |
++| K5.4 | 22 observables in 32 numbers have rank 14; 18 directions felt by none | | SEED `docs/seed-function.md` line 37 | established (SEED) |
++| K5.5 | SMASH axion 50 to 200 µeV; r ≳ 0.004 | E12 | SEED `docs/predictions.md` row E12 | partial (abstract-level, soft window) |
++| K5.6 | P12: GAMBIT's singlet effect to 1.5 %; scale of the minimum 2.6 × off (gate failed) | | P12 report | established (with failed gate) |
++| K5.7 | P13: the gauge running as a second meter | no target condition yet | `studies/P13-gauge-meter` | open |
++
++## K6. Rows of the brief not in reach
++
++| id | brief section | claim | status |
++|---|---|---|---|
++| K6.1 | 4.5 | inverse ceremony: Jacobian singular values 38.2 … 0.32; bridge battery (only Gatto–Sartori–Tonin survives); flavour scan 630 relations, 2 hits, 0.66 expected | not checked (`inverse-ceremony/` not in reach) |
++| K6.2 | 4.6 | tension and bits per top-mass read-out (6.3 bits from NNPDF) | not checked (`H0-czy-mamy-wszystko` not in reach); recomputed in P17 |
++| K6.3 | 4.3, 4.4 | THEORY-OF-OBJECTIVITY and HRCM readings | not used (outside this repository; decision 0016) |
++
++## Differences between the brief (section 4) and the files
++
++1. **SEED F1 + F2 "M_t 174.3, M_h 132.0 GeV (iteration 134)"** (brief §2) is not found in SEED `docs/foundation.md` by a search for either number. Not used until located.
++2. **P14's tangency figures** (170.78 GeV, depth 0.0109) are on SEED's iteration-134 map at 172.57 GeV; the brief states them beside P15's (row A, 0.0108) correctly, and both are kept apart here (K1.10, K1.11).
++3. **Window of Ξ**: the brief rounds 1.54 TeV to 1.5 TeV and Ξ₁'s 1.45 TeV to 1.4 TeV; the files are used.
++4. **The positive control of `../big-unknown/PLAN.md`** (λ = 0 must be a 2σ hit at the measured point across the window) cannot pass with today's inputs: the measured point sits 3.5σ from λ(M_Pl) = 0 (K1.2). This is a flaw of that plan, not a finding about λ; study P18 states space A with the top mass hidden instead.
++5. Nothing else in section 4 contradicts a file read here.
++
++## Residuals, each in a form that does not depend on a choice of description
++
++| residual | value | invariant form | meters that see it |
++|---|---|---|---|
++| R1 the top-mass gap | D = +0.0105 ± 0.0030 (row A) | λ_SM at the tangency, or the critical top mass minus the measured one (both independent of the end scale, P6, P14) | top mass by every road; threshold scan |
++| R2 non-unification | 77σ (SEED) | Δ₁₂₃ = −40.6 ± 0.5 (brief, not checked) | gauge running, P13 |
++| R3 δ_CP against E8 | −8.1 bits | a phase, scheme-free | neutrino oscillation |
++| R4 n_s against E10/E12 | 0.9743 ± 0.0034 vs 0.9635 | a ratio of powers | CMB |
++| R5 the Higgs mass for the condition at the measured top | 128.7 vs 125.20 GeV | the same as R1 (K1.14) | not independent |
+diff --git a/programme/README.md b/programme/README.md
+new file mode 100644
+index 0000000..9eff9fe
+--- /dev/null
++++ b/programme/README.md
+@@ -0,0 +1,30 @@
++# Programme BIG UNKNOWN
++
++What, if anything, stands between FOUNDATION (λ touches zero below the Planck scale and never goes negative) and the measured world, and how to catch it. Brief: the agent prompt of 2026-12-08 (`suppl/`, kept outside version control: it is in Polish and carries the owner's working notes). Decision: [0016](../decisions/0016-programme-big-unknown.md).
++
++The programme adds no new kind of object. Every computation is a study with a frozen plan; this folder holds what ties them together.
++
++| file | what it is |
++|---|---|
++| [`KNOWLEDGE.md`](KNOWLEDGE.md) | phase 0: every claim the programme rests on, with its source, level and status; the residuals |
++| [`SEARCH-DESIGN.md`](SEARCH-DESIGN.md) | phase 1: the closed list of hypotheses, the witness matrix, the order of work by expected bits |
++| [`runs.jsonl`](runs.jsonl) | one line per run of any study, appended by `dessert.study.record`; a failed run is logged too |
++
++## The roadmap
++
++```
++0  data            every run: manifest (plan hash, commit, device) + raw output + results.json + one line in runs.jsonl
++                   conclusions are recomputed by scripts from raw data, never typed
++1  phase 0         KNOWLEDGE.md: claims, differences from the brief, residuals                       done 2026-12-08
++2  phase 1         P16: witness matrix and expected information (EIG) of every next step             -> SEARCH-DESIGN.md
++3  phase 2         one study per item, in the order of P16
++   3.A  P17        the top-mass meter with the NNPDF 2026 pole mass (read in full), D and z again
++   3.B  P18        space A: point conditions among the five couplings, top mass hidden and predicted;
++                   null from the coverage of all predictions; 16 processes
++   3.C             residents: witness bounds to L3, direct searches, ledger v3
++   3.D  P13        a target for the gauge meter (second witness for triplets and coloured scalars)
++   3.E             SMASH as a full model; 3.F flavour textures; 3.G reduction "glue"; 3.H gravitational waves
++4  after each      REPORT.md + REVIEW.md; update KNOWLEDGE.md, the witness matrix, the bits; re-rank by EIG
++5  end             (a) >= 10 bits from two independent meters and a sealed prediction (stop for the owner), or
++                   (b) the closed list is exhausted, the null stands, and the deciding measurements are listed
++```
+diff --git a/programme/SEARCH-DESIGN.md b/programme/SEARCH-DESIGN.md
+new file mode 100644
+index 0000000..c2b6b18
+--- /dev/null
++++ b/programme/SEARCH-DESIGN.md
+@@ -0,0 +1,16 @@
++# Search design (phase 1)
++
++The design is the frozen plan of study P16 ([`studies/P16-witness-matrix/PLAN.md`](../studies/P16-witness-matrix/PLAN.md)): the closed list of hypotheses with their priors, the meters, today's data, the actions with their costs. This page summarises it and, after P16's run, carries the order of work that follows from it.
++
++## The closed list
++
++| class | members | why in | what is out, and why |
++|---|---|---|---|
++| H0 | nothing missing | the null | — |
++| H2 | the Monte Carlo top mass is biased | P14 S1 left up to 0.5 GeV | a read-out that closes 1.8 GeV is not supported by any source read |
++| H3 | gravity with ξ ~ 10⁸ | P14 S3.1: the only gravitational way | gravity at the Planck end (P14: 170.78 to 170.95 GeV for any onset) |
++| H1 | 𝒮, Ξ, Ξ₁ (class T), any portal scalar (class L), SMASH | P15, P10 | fermions (wrong sign, P3, P5); scalars above the instability scale (tangency, P14); the stable dark-matter singlet (P4); septuplets near 1 TeV and nonets below 10¹⁰ GeV (Landau pole, P15) |
++
++## Order of work
++
++To be filled from P16's results.
+diff --git a/programme/runs.jsonl b/programme/runs.jsonl
+new file mode 100644
+index 0000000..e69de29
+diff --git a/src/dessert/study.py b/src/dessert/study.py
+index f99b772..32ff02f 100644
+--- a/src/dessert/study.py
++++ b/src/dessert/study.py
+@@ -66,4 +66,23 @@ def record(study_dir: Path, meta: dict, gates: list[Gate], numbers: dict, device
+            "all_gates_passed": all(g.passed for g in gates), "read": bool(read), "numbers": numbers}
+     path = Path(study_dir) / "results.json"
+     path.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
++    log_run(study_dir, out)
+     return path
++
++
++def log_run(study_dir: Path, out: dict) -> None:
++    """Append one line to programme/runs.jsonl (decision 0016): every run leaves a trace, a failed one too.
++
++    Only a study inside this repository is logged; a temporary test study is not."""
++    root = Path(__file__).resolve().parents[2]
++    try:
++        rel = Path(study_dir).resolve().relative_to(root / "studies").as_posix()
++    except ValueError:
++        return
++    line = {"study": out["study"], "folder": f"studies/{rel}", "date": out["date"], "plan_sha256": out["plan_sha256"],
++            "code_commit": out["code_commit"], "device": out["device"],
++            "gates": f"{sum(bool(g['passed']) for g in out['gates'])} of {len(out['gates'])}", "read": out["read"]}
++    reg = root / "programme" / "runs.jsonl"
++    reg.parent.mkdir(exist_ok=True)
++    with reg.open("a", encoding="utf-8", newline="\n") as f:
++        f.write(json.dumps(line, ensure_ascii=False) + "\n")
+diff --git a/studies/P16-witness-matrix/PLAN.md b/studies/P16-witness-matrix/PLAN.md
+new file mode 100644
+index 0000000..b48ef74
+--- /dev/null
++++ b/studies/P16-witness-matrix/PLAN.md
+@@ -0,0 +1,93 @@
++# P16 plan: the witness matrix, and which next step separates the hypotheses most
++
++Written 2026-12-08, before any run of this study. Phase 1 of the programme BIG UNKNOWN (decision 0016). The brief (section 7) asks for the matrix of what each hypothesis predicts for each meter, and for the expected information of every possible next calculation or measurement, so that the order of work follows bits and not taste.
++
++## 1. Hypotheses and priors (closed list)
++
++Classes with equal prior (decision 0016): H0, H1, H2, H3, each 1/4. H1 is split equally over five members (1/20 each).
++
++| id | hypothesis | parameters (prior) |
++|---|---|---|
++| H0 | Standard Model to M_Pl plus FOUNDATION; today's gap is a fluctuation and the 0.5 GeV interpretation of the Monte Carlo mass | c, b ~ N(0, 0.5 GeV) |
++| H2 | as H0, but the Monte Carlo mass carries a bias | c, b ~ U[0, 3] GeV |
++| H3 | gravity with ξ ~ 10⁸ supplies D; no other witness computed | c, D ~ U[0, 0.03], b ~ N(0, 0.5) |
++| H1-S | singlet 𝒮 (class T) supplies D | c, D, b, log₁₀ M ~ U[3, log₁₀ 4.04 × 10¹⁰] |
++| H1-X | triplet Ξ (1,3)₀ (class T) | the same |
++| H1-X1 | triplet Ξ₁ (1,3)₁ (class T) | the same |
++| H1-L | any other scalar through its portal (class L) | c, D, b, log₁₀ M as above |
++| H1-SM | SMASH: a scalar threshold below the instability scale with an axion | c, D, b; r ~ U[0.004, 0.01] |
++
++- c is the critical top pole mass: c = 170.97 + 0.36 z_α + 0.317 z_o GeV, z standard normal (E1, `sealed/E1.md`: 170.97 ± 0.48 with 0.36 from α_s; 0.317 is the rest of the budget in quadrature).
++- The true pole mass is c under H0 and H2, and c + D / 0.006489 under the others (P7 gate 2: dλ(M_Pl)/dM_t = −0.006489 per GeV). D ~ U[0, 0.03] (brief, section 7).
++- The mass prior of the class T members starts at 1 TeV because the jump table of P15 does; the witness bounds of P15 are not used as priors but as data (section 3), so that they are not counted twice.
++
++## 2. Meters (what each hypothesis predicts)
++
++| meter | observable | prediction |
++|---|---|---|
++| mc | Monte Carlo top mass | pole + b |
++| pole | a pole mass from cross sections or a global fit | pole |
++| thr | a threshold-scan mass, expressed as a pole mass | pole |
++| as | a new α_s, expressed as its part of c | 0.36 z_α |
++| sin | \|sin θ\| of Higgs mixing | 𝒮: [2 δλ v² / (M² − m_h²)]^½; others 0 |
++| T | the oblique parameter T | Ξ: +2 δλ v² / (α M²); Ξ₁: −δλ v² / (α M²); others 0 |
++| r | the tensor-to-scalar ratio | SMASH: r; others 0 |
++| axion | a haloscope signal in 50 to 200 µeV (yes/no) | SMASH: yes with probability 0.8; others: yes with probability 0.001 |
++
++- δλ = J(M) · D / 0.01047: the tangency jump of P15 (`studies/P15-residents/results.json`, `class_T`, interpolated linearly in log₁₀ M between its six masses) scaled by the D it must supply. This scaling is an approximation chosen here (the jump is close to proportional to D at fixed M; it is not computed again).
++- v = 246.22 GeV, α = 1/127.95, m_h = 125.20 GeV (P15, section 1).
++- The 0.8 for the axion is a choice (SEED row E12 calls the window soft: a later string estimate gives 26 µeV); the 0.001 is a false-alarm rate. Both are scenarios, not sources.
++- H3, H1-L: no witness beyond the top mass in this list. The gauge meter (P13) has no target and is not modelled.
++
++## 3. Today's data (the posterior from which the next step is chosen)
++
++| datum | value | source |
++|---|---|---|
++| mc | 172.60 ± 0.27 GeV | `literature/pdg-2026-top-alphas.md` (L3) |
++| pole | 172.4 ± 0.7 GeV | PDG 2024 via P14 S1 (partial) |
++| sin | 0 ± 0.108 (the bound \|sin θ\| < 0.216 read as 2σ) | 2307.01615 (L2, partial) |
++| T | 0.02 ± 0.05 | 2607.09861 (L2, partial) |
++
++The NNPDF 2026 pole mass (172.80 ± 0.26, abstract only) is **not** today's data: reading it is action A below. Correlations between the data are ignored (a stated simplification).
++
++## 4. Statistic
++
++For each action a (a set of meters with future errors): the expected information gain in bits about the hypothesis label,
++
++EIG(a) = Σ_k P(k | today) ∫ P(y | k, today) log₂ [ P(k | y, today) / P(k | today) ] dy,
++
++computed by Monte Carlo: 40,000 parameter draws per hypothesis weighted by today's likelihood; 20,000 outer draws of (k, θ, y). Also reported: today's posterior per hypothesis and in bits against H0; the expected posterior of the true hypothesis after each action.
++
++## 5. Actions
++
++| id | action | meters and future errors | cost (fixed here) |
++|---|---|---|---|
++| A | read the NNPDF 2026 fit in full (P17) | pole ± 0.26 | hours |
++| B | a threshold scan at an e⁺e⁻ collider | thr ± 0.05 | decades |
++| B2 | B with α_s to 0.0001 | thr ± 0.05, as ± 0.04 | decades |
++| C1 | T to ± 0.02 (a future electroweak fit) | T ± 0.02 | years |
++| C2 | T to ± 0.002 (a Z-pole collider) | T ± 0.002 | decades |
++| D1 | \|sin θ\| to ± 0.05 (HL-LHC Higgs couplings) | sin ± 0.05 | years |
++| D2 | \|sin θ\| to ± 0.02 (a Higgs factory) | sin ± 0.02 | decades |
++| E | haloscopes cover 50 to 200 µeV | axion | years |
++| F | r to ± 0.001 (LiteBIRD class) | r ± 0.001 | years |
++| G | a further pole mass from cross sections, ± 0.4 | pole ± 0.4 | years |
++
++## 6. Gates
++
++| # | gate | source | target | tolerance |
++|---|---|---|---|---|
++| 1 | EIG of an oracle that reveals the label equals the entropy of today's posterior (difference, bits) | SEED: definition | 0 | 0.02 |
++| 2 | EIG of an action with error 10⁶ | SEED: definition | 0 | 0.02 |
++
++Convergence: a second run of every EIG with another seed must agree within 0.03 bits; otherwise the action is reported as not converged.
++
++## 7. What each outcome will mean
++
++- The order of phase 2 is set by EIG, cheapest first among actions within 0.1 bit of each other; actions that cost decades are reported but cannot be done by the programme.
++- If no action costing hours or years gives more than 0.1 bit, the programme's own work cannot move the question, and phase 2 turns to calculations that create new meters (P13, space A) rather than to reading.
++- Today's posterior in bits is reported; no hypothesis is claimed above 10 bits (decision 0016).
++
++## 8. What this will not show
++
++Whether a hypothesis is true. The numbers depend on the priors and scenarios fixed above; changing them is a new plan.
+diff --git a/studies/P16-witness-matrix/README.md b/studies/P16-witness-matrix/README.md
+new file mode 100644
+index 0000000..94a6551
+--- /dev/null
++++ b/studies/P16-witness-matrix/README.md
+@@ -0,0 +1,21 @@
++# P16: which next step separates the hypotheses most?
++
++## Question
++
++Given today's data, which next step (a reading, a calculation or a measurement) gives the most information about which hypothesis explains the gap between the critical and the measured top mass?
++
++## Why it matters
++
++The meter D is one number and the suspects are many: on the top mass alone, every hypothesis that supplies D looks the same. The brief of the programme (decision 0016) asks for the witness matrix (what each hypothesis predicts for each meter) and for the expected information of each next step, so that the order of work is set by bits and not by taste.
++
++## Instrument
++
++A Monte Carlo of the expected information gain over a closed list of eight hypotheses, with Gaussian likelihoods and the jumps of P15. Plan in [PLAN.md](PLAN.md); run with `python run.py` (all CPU threads, minutes).
++
++## Gates
++
++Two identities of the estimator: an oracle gains exactly the entropy of the label; an uninformative action gains nothing.
++
++## What it will not decide
++
++Which hypothesis is true. The numbers depend on the stated priors and future errors.
+diff --git a/studies/P16-witness-matrix/run.py b/studies/P16-witness-matrix/run.py
+new file mode 100644
+index 0000000..5eeb2d5
+--- /dev/null
++++ b/studies/P16-witness-matrix/run.py
+@@ -0,0 +1,234 @@
++"""Study P16: the witness matrix and the expected information of each next step (PLAN.md, frozen).
++
++Run: python studies/P16-witness-matrix/run.py   (uses every CPU thread; a few minutes)
++"""
++from __future__ import annotations
++
++import json
++import math
++import os
++import sys
++from multiprocessing import Pool
++from pathlib import Path
++
++import numpy as np
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
++
++from dessert import study  # noqa: E402
++
++HERE = Path(__file__).resolve().parent
++HYPS = ["H0", "H2", "H3", "H1-S", "H1-X", "H1-X1", "H1-L", "H1-SM"]
++PRIOR = np.array([0.25, 0.25, 0.25] + [0.05] * 5)
++N_IN, N_OUT, CHUNK = 40_000, 20_000, 250
++SLOPE = 0.006489          # -d lambda(M_Pl)/d M_t per GeV, P7 gate 2
++D_OBS = 0.01047           # P7 row A, the D the P15 jumps were computed for
++V, ALPHA, MH = 246.22, 1 / 127.95, 125.20
++LOG_MI = math.log10(4.04e10)
++TODAY = {"mc": (172.60, 0.27), "pole": (172.4, 0.7), "sin": (0.0, 0.108), "T": (0.02, 0.05)}
++ACTIONS = {
++    "A": [("pole", 0.26)], "B": [("thr", 0.05)], "B2": [("thr", 0.05), ("as", 0.04)], "C1": [("T", 0.02)],
++    "C2": [("T", 0.002)], "D1": [("sin", 0.05)], "D2": [("sin", 0.02)], "E": [("axion", None)], "F": [("r", 0.001)],
++    "G": [("pole", 0.4)],
++}
++COST = {"A": "hours", "B": "decades", "B2": "decades", "C1": "years", "C2": "decades", "D1": "years", "D2": "decades",
++        "E": "years", "F": "years", "G": "years"}
++
++
++def jump_table():
++    r = json.loads((HERE.parent / "P15-residents" / "results.json").read_text(encoding="utf-8"))["numbers"]["class_T"]
++    return {k: (np.log10([p["M"] for p in r[k]]), np.array([p["dlam"] for p in r[k]])) for k in ("S", "Xi", "Xi1")}
++
++
++JT = None
++
++
++def sample(k: str, n: int, rng) -> dict:
++    """Predictions of every meter for n parameter draws of hypothesis k (PLAN.md sections 1 and 2)."""
++    za, zo = rng.standard_normal(n), rng.standard_normal(n)
++    c = 170.97 + 0.36 * za + 0.317 * zo
++    if k == "H0":
++        b, D = rng.normal(0, 0.5, n), np.zeros(n)
++    elif k == "H2":
++        b, D = rng.uniform(0, 3, n), np.zeros(n)
++    else:
++        b, D = rng.normal(0, 0.5, n), rng.uniform(0, 0.03, n)
++    pole = c + D / SLOPE
++    p = {"mc": pole + b, "pole": pole, "thr": pole, "as": 0.36 * za, "sin": np.zeros(n), "T": np.zeros(n),
++         "r": np.zeros(n), "axion": np.full(n, 0.001), "D": D}
++    if k in ("H1-S", "H1-X", "H1-X1"):
++        lm = rng.uniform(3, LOG_MI, n)
++        M = 10 ** lm
++        x, y = JT[{"H1-S": "S", "H1-X": "Xi", "H1-X1": "Xi1"}[k]]
++        dl = np.interp(lm, x, y) * D / D_OBS
++        if k == "H1-S":
++            p["sin"] = np.sqrt(2 * dl * V ** 2 / (M ** 2 - MH ** 2))
++        elif k == "H1-X":
++            p["T"] = 2 * dl * V ** 2 / (ALPHA * M ** 2)
++        else:
++            p["T"] = -dl * V ** 2 / (ALPHA * M ** 2)
++        p["logM"] = lm
++    if k == "H1-SM":
++        p["r"] = rng.uniform(0.004, 0.01, n)
++        p["axion"] = np.full(n, 0.8)
++    return p
++
++
++def loglik_today(p: dict) -> np.ndarray:
++    return sum(-0.5 * ((p[m] - v) / s) ** 2 - math.log(s * math.sqrt(2 * math.pi)) for m, (v, s) in TODAY.items())
++
++
++def lse(a, axis):
++    m = np.max(a, axis=axis, keepdims=True)
++    return np.squeeze(m, axis) + np.log(np.sum(np.exp(a - m), axis=axis))
++
++
++def pools(seed: int):
++    """Inner pools: N_IN draws per hypothesis with normalised log weights under today's data; today's log evidence."""
++    rng = np.random.default_rng(seed)
++    inner, logZ = {}, {}
++    for k in HYPS:
++        p = sample(k, N_IN, rng)
++        lw = loglik_today(p)
++        logZ[k] = float(lse(lw, 0) - math.log(N_IN))
++        p["lw"] = lw - lse(lw, 0)
++        inner[k] = p
++    return inner, logZ
++
++
++def posterior_today(logZ):
++    lp = np.log(PRIOR) + np.array([logZ[k] for k in HYPS])
++    return np.exp(lp - lse(lp, 0))
++
++
++def obs_loglik(y: dict, p: dict, action) -> np.ndarray:
++    """log P(y | theta) for outer observations y (shape (m,)) against inner draws p (shape (n,)) -> (m, n)."""
++    out = 0.0
++    for meter, s in action:
++        if meter == "axion":
++            q = p["axion"][None, :]
++            out = out + np.where(y[meter][:, None] > 0.5, np.log(q), np.log1p(-q))
++        else:
++            out = out + (-0.5 * ((y[meter][:, None] - p[meter][None, :]) / s) ** 2 - math.log(s * math.sqrt(2 * math.pi)))
++    return out
++
++
++def eig(task):
++    """Expected information gain (bits) of one action, with the inner and outer pools of one seed."""
++    name, action, seed = task
++    global JT
++    JT = jump_table()
++    inner, logZ = pools(seed)
++    P = posterior_today(logZ)
++    rng = np.random.default_rng(seed + 1000)
++    ks = rng.choice(len(HYPS), N_OUT, p=P)
++    gain, post_true = np.empty(N_OUT), np.empty(N_OUT)
++    for ki, k in enumerate(HYPS):
++        idx = np.flatnonzero(ks == ki)
++        if not len(idx):
++            continue
++        fresh = sample(k, max(4 * len(idx), 1000), rng)
++        w = np.exp(loglik_today(fresh) - lse(loglik_today(fresh), 0))
++        pick = rng.choice(len(w), len(idx), p=w)
++        if action == "oracle":
++            gain[idx] = -math.log2(P[ki])
++            post_true[idx] = 1.0
++            continue
++        y = {}
++        for meter, s in action:
++            mu = fresh[meter][pick]
++            y[meter] = (rng.random(len(idx)) < mu).astype(float) if meter == "axion" else mu + s * rng.standard_normal(len(idx))
++        for c0 in range(0, len(idx), CHUNK):
++            sl = slice(c0, c0 + CHUNK)
++            yc = {m: v[sl] for m, v in y.items()}
++            lpk = np.stack([lse(inner[k2]["lw"][None, :] + obs_loglik(yc, inner[k2], action), 1) for k2 in HYPS], 1)
++            lpost = np.log(P)[None, :] + lpk
++            lpost = lpost - lse(lpost, 1)[:, None]
++            gain[idx[sl]] = (lpost[:, ki] - math.log(P[ki])) / math.log(2)
++            post_true[idx[sl]] = np.exp(lpost[:, ki])
++    return name, seed, float(gain.mean()), float(gain.std() / math.sqrt(N_OUT)), float(post_true.mean())
++
++
++def matrix(seed: int):
++    """The witness matrix: for each hypothesis, today's weighted median and 16 to 84 % of each meter."""
++    global JT
++    JT = jump_table()
++    inner, logZ = pools(seed)
++    out = {}
++    for k in HYPS:
++        p, w = inner[k], np.exp(inner[k]["lw"])
++        row = {}
++        for m in ("mc", "pole", "D", "sin", "T", "r", "axion", "logM"):
++            if m not in p:
++                continue
++            o = np.argsort(p[m]); cw = np.cumsum(w[o])
++            row[m] = [float(p[m][o][np.searchsorted(cw, q)]) for q in (0.16, 0.5, 0.84)]
++        row["ess"] = float(1 / np.sum(w ** 2))
++        out[k] = row
++    return out, logZ
++
++
++def main():
++    d, meta = study.open_run(__file__)
++    global JT
++    JT = jump_table()
++    lines = []
++
++    def say(s=""):
++        print(s)
++        lines.append(s)
++
++    tasks = [("oracle", "oracle", s) for s in (1, 2)] + [("noise", [("pole", 1e6)], 1)]
++    tasks += [(n, a, s) for n, a in ACTIONS.items() for s in (1, 2)]
++    with Pool(min(len(tasks), os.cpu_count() or 1)) as pool:
++        res = pool.map(eig, tasks)
++    R = {(n, s): (g, e, pt) for n, s, g, e, pt in res}
++    W, logZ = matrix(1)
++    P = posterior_today(logZ)
++    H = float(-(P * np.log2(P)).sum())
++
++    gates = [study.Gate(g["name"], g["target"], g["tolerance"]) for g in meta["gate"]]
++    gates[0].check(R[("oracle", 1)][0] - H)
++    gates[1].check(R[("noise", 1)][0])
++    say(f"P16: witness matrix and expected information; {N_IN} inner draws per hypothesis, {N_OUT} outer draws, "
++        f"{len(tasks)} tasks on {os.cpu_count()} threads")
++    for g in gates:
++        say(g.line())
++    say()
++    say("today's posterior (data: mc, pole, sin, T)")
++    bits0 = {k: (logZ[k] - logZ["H0"]) / math.log(2) for k in HYPS}
++    for i, k in enumerate(HYPS):
++        say(f"   {k:6s} prior {PRIOR[i]:.3f}  posterior {P[i]:.4f}  Bayes factor against H0 {bits0[k]:+.2f} bits")
++    say(f"   entropy of the label today: {H:.3f} bits")
++    say()
++    say("witness matrix (today-weighted 16 / 50 / 84 %)")
++    for k in HYPS:
++        say(f"   {k}: " + "; ".join(f"{m} {v[1]:.4g} [{v[0]:.3g}, {v[2]:.3g}]" for m, v in W[k].items() if m != "ess")
++            + f"; effective draws {W[k]['ess']:.0f}")
++    say()
++    say("expected information gain by action (seed 1, seed 2), and the expected posterior of the true hypothesis")
++    table, converged = {}, True
++    for n in ACTIONS:
++        g1, e1, p1 = R[(n, 1)]; g2, e2, _ = R[(n, 2)]
++        ok = abs(g1 - g2) < 0.03
++        converged &= ok
++        table[n] = {"meters": ACTIONS[n], "cost": COST[n], "eig_bits": g1, "eig_bits_seed2": g2, "mc_error": e1,
++                    "expected_posterior_of_truth": p1, "converged": bool(ok)}
++        say(f"   {n:3s} {str(ACTIONS[n]):34s} {COST[n]:8s} EIG {g1:.3f} ({g2:.3f}) +- {e1:.3f} bits; "
++            f"E[P(true)] {p1:.3f}" + ("" if ok else "  NOT CONVERGED"))
++    order = sorted(table, key=lambda n: -table[n]["eig_bits"])
++    say()
++    say("order by EIG: " + ", ".join(f"{n} ({table[n]['eig_bits']:.2f}, {COST[n]})" for n in order))
++    cheap = [n for n in order if COST[n] != "decades"]
++    say("cheapest-first among those within 0.1 bit of the best affordable: "
++        + ", ".join(n for n in cheap if table[n]["eig_bits"] >= table[cheap[0]]["eig_bits"] - 0.1))
++    passed = all(g.passed for g in gates)
++    say(f"all gates passed: {passed}; converged: {converged}; may be read: {passed and converged}")
++    (d / "output.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
++    study.record(d, meta, gates, {"posterior_today": dict(zip(HYPS, map(float, P))), "bits_vs_H0": bits0,
++                                  "entropy_today": H, "witness_matrix": W, "actions": table, "order": order},
++                 f"cpu float64 (numpy), {os.cpu_count()} processes", passed and converged)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/studies/P16-witness-matrix/study.toml b/studies/P16-witness-matrix/study.toml
+new file mode 100644
+index 0000000..e1d8256
+--- /dev/null
++++ b/studies/P16-witness-matrix/study.toml
+@@ -0,0 +1,27 @@
++id = "P16"
++title = "Which next measurement or calculation separates the hypotheses about the gap most, per unit of cost?"
++short = "witness matrix"
++status = "planned"
++question = "Given today's data, which next step (a reading, a calculation or a measurement) gives the most information about which hypothesis explains the gap between the critical and the measured top mass?"
++plain = "Eight explanations of the top-mass gap are on a closed list: nothing missing, a biased read-out, gravity, and five kinds of new scalar particle. Each predicts something different for other measurements (the W mass, the Higgs couplings, an axion signal, gravitational waves from inflation) or nothing beyond the top mass. This study writes those predictions in one table and computes, in bits, how much each possible next step would tell us. It orders the work; it does not say which explanation is true."
++next = "Run, then write the report and SEARCH-DESIGN.md from it."
++depends = ["P7", "P14", "P15"]
++
++[plan]
++sha256 = "664e7c6bdb05cc0770992c21fe4c5a680e6f1a7d506aed6d870370e2afc2d940"
++frozen = "2026-12-08"
++history = []
++
++[[gate]]
++name = "EIG of an oracle minus the entropy of today's posterior (bits)"
++source = "SEED: definition"
++target = "0"
++tolerance = "0.02"
++status = "open"
++
++[[gate]]
++name = "EIG of an action with error 1e6 (bits)"
++source = "SEED: definition"
++target = "0"
++tolerance = "0.02"
++status = "open"
+-- 
+2.55.0.windows.5
+

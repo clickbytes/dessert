@@ -1,0 +1,27 @@
+From 00d0cdbea110aabb2160f69220484d3694ab660e Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pawe=C5=82=20Pot=C4=99pa?= <pawel.potepa@hotmail.com>
+Date: Wed, 9 Dec 2026 14:26:51 +0100
+Subject: [PATCH] FRAMEWORK: THEORY-OF-OBJECTIVITY is now
+ SPECIAL-THEORY-OF-OBJECTIVITY
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ FRAMEWORK.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/FRAMEWORK.md b/FRAMEWORK.md
+index 075fca1..515b426 100644
+--- a/FRAMEWORK.md
++++ b/FRAMEWORK.md
+@@ -62,7 +62,7 @@ How these map to the lab's other projects (the research compendia built on resea
+ | study (P1 to P12) | a question (Q-) and the iterations (I-) that answer it | a study keeps its question, plan, run and review in one folder |
+ | a sealed prediction (E1, E14, E15) | a claim (C-) with a sealed hash | the sealing here is by sha256 in `sealed/SEALS.sha256` |
+ | a note in `literature/` | a source (S-) | L1 = abstract; L2 = extract or secondary; L3 = full text read by an agent; L4 = own reading. A compendium's "not read" has no note here |
+-| a decision (`decisions/`) | a decision (D-) | not to be confused with THEORY-OF-OBJECTIVITY's propositions D1 to D4 |
++| a decision (`decisions/`) | a decision (D-) | not to be confused with SPECIAL-THEORY-OF-OBJECTIVITY's propositions D1 to D4 |
+ 
+ DESSERT does not use the compendium template (`build.py`, `research.py`): other projects depend on its study numbers and reports. The mapping is how a reader of one finds the other.
+ 
+-- 
+2.55.0.windows.5
+

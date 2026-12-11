@@ -1,0 +1,52 @@
+From 03c8ab03542918cf1077062847e5481c5a86deee Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pawe=C5=82=20Pot=C4=99pa?= <pawel.potepa@hotmail.com>
+Date: Wed, 9 Dec 2026 13:28:42 +0100
+Subject: [PATCH 3/3] notes/n-bound: NOTE with the table and the answer (no
+ kill line for world B)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ notes/n-bound/NOTE.md | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 notes/n-bound/NOTE.md
+
+diff --git a/notes/n-bound/NOTE.md b/notes/n-bound/NOTE.md
+new file mode 100644
+index 0000000..914744b
+--- /dev/null
++++ b/notes/n-bound/NOTE.md
+@@ -0,0 +1,31 @@
++# The meter's bound on M_N as a function of the light mass
++
++2026-12-09. Plan and prediction: [PLAN.md](PLAN.md) (committed first). Script: [run.py](run.py); numbers: [output.txt](output.txt). A note, not a numbered study.
++
++**In plain words.** A heavy neutrino of mass M_N that gives a light neutrino the mass m_nu carries a coupling that grows with both. Above some M_N the coupling moves the meter by more than its budget B = 0.0019. The lighter the light neutrino, the heavier the heavy one may be. Across the whole range of light masses the bound stays above 10^13 GeV, more than three decades above where thermal leptogenesis needs the heavy neutrino to be.
++
++## Result [computed]
++
++P5's machinery (`extended.run`, `extended.yn2_from_mnu`, P7 row A inputs, 2000 steps, D = λ(M_Pl) with minus without), the crossing |D| = B found on grids in log10 M_N (0.05, then 0.001, then 0.00002) instead of P5's one-point bisection. At m_nu = 0.0502 eV it gives 13.787 and 13.478, P5's numbers. Convergence at the lowest bound (2000 against 4000 steps): 7e-14.
++
++| m_nu (eV) | log10 M_N,max, one N | three degenerate N | m_nu · M_N,max, three N (eV GeV) |
++|---|---|---|---|
++| 0.001 | 15.607 | 15.305 | 2.02e12 |
++| 0.002 | 15.281 | 14.978 | 1.90e12 |
++| 0.005 | 14.853 | 14.549 | 1.77e12 |
++| 0.01 | 14.531 | 14.226 | 1.68e12 |
++| 0.02 | 14.210 | 13.904 | 1.60e12 |
++| 0.0502 | 13.787 | 13.478 | 1.51e12 |
++| 0.1 | 13.471 | 13.160 | 1.45e12 |
++
++D at every bound is −0.00190 (the seesaw lowers λ at M_Pl). The bound falls by 0.93 decades per decade of m_nu (2.136 decades over 2): m_nu · M_N,max is nearly constant, drifting by 28 % over the range. Three degenerate N sit 0.30 to 0.31 decades below one N. A reading: three N give three times the y_N^4 term, so at fixed D each y_N^2 (∝ m_nu · M_N) must fall by √3, which alone is 0.24 decades; the rest comes from the longer running interval of the lower M_N.
++
++## Against thermal leptogenesis
++
++Floor: about 5e8 to 2e9 GeV (10^8.7 to 10^9.3) [memory, to check; SEED `docs/desert-project.md` §3 quotes the same window]. The lowest bound in the range, 10^13.16 GeV (three N, 0.1 eV), is 3.86 decades above the top of the floor. **The bound never falls below the floor between 0.001 and 0.1 eV.** Extrapolating the slope (a reading, not computed), it would reach 10^9.3 only near m_nu ~ 10^4 eV, far beyond cosmology's bound.
++
++**Answer.** World B with thermal leptogenesis has no kill line from the meter: for any light mass in 0.001 to 0.1 eV the meter leaves at least four decades of M_N (10^9.3 to 10^13.2 GeV) open. The prediction (M_N,max ∝ 1/m_nu, roughly 10^13.2 to 10^15.5, never near the floor) held; it was 0.04 to 0.2 decades off in the levels.
++
++## What this does not show
++
++Hierarchical heavy neutrinos (only one N, or three degenerate, each with the same light mass); flavour structure; leptogenesis itself (the floor is a pointer, not read here); the engine's own systematic (the dessert instability audit: an engine error could shrink the meter by 36 to 54 %, which would lower these bounds by a fraction of a decade, not four).
+-- 
+2.55.0.windows.5
+

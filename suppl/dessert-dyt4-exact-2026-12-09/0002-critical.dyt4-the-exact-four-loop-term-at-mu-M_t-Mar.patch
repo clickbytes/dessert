@@ -1,0 +1,163 @@
+From 7ce862c1b10bbd53e827440c68c9eeb531595327 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pawe=C5=82=20Pot=C4=99pa?= <pawel.potepa@hotmail.com>
+Date: Wed, 9 Dec 2026 13:58:31 +0100
+Subject: [PATCH 2/2] critical.dyt4: the exact four-loop term at mu = M_t
+ (Marquard et al. z_m^(4) = -859.96, times y_tree)
+
+dyt4 = y_tree z_m^(4) (alpha_s(M_t)/pi)^4 with z_m^(4)(n_l = 5, mu = M) = -859.96 (arXiv 1502.01030,
+eq. eq::zm4) and y_tree = sqrt(2) M_t / V (V = 246.21971 GeV, arXiv 1307.3536). It was the right
+coefficient (8.49) expanded around m_t(m_t) and multiplied by y_t: -0.00104 instead of -0.00118.
+New test pins dyt4 to -0.00118 +- 0.00003 at M_t 172.5, alpha_s 0.1180. Literature note raised to L3.
+
+Critical pole mass with four=True: 171.151 -> 171.175 GeV. The pinned SEED iteration 164 test
+(and the centre of sealed row E14, 161.435 -> 161.458) now fails; not fixed, owner's decision.
+Lambda (mu_cross) does not use dyt4; making it do so changes sealed numbers and is the owner's decision.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ literature/1502.01030.md | 10 ++++++----
+ literature/INDEX.md      |  2 +-
+ notes/dyt4-exact/NOTE.md | 28 ++++++++++++++++++++++++++++
+ src/dessert/critical.py  | 17 +++++++++++++----
+ tests/test_engine.py     |  6 ++++++
+ 5 files changed, 54 insertions(+), 9 deletions(-)
+ create mode 100644 notes/dyt4-exact/NOTE.md
+
+diff --git a/literature/1502.01030.md b/literature/1502.01030.md
+index b0a979a..fd28733 100644
+--- a/literature/1502.01030.md
++++ b/literature/1502.01030.md
+@@ -3,23 +3,25 @@ id = "1502.01030"
+ title = "Quark Mass Relations to Four-Loop Order in Perturbative QCD"
+ authors = "Marquard, Smirnov, Smirnov and Steinhauser"
+ year = 2015
+-level = "L2"
++level = "L3"
+ read_on = "2026-12-07"
+ reader = "agent, from the arXiv HTML (SEED iteration 165)"
+ url = "https://arxiv.org/abs/1502.01030"
+-used_in = ["P7"]
+-title_checked = false
++used_in = ["P7", "critical.dyt4"]
++title_checked = true
+ +++
+ 
+ # Marquard, Smirnov, Smirnov and Steinhauser 2015: Quark Mass Relations to Four-Loop Order in Perturbative QCD
+ 
+-arXiv 1502.01030. How much was read: **part (eq. 14 and its numbers, in SEED iteration 164)**. The title above was written from memory and is to be checked when the note is next raised a level.
++arXiv 1502.01030. How much was read: **part (eq. 14 and its numbers, in SEED iteration 164); then, from the arXiv source (`mass4l_arXiv_2.tex`, version 2), the definitions (tex 168-211), the four-loop z_m and c_m (tex 380-438) and the top-mass example (tex 456-474), by agents of the lab run of 2026-12-09 (rounds 6 and 8)**. The title was checked against the source (tex 38: "Quark mass relations to four-loop order in perturbative QCD").
+ 
+ ## Content used
+ 
+ - M_t = m_t (1 + 0.4244 a_s + 0.8345 a_s^2 + 2.375 a_s^3 + 8.49 a_s^4), eq. 14 (in `src/dessert/qcd.py`)
+ - Alpha_s(6)(m_t) = 0.1088 and m_t = 163.643 GeV for M_t = 173.513 GeV (the check in `tests/test_engine.py`)
+ 
++- z_m(mu) = m(mu)/M = sum_n (alpha_s/pi)^n z_m^(n) (eqs. eq::OS2MS, eq::cm, tex 178-188); z_m^(4)(n_l = 5) = -859.96 +- 21.5 at mu = M (eq. eq::zm4, tex 397-404), in `critical.dyt4`. Conversion: y_t is proportional to m(mu); at mu = M_t the four-loop term of y_t is y_tree z_m^(4) (alpha_s(M_t)/pi)^4 with y_tree = sqrt(2) M_t / V.
++
+ ## Not checked
+ 
+ - Equation numbers and quotes are an agent's reading; none was compared with the PDF (that would make the note L4).
+diff --git a/literature/INDEX.md b/literature/INDEX.md
+index 3b1a212..ac25785 100644
+--- a/literature/INDEX.md
++++ b/literature/INDEX.md
+@@ -32,7 +32,7 @@ One note per paper. The level says how the paper was read; a gate may rest only
+ | [1407.6015](1407.6015.md) | Khan and Rakshit, 2014 | Study of electroweak vacuum metastability with a singlet scalar dark matter | L3 | P2, P4 |
+ | [1412.3811](1412.3811.md) | Bezrukov, Rubio and Shaposhnikov, 2014 | Living beyond the edge: Higgs inflation and vacuum metastability | L2 | P2, P6 |
+ | [1501.03781](1501.03781.md) | Salvio, 2015 | A Simple Motivated Completion of the Standard Model below the Planck Scale: Axions and Right-Handed Neutrinos | L2 | P1 |
+-| [1502.01030](1502.01030.md) | Marquard, Smirnov, Smirnov and Steinhauser, 2015 | Quark Mass Relations to Four-Loop Order in Perturbative QCD | L2 | P7 |
++| [1502.01030](1502.01030.md) | Marquard, Smirnov, Smirnov and Steinhauser, 2015 | Quark Mass Relations to Four-Loop Order in Perturbative QCD | L3 | P7, critical.dyt4 |
+ | [1608.05414](1608.05414.md) | Ballesteros, Redondo, Ringwald and Tamarit, 2016 | Unifying inflation with the axion, dark matter, baryogenesis and the seesaw mechanism | L3 | P10 |
+ | [1610.01639](1610.01639.md) | Ballesteros, Redondo, Ringwald and Tamarit, 2016 | Standard Model-Axion-Seesaw-Higgs Portal Inflation. Five problems of particle physics and cosmology solved in one stroke | L3 | P10 |
+ | [1705.07931](1705.07931.md) | GAMBIT, 2017 | Status of the scalar singlet dark matter model | L3 | P2, P4 |
+diff --git a/notes/dyt4-exact/NOTE.md b/notes/dyt4-exact/NOTE.md
+new file mode 100644
+index 0000000..389c678
+--- /dev/null
++++ b/notes/dyt4-exact/NOTE.md
+@@ -0,0 +1,28 @@
++# The exact four-loop term in critical.dyt4 (2026-12-09)
++
++Prediction: `PREDICTION.md`, committed alone before the change (a0565f9).
++
++Change: `critical.dyt4(M, a3)` = y_tree x z_m^(4) x (alpha_s(M)/pi)^4, with z_m^(4)(n_l = 5, mu = M) = -859.96 +- 21.5
++(arXiv 1502.01030, eq. `eq::zm4`, tex 397-404, read in the arXiv source) and y_tree = sqrt(2) M / V,
++V = 246.21971 GeV (arXiv 1307.3536, tex 547). Before, it was -y_t(eq. 57) c4 a^4 / (1 + c1 a + c2 a^2 + c3 a^3) with
++c4 = 8.49 and a = alpha_s(m_t(m_t)): the right coefficient expanded around the MS-bar mass and multiplied by y_t.
++The literature note `literature/1502.01030.md` is raised to L3 for the parts read (a formula entering code must be L3).
++
++| quantity (M_h 125.20, alpha_s 0.1180, M_W 80.3692; CPU float64, 800 steps, 24 bisection steps) | before | after |
++|---|---|---|
++| dyt4 at M_t 172.5 GeV | -0.001036 | -0.001175 |
++| critical pole mass, `four=True` | 171.151 GeV | 171.175 GeV (+0.024) |
++| critical MS-bar mass, four loops | 161.435 GeV | 161.458 GeV (+0.023) |
++| critical pole mass, three loops | 170.972 GeV | 170.972 GeV (unchanged) |
++
++"Before" is the pinned value of `tests/test_engine.py::test_critical_masses_of_seed_iteration_164`; "after" was
++computed with this branch (`critical.pole_mass(..., four=True, it=24)` and `qcd.to_msbar(M4, 0.1180, 4)`).
++
++Prediction held: yes (171.175 +- 0.005 predicted; MS-bar 161.457 predicted, 161.458 found).
++
++Consequence: `test_critical_masses_of_seed_iteration_164` now fails (M4 off by 0.024 GeV against a tolerance of
++0.002). That test pins SEED iteration 164's printed numbers, and 161.435 is the centre of sealed row E14. It was
++not changed: whether E14 is reproduced by the old SEED chain (kept as a separate function) or the pin moves is the
++owner's decision. Lambda (`mu_cross`) does not use dyt4 and is unchanged; letting it use dyt4 would change sealed
++numbers and is also the owner's decision. `python tools/dessert.py check`: audit clean. `python -m pytest -q`:
++1 failed (the test above), 25 passed, 2 skipped.
+diff --git a/src/dessert/critical.py b/src/dessert/critical.py
+index 904493b..907e3e8 100644
+--- a/src/dessert/critical.py
++++ b/src/dessert/critical.py
+@@ -4,11 +4,15 @@ Ported from SEED, experiments/2026-12-07-iter164/short_distance.py (see PROVENAN
+ """
+ from __future__ import annotations
+ 
++import math
++
+ import numpy as np
+ 
+ from . import engine, matching, qcd
+ 
+ STEPS = 800
++Z_M4 = -859.96  # arXiv 1502.01030 eq. eq::zm4, n_l = 5, mu = M
++V_FERMI = 246.21971  # GeV, arXiv 1307.3536 tex 547
+ 
+ 
+ def lam_planck(Mt, Mh, a3, MW, dlam=0.0, dyt=0.0, mu1=engine.MPL, device="auto"):
+@@ -18,10 +22,15 @@ def lam_planck(Mt, Mh, a3, MW, dlam=0.0, dyt=0.0, mu1=engine.MPL, device="auto")
+ 
+ 
+ def dyt4(M, a3):
+-    """The four-loop QCD term in the y_t matching at fixed pole mass: -y_t c4 a^4 / (1 + c1 a + c2 a^2 + c3 a^3)."""
+-    m = qcd.to_msbar(M, a3, 3)
+-    a = qcd.alpha6(m, a3)
+-    return -matching.yt(M, a3) * qcd.C[3] * a ** 4 / (1 + qcd.series(a, 3))
++    """The four-loop QCD term of y_t(mu = M_t) at fixed pole mass M: y_tree z_m^(4) (alpha_s(M)/pi)^4.
++
++    z_m = m(mu)/M (Marquard, Smirnov, Smirnov and Steinhauser, arXiv 1502.01030, eqs. eq::OS2MS and eq::cm);
++    z_m^(4)(n_l = 5, mu = M) = -859.96 +- 21.5 (eq. eq::zm4, tex 397-404), the term of the mu = M_t expansion
++    that eq. 57 of Buttazzo et al. truncates. y_tree = sqrt(2) M / V with V = (sqrt(2) G_mu)^(-1/2) = 246.21971 GeV
++    (arXiv 1307.3536, tex 547). alpha_s(M) is qcd.alpha6 (the alpha_s of eq. 57's matching scale).
++    About -0.00118 at M = 172.5 GeV, alpha_s(M_Z) = 0.1180 (lab run 2026-12-09, round 6)."""
++    a = qcd.alpha6(M, a3) / np.pi
++    return math.sqrt(2) * np.asarray(M, dtype=float) / V_FERMI * Z_M4 * a ** 4
+ 
+ 
+ def pole_mass(Mh, a3, MW, dlam=0.0, dyt=0.0, four=False, lo=165.0, hi=180.0, it=40, device="auto"):
+diff --git a/tests/test_engine.py b/tests/test_engine.py
+index 2108b09..d2ba4e1 100644
+--- a/tests/test_engine.py
++++ b/tests/test_engine.py
+@@ -118,3 +118,9 @@ def test_gpu_float32_is_close_enough_for_a_search():
+     g = engine.run(X, Mt, steps=200, device="gpu", precision=32)["x"][:, 4]
+     c = engine.run(X, Mt, steps=200, device="cpu")["x"][:, 4]
+     assert np.max(np.abs(g - c)) < 1e-4
++
++
++def test_dyt4_is_the_exact_four_loop_term():
++    # arXiv 1502.01030 eq. eq::zm4: z_m^(4)(n_l = 5, mu = M) = -859.96 +- 21.5; times y_tree and (alpha_s(M_t)/pi)^4
++    # this is -0.00118 +- 0.00003 at M_t = 172.5 GeV, alpha_s(M_Z) = 0.1180 (lab run 2026-12-09, round 6)
++    assert abs(float(critical.dyt4(172.5, 0.1180)) + 0.00118) < 0.00003
+-- 
+2.55.0.windows.5
+

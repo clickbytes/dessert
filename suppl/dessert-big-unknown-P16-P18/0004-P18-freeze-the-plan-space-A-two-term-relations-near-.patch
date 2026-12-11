@@ -1,0 +1,464 @@
+From 14dd6137caacc20230b0ec1de7a6d40d2da33717 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pawe=C5=82=20Pot=C4=99pa?= <pawel.potepa@hotmail.com>
+Date: Tue, 8 Dec 2026 23:21:55 +0100
+Subject: [PATCH 04/13] P18: freeze the plan (space A: two-term relations near
+ the Planck scale, top mass hidden, null from coverage), before any run
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ OWNER.md                                |   8 +
+ STATUS.md                               |   7 +
+ studies/P18-point-conditions/PLAN.md    |  53 +++++
+ studies/P18-point-conditions/README.md  |  21 ++
+ studies/P18-point-conditions/run.py     | 257 ++++++++++++++++++++++++
+ studies/P18-point-conditions/study.toml |  34 ++++
+ 6 files changed, 380 insertions(+)
+ create mode 100644 studies/P18-point-conditions/PLAN.md
+ create mode 100644 studies/P18-point-conditions/README.md
+ create mode 100644 studies/P18-point-conditions/run.py
+ create mode 100644 studies/P18-point-conditions/study.toml
+
+diff --git a/OWNER.md b/OWNER.md
+index 3ffec5a..3ed6f36 100644
+--- a/OWNER.md
++++ b/OWNER.md
+@@ -139,3 +139,11 @@ Eight explanations of the top-mass gap are on a closed list: nothing missing, a
+ Until now the gap rested on one way of measuring the top mass, the one that leans on computer simulations of collisions. A 2026 analysis reads the top mass from how often top pairs are produced at each energy, without those direct measurements, and finds it slightly heavier. On the meter the gap grows: about four standard errors instead of three and a half. So the gap is not a quirk of the simulations. It does depend on the strength of the strong force used in the running: with the value that same analysis prefers, the gap shrinks to about two standard errors.
+ 
+ **Next step:** Closed. Next: the joint m_t and alpha_s of 2603.28865 if it is published; a combination of A and C that models their shared events; P18 (is there any condition beyond lambda = 0).
++
++## P18: Is there a condition among the couplings near the Planck scale other than lambda = 0, one that predicts the top mass?
++
++**State:** planned (the plan is frozen; nothing run).
++
++One way to look for a hidden rule is to try every short formula linking the strengths of the forces near the highest energy and keep those that come out true. Done naively this always succeeds, because there are so many formulas. Here the list of formulas is fixed in advance, the top-quark mass is hidden, each formula has to predict it, and the chance of a lucky hit is measured by how much of the possible range all the formulas together cover.
++
++**Next step:** Run, then write the report.
+diff --git a/STATUS.md b/STATUS.md
+index b957acd..fb2a9a0 100644
+--- a/STATUS.md
++++ b/STATUS.md
+@@ -23,6 +23,7 @@ Every study, its state and its gates. Source of truth: `studies/*/study.toml`. R
+ | P15 | [Which scalar particles can supply the push the top mass points to, suddenly or gradually, and what would betray each of them?](studies/P15-residents/README.md) | **run** | P2, P3, P4, P14 | 4 of 4 | 2026-12-08 |
+ | P16 | [Which next measurement or calculation separates the hypotheses about the gap most, per unit of cost?](studies/P16-witness-matrix/README.md) | **closed** | P7, P14, P15 | 2 of 2 | 2026-12-08 |
+ | P17 | [Does the gap survive when the top mass is read from cross sections, without the Monte Carlo mass?](studies/P17-meter-c/README.md) | **closed** | P7 | 5 of 5 | 2026-12-08 |
++| P18 | [Is there a condition among the couplings near the Planck scale other than lambda = 0, one that predicts the top mass?](studies/P18-point-conditions/README.md) | **planned** | P7, P16 | 0 of 3 | 2026-12-08 |
+ 
+ States: **idea**: a question, not yet read; **reading**: the literature is being read; **planned**: the plan is frozen; nothing run; **validated**: the instrument passed its gates; **run**: run; report and review to write; **closed**: done.
+ 
+@@ -47,6 +48,7 @@ flowchart LR
+   P15["P15 residents<br/>run"]:::run
+   P16["P16 witness matrix<br/>closed"]:::closed
+   P17["P17 meter C<br/>closed"]:::closed
++  P18["P18 point conditions<br/>planned"]:::planned
+   P2 --> P3
+   P3 --> P4
+   P3 --> P5
+@@ -76,6 +78,8 @@ flowchart LR
+   P14 --> P16
+   P15 --> P16
+   P7 --> P17
++  P7 --> P18
++  P16 --> P18
+   classDef idea fill:#ffffff,color:#1f2328,stroke:#8c959f,stroke-dasharray:4 3
+   classDef reading fill:#fff3c4,color:#1f2328,stroke:#b58900
+   classDef planned fill:#ffe0c2,color:#1f2328,stroke:#d9480f
+@@ -130,3 +134,6 @@ A gate is a printed number that the instrument must reproduce before anything is
+ | P17 | lambda(M_Pl) change for alpha_s + 0.0007 (eq. 61) | 1307.3536 | 0.0018 | 0.0002 | passed |
+ | P17 | d lambda(M_Pl) / d M_h per GeV (eq. 61) | 1307.3536 | 0.0029 | 0.0003 | passed |
+ | P17 | row A minus P7's D_obs (same seed, same code path) | SEED: definition | 0 | 1e-6 | passed |
++| P18 | lambda = 0 is found invariant across the window (1 = yes) | SEED: definition | 1 | 0 | open |
++| P18 | root of lambda(1.22e19 GeV) = 0 on the grid at central inputs (GeV) | SEED: E1 | 170.97 | 0.03 | open |
++| P18 | fake-universe hit rate minus coverage | SEED: definition | 0 | 0.03 | open |
+diff --git a/studies/P18-point-conditions/PLAN.md b/studies/P18-point-conditions/PLAN.md
+new file mode 100644
+index 0000000..ed1b405
+--- /dev/null
++++ b/studies/P18-point-conditions/PLAN.md
+@@ -0,0 +1,53 @@
++# P18 plan: is there a condition among the couplings near the Planck scale other than λ = 0?
++
++Written 2026-12-08, before any run of this study. Programme BIG UNKNOWN, space A (brief, section 8; decision 0016). It is the honest form of "permute formulas until our universe comes out": the formulas come from a grammar fixed here, every one is tried and counted, the top mass is hidden and must be predicted, and the chance of a hit is measured by how much of the possible top masses the whole grammar covers.
++
++## 1. Question
++
++Does a relation F(x) = 0 among the five couplings x = (g₁², g₂², g₃², y_t², λ), a sum of at most two terms from the grammar below, hold at every scale of the window 10¹⁷ to 1.22 × 10¹⁹ GeV for one and the same top mass, and is that top mass the measured one, more often than the grammar's own coverage allows by chance?
++
++## 2. Instrument and inputs
++
++- `dessert.engine.run` on CPU in float64 (three loops, `dessert.sm`), `dessert.matching.start` (1307.3536) as in P7. g₁ in SU(5) normalisation.
++- The top pole mass is **hidden**: a grid M_t = 160.00 to 185.00 GeV in steps of 0.02 GeV (1251 points). The other inputs at their central values: M_h 125.20, α_s 0.1180, M_W 80.3692 (P7).
++- Running: from μ = M_t to 10¹⁷ GeV in 800 steps, then through the 40 window scales (log-spaced, 10¹⁷ to 1.22 × 10¹⁹ GeV) in 4 steps each. Convergence: doubling every step count must move every reported prediction by less than 0.02 GeV.
++
++## 3. Grammar (fixed here)
++
++- 20 monomials: the 5 variables and their 15 products of degree two.
++- Coefficient magnitudes, 14 values: 1, 2, 3, 4, 6, 7, 1/2, 1/3, 3/4, 4/3, 3/8, 3/16, 19/6, 41/10 (the set frozen in `../big-unknown/PLAN.md` section 3, read 2026-12-08: group factors and one-loop coefficients of the Standard Model).
++- A relation is c₁m₁ = 0 or c₁m₁ + c₂m₂ = 0 with distinct monomials. Up to an overall factor it is m₁ = 0, or m₁ + r m₂ = 0 with r = ±a/b, a and b from the 14 values: 117 distinct magnitudes, 234 signed ratios. Candidates: 20 single terms and 190 × 234 = 44,460 pairs (raw count before reduction, 149,520, as in the brief).
++
++## 4. Hit, invariance and prediction
++
++- For each candidate and window scale, the roots in M_t of F(x(μ; M_t)) on the grid (sign changes, linear interpolation).
++- **Invariant**: a top mass p such that at every one of the 40 scales there is a root within w = 0.27 GeV of p (the error of the measured top mass, P7 row A). Implemented by widening each scale's roots by ± 14 grid cells (0.28 GeV, the nearest grid width to w) and intersecting over the scales; each connected run of the intersection is one invariant prediction, at its midpoint, refined to the median over the scales of the root nearest the midpoint. Drift = the largest minus the smallest of those 40 roots.
++- **Error of a prediction**: for every invariant prediction within 3 GeV of 172.60, 100 draws of (M_h, α_s, M_W, δλ, δy_t) from P7's distributions (seed 18) give σ_p. Elsewhere σ_p is not computed.
++- **Hit**: |p − 172.60| < 2 σ_tot with σ_tot = (0.27² + σ_p²)^½ (row A, primary); also reported against row C of P17 (172.81 ± 0.26).
++
++## 5. Null: the coverage of the grammar
++
++- N_inv = the number of distinct invariant predictions (rounded to 0.02 GeV) in [160, 185] GeV.
++- **Coverage** = the fraction of [160, 185] GeV within 2 × 0.27 GeV of some invariant prediction. It is the chance that a top mass drawn uniformly from the range is "predicted" by the grammar. Checked by 1000 fake universes: true top masses drawn uniformly (seed 1018), each searched against the same prediction set; the fraction with a hit must equal the coverage within 0.03.
++- **Bits** of a hit k: log₂[25 GeV × N(172.60; p_k, σ_tot)], the likelihood of the measured mass under "relation k holds" against a top mass uniform over the range; the global score subtracts log₂ N_inv (trials).
++
++## 6. Gates
++
++| # | gate | source | target | tolerance |
++|---|---|---|---|---|
++| 1 | λ = 0 is found invariant (1 = yes) | SEED: definition | 1 | 0 |
++| 2 | the root of λ(1.22 × 10¹⁹ GeV) = 0 on the grid, at central inputs (GeV) | SEED: E1 | 170.97 | 0.03 |
++| 3 | fake-universe hit rate minus coverage | SEED: definition | 0 | 0.03 |
++
++If a gate fails, nothing below is read.
++
++## 7. What each outcome will mean (fixed now)
++
++- **Claim**: some hit with bits − log₂ N_inv ≥ 10 and coverage < 0.001 → stop for the owner before anything else (decision 0016); seal nothing without them.
++- **Coverage > 0.05**: the grammar predicts so many top masses that landing on the measured one means little. Space A at two terms cannot single out the top mass; a three-term grammar can only cover more, so it is **not** run (v0.3 is closed by this result). The core of FOUNDATION is then one condition, λ = 0, as far as this grammar can tell.
++- **Coverage ≤ 0.05 and no claim**: the hits are listed as leads with their bits; a three-term run would need its own plan (GPU allowed for the search with a float64 recheck, decision 0016).
++- The prediction of λ = 0 itself is reported: it is the known gap (E1 against the measured mass), not a new result.
++
++## 8. Not decided here
++
++Relations among other quantities (masses, mixings: space B); relations that hold only at one scale (excluded by design); hidden inputs other than M_t; whether any relation has a mechanism.
+diff --git a/studies/P18-point-conditions/README.md b/studies/P18-point-conditions/README.md
+new file mode 100644
+index 0000000..5a9cada
+--- /dev/null
++++ b/studies/P18-point-conditions/README.md
+@@ -0,0 +1,21 @@
++# P18: is there a condition near the Planck scale other than λ = 0?
++
++## Question
++
++Does a two-term relation among the five Standard Model couplings, from a grammar fixed in advance, hold across 10¹⁷ to 1.22 × 10¹⁹ GeV for one top mass, and is that the measured top mass more often than the grammar's coverage allows by chance?
++
++## Why it matters
++
++FOUNDATION is one condition, λ = 0. If a second one existed, it would be a second meter and could predict a number. Searching formulas is the classic trap ("any number is a seed", SEED `docs/seed-function.md`); this study is the form of the search that can fail: the top mass is hidden and predicted, and the null is the coverage of all predictions.
++
++## Instrument
++
++The Standard Model engine (three loops) on a grid of hidden top masses; 44,480 relations; all CPU threads. Plan in [PLAN.md](PLAN.md); run with `python run.py`. Every invariant prediction is written to `predictions.csv`.
++
++## Gates
++
++λ = 0 must be found; its root at the Planck mass must reproduce E1 (170.97 GeV); the fake universes must reproduce the coverage.
++
++## What it will not decide
++
++Relations among masses and mixings (space B); relations with three or more terms; whether a relation has a mechanism.
+diff --git a/studies/P18-point-conditions/run.py b/studies/P18-point-conditions/run.py
+new file mode 100644
+index 0000000..1b06f3c
+--- /dev/null
++++ b/studies/P18-point-conditions/run.py
+@@ -0,0 +1,257 @@
++"""Study P18: space A, point conditions among the five couplings with the top mass hidden (PLAN.md, frozen).
++
++Run: python studies/P18-point-conditions/run.py   (all CPU threads)
++Writes output.txt, results.json and predictions.csv (every invariant prediction of the grammar).
++"""
++from __future__ import annotations
++
++import csv
++import itertools
++import math
++import os
++import sys
++from fractions import Fraction as Fr
++from multiprocessing import Pool
++from pathlib import Path
++
++import numpy as np
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
++
++from dessert import engine, matching, study  # noqa: E402
++
++MT = np.arange(16000, 18501, 2) / 100.0            # 1251 hidden top masses, GeV
++WIN = np.logspace(17, math.log10(engine.MPL), 40)   # the window
++W, DGRID = 0.27, 0.02
++HALF = int(round(W / DGRID))                        # 13 or 14 cells; see widen()
++MH, AS, MW = 125.20, 0.1180, 80.3692
++SMH, SAS, SMW = 0.11, 0.0009, 0.0133
++NAMES = ["g1^2", "g2^2", "g3^2", "yt^2", "lambda"]
++MONO = [(i,) for i in range(5)] + [(i, k) for i in range(5) for k in range(i, 5)]
++MAGS = [Fr(1), Fr(2), Fr(3), Fr(4), Fr(6), Fr(7), Fr(1, 2), Fr(1, 3), Fr(3, 4), Fr(4, 3), Fr(3, 8), Fr(3, 16), Fr(19, 6),
++        Fr(41, 10)]
++RATIOS = sorted({a / b for a in MAGS for b in MAGS})
++RATIOS = [-r for r in reversed(RATIOS)] + RATIOS    # 234 signed
++PAIRS = list(itertools.combinations(range(len(MONO)), 2))
++CANDS = [(j, None, None) for j in range(len(MONO))] + [(a, b, r) for a, b in PAIRS for r in RATIOS]
++
++
++def mono_name(j):
++    return "*".join(NAMES[i] for i in MONO[j])
++
++
++def cand_name(c):
++    a, b, r = c
++    return f"{mono_name(a)} = 0" if b is None else f"{mono_name(a)} + ({r}) {mono_name(b)} = 0"
++
++
++def trajectories(Mt, Mh, a3, MW_, dlam=0.0, dyt=0.0, s1=800, s2=4):
++    """x at the 40 window scales, shape (n, 40, 5)."""
++    Mt = np.asarray(Mt, dtype=float)
++    x = engine.run(matching.start(Mt, Mh, a3, MW_, dlam, dyt), Mt, mu1=WIN[0], steps=s1, device="cpu")["x"]
++    out = np.empty((len(Mt), len(WIN), 5))
++    out[:, 0] = x
++    for i in range(1, len(WIN)):
++        x = engine.run(x, WIN[i - 1], WIN[i], steps=s2, device="cpu")["x"]
++        out[:, i] = x
++    return out
++
++
++def monomials(X):
++    """(..., 5) -> (..., 20)."""
++    return np.stack([np.prod(X[..., list(m)], axis=-1) for m in MONO], axis=-1)
++
++
++def F_of(c, M):
++    """The relation of candidate c on monomials M (..., 20)."""
++    a, b, r = c
++    return M[..., a] if b is None else M[..., a] + float(r) * M[..., b]
++
++
++def roots(F):
++    """Sign-change cells along the last axis (grid of MT) and the interpolated root in each cell (NaN where none)."""
++    f0, f1 = F[..., :-1], F[..., 1:]
++    ch = np.isfinite(f0) & np.isfinite(f1) & (f0 * f1 <= 0) & ~((f0 == 0) & (f1 == 0))
++    with np.errstate(divide="ignore", invalid="ignore"):
++        pos = MT[:-1] + DGRID * f0 / (f0 - f1)
++    return ch, np.where(ch, pos, np.nan)
++
++
++def widen(ch):
++    """A cell is kept if a root lies within W of it: cumulative-sum dilation by HALF cells on each side."""
++    cs = np.concatenate([np.zeros(ch.shape[:-1] + (1,)), np.cumsum(ch, axis=-1)], axis=-1)
++    n = ch.shape[-1]
++    lo = np.clip(np.arange(n) - HALF, 0, n)
++    hi = np.clip(np.arange(n) + HALF + 1, 0, n)
++    return (cs[..., hi] - cs[..., lo]) > 0
++
++
++def refine(pos_c, mid):
++    """pos_c: (40, cells) roots of one candidate; the root nearest to mid at each scale -> (median, drift)."""
++    d = np.abs(pos_c - mid)
++    d = np.where(np.isfinite(d), d, np.inf)
++    k = np.argmin(d, axis=1)
++    near = pos_c[np.arange(pos_c.shape[0]), k]
++    if not np.all(np.isfinite(near)) or np.max(np.abs(near - mid)) > 2 * W:
++        return None
++    return float(np.median(near)), float(near.max() - near.min())
++
++
++M0 = None
++
++
++def _init(M):
++    global M0
++    M0 = M
++
++
++def search(block):
++    """Invariant predictions of the candidates with indices in block: list of (index, prediction, drift)."""
++    idx = list(block)
++    F = np.stack([F_of(CANDS[i], M0) for i in idx])            # (c, 1251, 40)
++    F = np.transpose(F, (0, 2, 1))                               # (c, 40, 1251)
++    ch, pos = roots(F)
++    inv = np.all(widen(ch), axis=1)                              # (c, 1250)
++    out = []
++    for ci in np.flatnonzero(inv.any(axis=1)):
++        row = inv[ci].astype(np.int8)
++        edges = np.flatnonzero(np.diff(np.concatenate([[0], row, [0]])))
++        for s, e in zip(edges[::2], edges[1::2]):
++            mid = MT[(s + e - 1) // 2] + DGRID / 2
++            r = refine(pos[ci], mid)
++            if r is not None:
++                out.append((idx[ci], r[0], r[1]))
++    return out
++
++
++def coverage(preds, lo=160.0, hi=185.0, half=2 * W):
++    iv = sorted((max(lo, p - half), min(hi, p + half)) for p in preds if hi + half > p > lo - half)
++    tot, cur = 0.0, None
++    for a, b in iv:
++        if cur is None or a > cur[1]:
++            if cur:
++                tot += cur[1] - cur[0]
++            cur = [a, b]
++        else:
++            cur[1] = max(cur[1], b)
++    if cur:
++        tot += cur[1] - cur[0]
++    return tot / (hi - lo)
++
++
++def main():
++    d, meta = study.open_run(__file__)
++    lines = []
++
++    def say(s=""):
++        print(s)
++        lines.append(s)
++
++    nproc = os.cpu_count() or 1
++    say(f"P18: space A, two-term relations, top mass hidden on {len(MT)} grid points; {len(CANDS)} candidates; "
++        f"{nproc} processes; CPU float64")
++    X = trajectories(MT, MH, AS, MW)
++    M = monomials(X)                                              # (1251, 40, 20)
++    blocks = [range(i, min(i + 64, len(CANDS))) for i in range(0, len(CANDS), 64)]
++    with Pool(nproc, initializer=_init, initargs=(M,)) as pool:
++        found = [x for part in pool.map(search, blocks) for x in part]
++    preds = [p for _, p, _ in found]
++
++    # convergence: doubled steps, the same candidates
++    M2 = monomials(trajectories(MT, MH, AS, MW, s1=1600, s2=8))
++    _init(M2)
++    moved = 0.0
++    for i, p, _ in found:
++        F = np.transpose(F_of(CANDS[i], M2), (1, 0))[None]
++        _, pos = roots(F)
++        r = refine(pos[0], p)
++        moved = max(moved, abs(r[0] - p) if r else float("inf"))
++    converged = moved < 0.02
++
++    # gates
++    g = [study.Gate(x["name"], x["target"], x["tolerance"]) for x in meta["gate"]]
++    lam_idx = 4
++    g[0].check(1.0 if any(i == lam_idx for i, _, _ in found) else 0.0)
++    _, pos = roots(M[:, -1, lam_idx][None])
++    g[1].check(float(np.nanmin(pos)) if np.isfinite(pos).any() else float("nan"))
++    cov = coverage(preds)
++    rng = np.random.default_rng(1018)
++    fake = rng.uniform(160, 185, 1000)
++    P = np.array(sorted(preds))
++    hit_rate = float(np.mean([np.any(np.abs(P - t) < 2 * W) for t in fake])) if len(P) else 0.0
++    g[2].check(hit_rate - cov)
++    for gg in g:
++        say(gg.line())
++    say(f"convergence: largest move of a prediction with doubled steps {moved:.4f} GeV (criterion 0.02): {converged}")
++
++    # errors of the predictions near the measured mass
++    near = [(i, p, dr) for i, p, dr in found if abs(p - 172.60) < 3.0]
++    rng2 = np.random.default_rng(18)
++    nd = 100
++    dr_ = dict(Mh=MH + SMH * rng2.standard_normal(nd), a3=AS + SAS * rng2.standard_normal(nd),
++               MW_=MW + SMW * rng2.standard_normal(nd), dlam=matching.DLAM_TH * rng2.standard_normal(nd),
++               dyt=matching.DYT_TH * rng2.standard_normal(nd))
++    sig = {}
++    if near:
++        args = {k: np.repeat(v, len(MT)) for k, v in dr_.items()}
++        Xd = trajectories(np.tile(MT, nd), args["Mh"], args["a3"], args["MW_"], args["dlam"], args["dyt"])
++        Xd = Xd.reshape(nd, len(MT), len(WIN), 5)
++        vals = {(i, p): [] for i, p, _ in near}
++        for k in range(nd):
++            Mk = monomials(Xd[k])
++            for i, p, _ in near:
++                _, pos = roots(np.transpose(F_of(CANDS[i], Mk), (1, 0))[None])
++                r = refine(pos[0], p)
++                if r:
++                    vals[(i, p)].append(r[0])
++        sig = {key: (float(np.std(v)) if len(v) > 10 else float("nan")) for key, v in vals.items()}
++
++    n_inv = len({round(p / DGRID) for p in preds})
++    say()
++    say(f"invariant predictions: {len(found)} from {len({i for i, _, _ in found})} candidates; distinct (0.02 GeV): {n_inv}")
++    say(f"coverage of [160, 185] GeV within 2 x 0.27 GeV: {cov:.4f}; fake universes: hit rate {hit_rate:.3f}")
++    lam_preds = [(p, dr) for i, p, dr in found if i == lam_idx]
++    say("lambda = 0: " + "; ".join(f"prediction {p:.3f} GeV, drift over the window {dr:.3f} GeV" for p, dr in lam_preds))
++
++    hits = []
++    for (i, p), s in sig.items():
++        for label, (mt, smt) in (("A", (172.60, 0.27)), ("C", (172.81, 0.26))):
++            st = math.hypot(smt, s) if math.isfinite(s) else smt
++            if abs(p - mt) < 2 * st:
++                b = math.log2(25 * math.exp(-0.5 * ((p - mt) / st) ** 2) / (st * math.sqrt(2 * math.pi)))
++                hits.append({"row": label, "relation": cand_name(CANDS[i]), "prediction": p, "sigma_p": s, "sigma_tot": st,
++                             "bits": b, "bits_after_trials": b - math.log2(max(n_inv, 1))})
++    hits.sort(key=lambda h: -h["bits"])
++    say(f"hits against row A: {sum(h['row'] == 'A' for h in hits)}; against row C: {sum(h['row'] == 'C' for h in hits)}; "
++        f"trial penalty log2 N_inv = {math.log2(max(n_inv, 1)):.2f} bits")
++    for h in hits[:25]:
++        say(f"   [{h['row']}] {h['relation']:45s} M_t {h['prediction']:.3f} +- {h['sigma_p']:.3f}  bits {h['bits']:+.2f}  "
++            f"after trials {h['bits_after_trials']:+.2f}")
++    best = max((h["bits_after_trials"] for h in hits), default=float("-inf"))
++    if best >= 10 and cov < 0.001:
++        verdict = "CLAIM candidate: stop for the owner (decision 0016)"
++    elif cov > 0.05:
++        verdict = ("coverage > 0.05: the grammar predicts too many top masses for a hit to mean anything; "
++                   "space A at two terms cannot single out the top mass; three terms are not run")
++    else:
++        verdict = "coverage <= 0.05 and no claim: hits are leads; a three-term run needs its own plan"
++    say()
++    say("decision rule: " + verdict)
++    passed = all(x.passed for x in g)
++    say(f"all gates passed: {passed}; converged: {converged}; may be read: {passed and converged}")
++
++    with open(d / "predictions.csv", "w", newline="", encoding="utf-8") as f:
++        wr = csv.writer(f)
++        wr.writerow(["candidate", "relation", "prediction_GeV", "drift_GeV", "sigma_p_GeV"])
++        for i, p, dr in sorted(found, key=lambda t: t[1]):
++            wr.writerow([i, cand_name(CANDS[i]), f"{p:.4f}", f"{dr:.4f}",
++                         f"{sig[(i, p)]:.4f}" if (i, p) in sig and math.isfinite(sig[(i, p)]) else ""])
++    (d / "output.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
++    study.record(d, meta, g, {"n_candidates": len(CANDS), "n_invariant_predictions": len(found), "n_distinct": n_inv,
++                              "coverage": cov, "fake_hit_rate": hit_rate, "lambda_zero": lam_preds, "hits": hits,
++                              "max_prediction_move_GeV": moved, "verdict": verdict},
++                 f"cpu float64 (numpy), {nproc} processes", passed and converged)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/studies/P18-point-conditions/study.toml b/studies/P18-point-conditions/study.toml
+new file mode 100644
+index 0000000..c24e5b5
+--- /dev/null
++++ b/studies/P18-point-conditions/study.toml
+@@ -0,0 +1,34 @@
++id = "P18"
++title = "Is there a condition among the couplings near the Planck scale other than lambda = 0, one that predicts the top mass?"
++short = "point conditions"
++status = "planned"
++question = "Does a two-term relation among the five Standard Model couplings, from a fixed grammar, hold across 1e17 to 1.22e19 GeV for one top mass, and is that the measured top mass more often than the grammar's coverage allows by chance?"
++plain = "One way to look for a hidden rule is to try every short formula linking the strengths of the forces near the highest energy and keep those that come out true. Done naively this always succeeds, because there are so many formulas. Here the list of formulas is fixed in advance, the top-quark mass is hidden, each formula has to predict it, and the chance of a lucky hit is measured by how much of the possible range all the formulas together cover."
++next = "Run, then write the report."
++depends = ["P7", "P16"]
++
++[plan]
++sha256 = "050ef51d4219dce528366c3c6f99e7dd92f43a64cc32d3018c59f28a373d0790"
++frozen = "2026-12-08"
++history = []
++
++[[gate]]
++name = "lambda = 0 is found invariant across the window (1 = yes)"
++source = "SEED: definition"
++target = "1"
++tolerance = "0"
++status = "open"
++
++[[gate]]
++name = "root of lambda(1.22e19 GeV) = 0 on the grid at central inputs (GeV)"
++source = "SEED: E1"
++target = "170.97"
++tolerance = "0.03"
++status = "open"
++
++[[gate]]
++name = "fake-universe hit rate minus coverage"
++source = "SEED: definition"
++target = "0"
++tolerance = "0.03"
++status = "open"
+-- 
+2.55.0.windows.5
+

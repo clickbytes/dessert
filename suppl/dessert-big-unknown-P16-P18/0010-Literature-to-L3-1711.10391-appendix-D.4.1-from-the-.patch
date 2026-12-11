@@ -1,0 +1,103 @@
+From 689a9a874a5dd67c8db9f8421ebf5e0a482e384c Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Pawe=C5=82=20Pot=C4=99pa?= <pawel.potepa@hotmail.com>
+Date: Wed, 9 Dec 2026 00:53:03 +0100
+Subject: [PATCH 10/13] Literature to L3: 1711.10391 appendix D.4.1 from the
+ TeX source (the two triplets enter C_phiD with opposite signs), 2211.07505
+ (the 1080 GeV limit holds only for v_Delta below 1e-8 GeV); knowledge K5.10
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ literature/1711.10391.md | 13 +++++++++++--
+ literature/2211.07505.md | 10 ++++++++--
+ literature/INDEX.md      |  4 ++--
+ programme/KNOWLEDGE.md   |  1 +
+ 4 files changed, 22 insertions(+), 6 deletions(-)
+
+diff --git a/literature/1711.10391.md b/literature/1711.10391.md
+index efbad87..9078253 100644
+--- a/literature/1711.10391.md
++++ b/literature/1711.10391.md
+@@ -3,8 +3,8 @@ id = "1711.10391"
+ title = "Effective description of general extensions of the Standard Model: the complete tree-level dictionary"
+ authors = "de Blas, Criado, Pérez-Victoria and Santiago"
+ year = 2018
+-level = "L2"
+-read_on = "2026-12-08"
++level = "L3"
++read_on = "2026-12-09"
+ reader = "agent, from the ar5iv HTML through a fetch tool that answers questions on the page; three windows of 100,000 characters out of 355,954 were queried"
+ url = "https://arxiv.org/abs/1711.10391"
+ used_in = ["P15"]
+@@ -40,3 +40,12 @@ An agent read the arXiv HTML of v2 verbatim in windows: abstract, introduction,
+ ## Third attempt, 2026-12-09: appendix D
+ 
+ The arXiv HTML could not be read past the start of eq. D.3, and the PDF's text layer (pdftotext) drops the Greek symbols (κ, Ξ, λ), so eqs. D.42 to D.44 (the O_ϕ and O_ϕD coefficients) cannot be quoted. Read verbatim: table 7 again (Ξ generates O_ϕD, O_ϕ, O_ϕ□; Ξ₁ also O_ϕD; 𝒮₁ generates only O_ll at tree level). The note stays at L2 for appendix D; a reading needs the journal PDF with a proper text layer or the TeX source.
++
++## Fourth reading, 2026-12-09: appendix D from the TeX source
++
++Read from the arXiv source of v2 (`BSM_EFT_Dict.tex`, e-print of 8 Aug 2018), verbatim in LaTeX:
++
++- Lagrangian (section 2, eq. for −L_S): "(\kappa_{\Xi})_r \phi^\dagger \Xi^a_r \sigma^a \phi" for Ξ ~ (1,3)₀, and "(\kappa_{\Xi_1})_r \Xi_{1r}^{a\dagger} (\tilde{\phi}^\dagger \sigma^a \phi) + h.c." for Ξ₁ ~ (1,3)₁; for 𝒮: "(\kappa_{\mathcal{S}})_r \mathcal{S}_r \phi^\dagger \phi".
++- Appendix D.4.1, the equation for C_ϕD (the equation is unlabelled in the source; its printed number was not checked): "Z_\phi^{2}~C_{\phi D} = - \frac{2 (\kappa_{\Xi})_{r}(\kappa_{\Xi})_{r}}{M_{\Xi_r}^{4}} + \frac{4 (\kappa_{\Xi_1})^*_{r}(\kappa_{\Xi_1})_{r}}{M_{\Xi_{1r}}^{4}} - …" (the rest are vector terms).
++
++Use: **the two triplets push C_ϕD, and so T, in opposite directions** (with T ∝ −C_ϕD in the Warsaw basis; that conversion is not in this paper). The real triplet gives −2κ_Ξ²/M⁴ and the complex one +4|κ_Ξ₁|²/M⁴. A measured sign of T is therefore a witness that tells Ξ from Ξ₁, which P16 treated as one class. With appendix D.4.1 read for these terms, the note is L3 for the scalar C_ϕD.
+diff --git a/literature/2211.07505.md b/literature/2211.07505.md
+index ca908f7..71b03d1 100644
+--- a/literature/2211.07505.md
++++ b/literature/2211.07505.md
+@@ -3,8 +3,8 @@ id = "2211.07505"
+ title = "Search for doubly charged Higgs boson production in multi-lepton final states using 139 fb^-1 of proton-proton collisions at sqrt(s) = 13 TeV with the ATLAS detector"
+ authors = "ATLAS Collaboration"
+ year = 2023
+-level = "L1"
+-read_on = "2026-12-08"
++level = "L3"
++read_on = "2026-12-09"
+ reader = "agent, abstract as returned by a web search"
+ url = "https://arxiv.org/abs/2211.07505"
+ used_in = ["P15"]
+@@ -22,3 +22,9 @@ Eur. Phys. J. C 83, 605 (2023). How much was read: **abstract only**.
+ ## Not checked
+ 
+ - The limit assumes decays to charged leptons. For a triplet vacuum value far above about 0.1 MeV the decays go to W pairs (from memory, not read); the limit then does not apply as it stands.
++
++## Reading, 2026-12-09
++
++Read from the arXiv PDF (text extracted locally): abstract, introduction and conclusion. Verbatim: the doubly charged scalar "can decay to ℓℓ or WW … depending on the vacuum expectation value of the Δ Higgs triplet, v_Δ"; "it is assumed that v_Δ is smaller than 10⁻⁸ GeV. Therefore, only leptonic decays … are relevant"; "The observed combined lower limit on the H±± mass is 1080 GeV within LRSMs and 900 GeV within the Zee-Babu model", assuming "B(H±± → ℓ±ℓ±) = 100%". Eur. Phys. J. C 83 (2023) 605.
++
++Use for P15: the 1080 GeV limit holds only for v_Δ < 10⁻⁸ GeV; for the v_Δ of order GeV that P15 considers, the decays are to W pairs and this limit does not apply. That confirms, now from the source, the choice P15 made from memory.
+diff --git a/literature/INDEX.md b/literature/INDEX.md
+index 7e3510f..ba71053 100644
+--- a/literature/INDEX.md
++++ b/literature/INDEX.md
+@@ -37,13 +37,13 @@ One note per paper. The level says how the paper was read; a gate may rest only
+ | [1610.01639](1610.01639.md) | Ballesteros, Redondo, Ringwald and Tamarit, 2016 | Standard Model-Axion-Seesaw-Higgs Portal Inflation. Five problems of particle physics and cosmology solved in one stroke | L3 | P10 |
+ | [1705.07931](1705.07931.md) | GAMBIT, 2017 | Status of the scalar singlet dark matter model | L3 | P2, P4 |
+ | [1707.01107](1707.01107.md) | Astrid Eichhorn, Aaron Held, 2017 | Top mass from asymptotic safety | L3 | P13 |
+-| [1711.10391](1711.10391.md) | de Blas, Criado, Pérez-Victoria and Santiago, 2018 | Effective description of general extensions of the Standard Model: the complete tree-level dictionary | L2 | P15 |
++| [1711.10391](1711.10391.md) | de Blas, Criado, Pérez-Victoria and Santiago, 2018 | Effective description of general extensions of the Standard Model: the complete tree-level dictionary | L3 | P15 |
+ | [1803.04027](1803.04027.md) | Astrid Eichhorn, Aaron Held, 2018 | Mass difference for charged quarks from asymptotically safe quantum gravity | L3 | P13 |
+ | [1806.11281](1806.11281.md) | Athron et al., 2018 | Impact of vacuum stability, perturbativity and XENON1T on global fits of Z2 and Z3 scalar singlet dark matter | L3 | P4 |
+ | [1808.10465](1808.10465.md) | GAMBIT, 2018 | Global analyses of Higgs portal singlet dark matter models using GAMBIT | L2 | P1 |
+ | [2008.01096](2008.01096.md) | Ema, Mukaida and van de Vis, 2020 | Renormalization Group Equations of Higgs-R^2 Inflation | L2 | P11 |
+ | [2112.01487](2112.01487.md) | SHiP, 2021 | The SHiP experiment at the proposed CERN SPS Beam Dump Facility | L1 | P5 |
+-| [2211.07505](2211.07505.md) | ATLAS Collaboration, 2023 | Search for doubly charged Higgs boson production in multi-lepton final states using 139 fb^-1 of proton-proton collisions at sqrt(s) = 13 TeV with the ATLAS detector | L1 | P15 |
++| [2211.07505](2211.07505.md) | ATLAS Collaboration, 2023 | Search for doubly charged Higgs boson production in multi-lepton final states using 139 fb^-1 of proton-proton collisions at sqrt(s) = 13 TeV with the ATLAS detector | L3 | P15 |
+ | [2307.01615](2307.01615.md) | Wenxing Zhang, Yizhou Cai, Michael J. Ramsey-Musolf, Lei Zhang, 2023 | Testing Complex Singlet Scalar Cosmology at the Large Hadron Collider | L2 | P14, P15 |
+ | [2406.09971](2406.09971.md) | ATLAS, 2024 | Combination of searches for Higgs boson pair production in pp collisions at 13 TeV with the ATLAS detector | L1 | P1 |
+ | [2406.11438](2406.11438.md) | KamLAND-Zen Collaboration, 2024 | Search for Majorana Neutrinos with the Complete KamLAND-Zen Dataset | L1 | P5 |
+diff --git a/programme/KNOWLEDGE.md b/programme/KNOWLEDGE.md
+index 17514f4..d2c9ce4 100644
+--- a/programme/KNOWLEDGE.md
++++ b/programme/KNOWLEDGE.md
+@@ -85,6 +85,7 @@ Status: **established** (computed with gates passed, or read at L3 or better), *
+ | K5.5 | SMASH axion 50 to 200 µeV; r ≳ 0.004 | E12 | SEED `docs/predictions.md` row E12 | partial (abstract-level, soft window) |
+ | K5.6 | P12: GAMBIT's singlet effect to 1.5 %; scale of the minimum 2.6 × off (gate failed) | | P12 report | established (with failed gate) |
+ | K5.7 | P13: under asymptotic safety (1803.04027, critical trajectory) the gauge couplings at M_Pl fix M_t = 182.25 ± 0.56 GeV, 15σ above the measurement; charged residents shift it by 0.3 to 4.3 GeV, the singlet by 0 | the meter exists but its model misses by more than any resident moves it | P13 | open (needs a computed gravitational sector) |
++| K5.10 | the two triplets enter C_ϕD with opposite signs: −2κ_Ξ²/M⁴ (real Ξ) and +4κ_Ξ₁*κ_Ξ₁/M⁴ (complex Ξ₁) (1711.10391, appendix D.4.1, TeX source) | the sign of T is a witness that separates Ξ from Ξ₁, which P16 lumped together | 1711.10391 | open (a T-sign witness for a future EIG run) |
+ | K5.9 | α_s as the lever of the gap: P17 row C gives D = 0.01183 at α_s 0.1180 and 0.00560 at 0.1204; linear extrapolation puts D = 0 at α_s ≈ 0.1226 (arithmetic, not run), 5σ above the PDG 2025 average 0.1180 ± 0.0009 (`pdg-2026-top-alphas`, eq. 9.25) and 6σ above FLAG 2024's 0.1183 ± 0.0007 (eq. 9.23) | α_s cannot close the gap within today's averages; NNPDF's own 0.1204 halves it | P17, pdg-2026-top-alphas | closed by arithmetic |
+ | K5.8 | two-term relations among the five couplings near M_Pl, top mass hidden: 822 distinct invariant predictions cover 160 to 185 GeV completely; 475 hits at 172.60, none informative | coverage 1.0; best −4.6 bits after trials | P18 | killed (as evidence for a second condition) |
+ 
+-- 
+2.55.0.windows.5
+
