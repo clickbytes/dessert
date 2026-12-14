@@ -1,5 +1,8 @@
 # DESSERT
 
+> 2026-12-14 scope update: [SEED integration and proposed controls](docs/seed-uv-integration.md). Existing hypotheses and sealed results are unchanged.
+
+
 **Is the gap between the top quark and the Planck scale empty, and can that be tested?**
 
 ![SEED + foundation(lambda): does the Higgs coupling vanish at the Planck scale? Measured inputs, the running of lambda, the result, and the next test. A working hypothesis of 7 December 2026, not established physics.](assets/seed-lambda-figure.png)
