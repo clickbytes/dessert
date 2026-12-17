@@ -102,3 +102,7 @@ Projects of the same lab that this one continues, uses or is used by. The list i
 - It **can turn a miss into a measurement**: if the future scan misses the predicted top mass, the size and sign of the miss say how much is in the desert.
 - Most of the physics is prior art, cited in [`literature/`](literature/INDEX.md). What is new is the framing: one budget, one meter, and two rules fixed in advance.
 - One analyst, working with an AI assistant. Papers were read by agents from the arXiv HTML; the level of each reading is recorded.
+
+## Related research proposal
+
+[Material time — threshold matching controls](docs/material-time.md) describes the proposed comparison and its limits.
